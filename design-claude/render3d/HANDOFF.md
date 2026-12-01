@@ -13,7 +13,7 @@ Branch: `claude/happy-bardeen-uu7t1b` (not merged; `site/` is untouched so far).
   - Block: an uneven heat front from an orange centre to red corners, an open vent, and boards whose face toward the
     hot cell glows amber while the far face stays white. Light linking keeps the hot cell's light off the other
     cells, so no orange glint lands on a neighbour.
-  - Tone: the shots are matched on the blue wrap (median luminance within about 0.03); the studio dims only
+  - Tone: the shots are matched on the blue wrap (median luminance 0.610, 0.611 and 0.596 for hero, insert and block); the studio dims only
     slightly during heat.
 - `drafts/v2/`: hero, insert and block at 1600x900, plus `compare-v1-v2.jpg`.
 
