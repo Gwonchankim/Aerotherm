@@ -219,8 +219,10 @@ def render(p, out):
     M_VENT = metal('vent foil', (0.66, 0.67, 0.69, 1), 0.38)
     M_BUSBAR = metal('busbar', (0.74, 0.75, 0.77, 1), 0.26, 0.35)
     M_STRAP = metal('steel strap', (0.30, 0.32, 0.34, 1), 0.36, 0.25)
-    M_PLATE = metal('end plate', (0.16, 0.17, 0.19, 1), 0.46)
-    M_PLATE.node_tree.nodes['Principled BSDF'].inputs['Metallic'].default_value = 0.75
+    M_PLATE, pb = principled('end plate', **{'Base Color': (0.14, 0.15, 0.165, 1), 'Metallic': 0.7, 'Roughness': 0.5,
+                                             'Coat Weight': 0.15, 'Coat Roughness': 0.35})   # dark anodised aluminium
+    grain, _ = noise(M_PLATE, coords(M_PLATE), 3000, 2.0, 0.5)
+    bump(M_PLATE, pb, grain, 0.08, 0.00002)
     M_PLASTIC_K, _ = principled('plastic black', **{'Base Color': (0.025, 0.027, 0.03, 1), 'Roughness': 0.5})
     M_CODE = code_material()
     M_GLOW_HOLE, gb = principled('open vent', **{'Base Color': (0.05, 0.01, 0.005, 1), 'Emission Color': (1.0, 0.32, 0.05, 1)})
