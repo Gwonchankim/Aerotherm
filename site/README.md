@@ -36,6 +36,21 @@ Every fact that AeroTherm has not yet supplied is filled with a **temporary valu
 | `news_2_title`, `news_2_summary`, `news_2_date` | News, second card (Research) | First hot-plate evaluation, November 2026 | A real news item, or remove the card |
 | `news_3_title`, `news_3_summary`, `news_3_date` | News, third card (Announcements) | Sample program opens, December 2026 | A real news item, or remove the card |
 
+### Test data, comparison and FAQ (also temporary)
+
+These sections were added for the redesign and are filled with temporary values in the same way (`ph--temp`, dotted underline). The Test data section also carries a visible tag saying so.
+
+| Token (`data-token`) | Where | What is needed |
+| --- | --- | --- |
+| `test_hotplate`, `test_conductivity`, `test_compression` and their `…_conditions` | Test data, the key figure and the conditions line of each chart | Measured results, specimen and conditions |
+| `test_methods` | Test data, "How the tests are run" | The methods actually used |
+| `compare` | Comparison table, AeroTherm column | Measured AeroTherm values |
+| `faq` | FAQ, the answers on sizes and on testing | Confirmed sizes and tests |
+
+- **The chart lines are temporary too.** The AeroTherm series and the "board without radiant-heat blocking" series are made up; only the still-air line is real (textbook values at atmospheric pressure). The data sits at the top of `design-claude/source/evidence-charts.js`. Put the measured points there and run `node design-claude/source/evidence-charts.js` from the repository root: it redraws the three charts and their value tables in both pages, between the `<!-- chart:… -->` markers.
+- **The microporous column of the comparison table is real**, taken from published supplier data sheets read in December 2026: 0.021 to 0.024 W/m·K at room temperature, 0.038 to 0.050 W/m·K at 800 °C, 350 to 450 kg/m³, boards from 0.8 mm, UL 94 V-0 (Unicorn Insulations TT 1000 classic LB data sheet v3; Promat microporous materials page). Check them again before publishing. With the temporary AeroTherm values the table shows AeroTherm ahead on room-temperature conductivity and density only; whether the table belongs on the page depends on the real measurements.
+- The three protection levels in Applications (between cells, between modules, pack enclosure) are a general description, not data.
+
 Not tokens, but still open:
 
 - **Inquiries** go to a Google Form. The Contact section is a heading, one sentence and a single "Contact us" button that goes to the form in the same tab; the hero's "Request a sample" button opens the form in a new tab. Both use the plain form link for now. When there is a pre-filled link with the inquiry type set to "샘플 요청" (form editor › ⋮ › Get pre-filled link), put it on the hero button. The English page uses the same, Korean form until there is an English one. There is no address, phone or email on the page; the footer names Pyeongtaek only.
