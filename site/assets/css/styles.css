@@ -282,19 +282,14 @@ sub { font-size: 0.72em; line-height: 0; }
   .hero__figure { width: 100%; max-width: 660px; justify-self: end; }
 }
 
-/* ---------- Propagation canvases ---------- */
+/* ---------- How-it-works videos (3D renders; the poster is the still for no-JS and reduced motion) ---------- */
 .prop {
   position: relative;
-  aspect-ratio: 880 / 675;
+  aspect-ratio: 13 / 10;
   background: var(--color-bg);
   overflow: hidden;
 }
-.prop__canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.prop__fallback { width: 100%; height: 100%; object-fit: cover; object-position: 43.75% 50%; }
-.no-js .prop__canvas, .no-js .prop .loader { display: none; }
-.prop .loader { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); transition: opacity 200ms var(--ease); }
-.prop.is-ready .loader { opacity: 0; visibility: hidden; }
-.prop.is-ready .loader * { animation: none; }
+.prop__video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; background: var(--color-bg); }
 
 .icon-btn {
   display: inline-flex; align-items: center; gap: var(--space-8);
@@ -307,26 +302,6 @@ sub { font-size: 0.72em; line-height: 0; }
 .i-play, .is-paused .i-pause { display: none; }
 .is-paused .i-play { display: block; }
 .no-js .icon-btn, .no-js .compare__controls { display: none; }
-
-/* ---------- Loading state (loading.gif: rise to 42%, hold at the barrier to 73%, cool back) ---------- */
-.loader { display: block; position: relative; width: 240px; max-width: 70%; height: 40px; }
-.loader__track, .loader__fill { position: absolute; left: 0; top: 50%; height: 6px; margin-top: -3px; border-radius: 3px; }
-.loader__track { right: 0; background: #DCE6EC; }
-.loader__fill {
-  width: 70.6%;
-  background: linear-gradient(90deg, var(--color-heat-amber), var(--color-heat-orange) 62%, var(--color-heat-red));
-  clip-path: inset(0 0 0 0 round 3px);
-  animation: loader-rise 2.4s infinite;
-}
-.loader__barrier, .loader__barrier::after { position: absolute; top: 4px; bottom: 4px; width: 2px; border-radius: 1px; }
-.loader__barrier { left: 71.2%; background: var(--color-navy); }
-.loader__barrier::after { content: ""; top: 0; bottom: 0; left: 4px; background: var(--color-aerogel-edge); }
-@keyframes loader-rise {
-  0% { clip-path: inset(0 100% 0 0 round 3px); animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1); }
-  42% { clip-path: inset(0 0 0 0 round 3px); animation-timing-function: linear; }
-  73% { clip-path: inset(0 0 0 0 round 3px); animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1); }
-  100% { clip-path: inset(0 100% 0 0 round 3px); }
-}
 
 /* ---------- Icons (192-unit grid, 4.5-unit stroke: 1.5 px lines at 64 px) ---------- */
 .icon { width: 64px; height: 64px; flex: none; color: var(--color-text-secondary); overflow: visible; }

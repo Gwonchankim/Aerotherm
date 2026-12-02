@@ -1,4 +1,4 @@
-/* AeroTherm homepage behavior: propagation players, mobile menu, section highlight, landing on #links. */
+/* AeroTherm homepage behavior: how-it-works videos, mobile menu, section highlight, landing on #links. */
 (function () {
   'use strict';
 
@@ -11,33 +11,33 @@
   var LANG = /^ko\b/i.test(root.lang || '') ? 'ko' : 'en';
   var TEXT = {
     en: {
-      // [first frame after the stage, title, what happens]
+      // [end of the stage in seconds of the comparison clips, title, what happens]
       stages: [
-        [13, 'Normal operation', 'All five cells are cool.'],
-        [21, 'Fault', 'The middle cell heats up.'],
-        [27, 'Venting', 'Heat and infrared rays leave the failing cell.'],
-        [35, 'Impact', 'Heat reaches the gaps on both sides.'],
-        [47, 'Spread or hold', 'Neighbors heat up, or stay cool behind the boards.'],
-        [61, 'Outcome', 'Full-module runaway, or one cell cooling to an ember.'],
-        [66, 'Reset', 'The sequence returns to the start.']
+        [0.8, 'Normal operation', 'All five cells are cool.'],
+        [1.3, 'Fault', 'The middle cell heats up.'],
+        [2.1, 'Venting', 'Heat and infrared rays leave the failing cell.'],
+        [2.5, 'Impact', 'Heat reaches the gaps on both sides.'],
+        [5.4, 'Spread or hold', 'Neighbors heat up, or stay cool behind the boards.'],
+        [6.3, 'Outcome', 'Full-module runaway, or the heat stays in one cell.'],
+        [99, 'Reset', 'The sequence returns to the start.']
       ],
       stageMark: '.',
-      heroPause: 'Pause animation', heroPlay: 'Play animation',
+      heroPause: 'Pause video', heroPlay: 'Play video',
       pause: 'Pause', play: 'Play',
       menuOpen: 'Open menu', menuClose: 'Close menu'
     },
     ko: {
       stages: [
-        [13, '정상 작동', '다섯 개 셀이 모두 정상 온도입니다.'],
-        [21, '고장 발생', '가운데 셀이 가열됩니다.'],
-        [27, '벤팅', '고장 난 셀에서 열과 적외선이 방출됩니다.'],
-        [35, '도달', '열이 양쪽 셀 사이 틈에 도달합니다.'],
-        [47, '확산 또는 차단', '이웃 셀이 가열되거나, 보드 뒤에서 온도를 유지합니다.'],
-        [61, '결과', '모듈 전체가 열폭주에 이르거나, 셀 하나만 식어 갑니다.'],
-        [66, '처음으로', '처음 장면으로 돌아갑니다.']
+        [0.8, '정상 작동', '다섯 개 셀이 모두 정상 온도입니다.'],
+        [1.3, '고장 발생', '가운데 셀이 가열됩니다.'],
+        [2.1, '벤팅', '고장 난 셀에서 열과 적외선이 방출됩니다.'],
+        [2.5, '도달', '열이 양쪽 셀 사이 틈에 도달합니다.'],
+        [5.4, '확산 또는 차단', '이웃 셀이 가열되거나, 보드 뒤에서 온도를 유지합니다.'],
+        [6.3, '결과', '모듈 전체가 열폭주에 이르거나, 열이 셀 하나에 머뭅니다.'],
+        [99, '처음으로', '처음 장면으로 돌아갑니다.']
       ],
       stageMark: ':',
-      heroPause: '애니메이션 일시정지', heroPlay: '애니메이션 재생',
+      heroPause: '영상 일시정지', heroPlay: '영상 재생',
       pause: '일시정지', play: '재생',
       menuOpen: '메뉴 열기', menuClose: '메뉴 닫기'
     }
@@ -48,189 +48,139 @@
   root.classList.toggle('reduced-motion', reduced);
 
   /* ------------------------------------------------------------------
-   * Propagation animation
-   * A "group" is one clock and the canvases it drives: the hero has its own,
-   * and the two comparison canvases share one, so they are always on the same frame.
+   * How-it-works videos: the hero loop and the two comparison clips (3D renders).
+   * Without JavaScript, or with reduced motion, each video shows its poster, a still of the
+   * key moment, and nothing is downloaded. Otherwise a video loads as it nears the screen and
+   * plays only while visible. With Save-Data on, videos start paused behind their play button.
    * ------------------------------------------------------------------ */
-  var AP = window.AerothermPropagation;
-  var VIEW = { x: 140, y: 0, w: 880, h: 675 };   // crop of the 1200 x 675 scene around the module
-  var groups = [];
-  var rafId = 0, lastTick = 0;
+  var saveData = !!(navigator.connection && navigator.connection.saveData);
+  var motionListeners = [];
 
   var STAGES = TEXT.stages;
-  function stageAt(frame) {
-    for (var i = 0; i < STAGES.length; i++) if (frame < STAGES[i][0]) return STAGES[i];
+  function stageAt(t) {
+    for (var i = 0; i < STAGES.length; i++) if (t < STAGES[i][0]) return STAGES[i];
     return STAGES[STAGES.length - 1];
   }
 
-  function makeGroup(el, opts) {
-    var group = {
-      el: el,
-      t: 0,                         // elapsed ms on this group's clock
-      playing: !!opts.autoplay,
-      visible: false,
-      fixedFrame: opts.fixedFrame,  // always a still (the product figure)
-      players: [],
-      onFrame: opts.onFrame || null,
-      onState: opts.onState || null
-    };
-    $$('.prop', el).forEach(function (wrap) {
-      var canvas = $('canvas', wrap);
-      if (!canvas || !canvas.getContext) return;
-      group.players.push({
-        wrap: wrap,
-        canvas: canvas,
-        variant: wrap.getAttribute('data-variant') === 'without' ? 'without' : 'with',
-        still: parseFloat(wrap.getAttribute('data-still')) || 32,
-        renderer: AP.createRenderer(canvas, { view: VIEW })
-      });
-    });
-    group.frame = function () { return AP.frameAt(group.t); };
-    group.render = function () {
-      var f = group.frame();
-      group.players.forEach(function (p) {
-        if (!p.renderer.resize()) return;
-        // Reduced motion and fixed stills: each canvas shows its own still frame.
-        var frame = group.fixedFrame ? group.fixedFrame : reduced ? p.still : f;
-        p.renderer.draw(p.variant, frame);
-        p.wrap.classList.add('is-ready');
-      });
-      if (group.onFrame) group.onFrame(f);
-    };
-    group.setPlaying = function (on) {
-      group.playing = on;
-      if (group.onState) group.onState(on);
-      kick();
-    };
-    groups.push(group);
-
-    // Pause while off screen.
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (entries) {
-        group.visible = entries[entries.length - 1].isIntersecting;
-        if (group.visible) { group.render(); kick(); }
-      }, { rootMargin: '80px 0px' }).observe(el);
-    } else {
-      group.visible = true;
-    }
-    // Keep the bitmap matched to the container.
-    if ('ResizeObserver' in window) {
-      var ro = new ResizeObserver(function () { group.render(); });
-      group.players.forEach(function (p) { ro.observe(p.canvas); });
-    } else {
-      window.addEventListener('resize', group.render);
-    }
-    group.render();
-    return group;
+  function loadVideo(v) {
+    if (v.getAttribute('preload') !== 'auto') { v.setAttribute('preload', 'auto'); v.load(); }
+  }
+  function playVideo(v) {
+    var p = v.play();
+    if (p && p.catch) p.catch(function () {});   // playback refused: the poster stays and the button still works
+  }
+  function showPoster(v) {
+    // Reduced motion turned on after a video started: reloading without preload puts the poster back.
+    if (v.getAttribute('preload') === 'auto') { v.pause(); v.setAttribute('preload', 'none'); v.load(); }
+  }
+  function watchVisible(el, cb) {
+    if (!('IntersectionObserver' in window)) { cb(true); return; }
+    new IntersectionObserver(function (entries) {
+      cb(entries[entries.length - 1].isIntersecting);
+    }, { rootMargin: '120px 0px' }).observe(el);
   }
 
-  function isRunning(g) { return g.playing && g.visible && !reduced && !g.fixedFrame; }
-
-  function tick(now) {
-    var dt = Math.min(now - lastTick, 100);   // a background tab or a long task never skips ahead
-    lastTick = now;
-    var active = false;
-    groups.forEach(function (g) {
-      if (!isRunning(g)) return;
-      g.t = (g.t + dt) % AP.CYCLE_MS;
-      g.render();
-      active = true;
-    });
-    rafId = active ? window.requestAnimationFrame(tick) : 0;
-  }
-  function kick() {
-    if (rafId || doc.hidden || !groups.some(isRunning)) return;
-    lastTick = window.performance.now();
-    rafId = window.requestAnimationFrame(tick);
-  }
-
-  function initPropagation() {
-    if (!AP || !window.requestAnimationFrame) return;
-
-    // Hero: with Aerotherm, looping, with its own pause button.
-    var heroEl = $('[data-prop-hero]');
-    if (heroEl) {
-      var heroBtn = $('[data-toggle]', heroEl), heroLabel = heroBtn && $('[data-toggle-label]', heroBtn);
-      var hero = makeGroup(heroEl, {
-        autoplay: true,
-        onState: function (on) {
-          heroEl.classList.toggle('is-paused', !on);
-          if (heroLabel) heroLabel.textContent = on ? TEXT.heroPause : TEXT.heroPlay;
-        }
-      });
-      if (heroBtn) heroBtn.addEventListener('click', function () { hero.setPlaying(!hero.playing); });
+  // Hero: one looping video with its own pause button.
+  function initHeroVideo() {
+    var fig = $('[data-hero-video]'), video = fig && $('video', fig);
+    if (!video) return;
+    var btn = $('[data-toggle]', fig), label = btn && $('[data-toggle-label]', btn);
+    var wanted = !saveData, visible = false;
+    function update() {
+      fig.classList.toggle('is-paused', !wanted);
+      if (label) label.textContent = wanted ? TEXT.heroPause : TEXT.heroPlay;
+      if (reduced) { showPoster(video); return; }
+      if (wanted && visible) { loadVideo(video); playVideo(video); } else video.pause();
     }
+    if (btn) btn.addEventListener('click', function () { wanted = !wanted; update(); });
+    watchVisible(fig, function (on) { visible = on; update(); });
+    motionListeners.push(update);
+    update();
+  }
 
-    // Comparison: two canvases, one clock, play/pause and a scrubber.
-    var cmpEl = $('[data-compare]');
-    if (cmpEl) {
-      var controls = $('.compare__controls', cmpEl);
-      var btn = $('[data-toggle]', cmpEl), label = btn && $('[data-toggle-label]', btn);
-      var scrub = $('[data-scrub]', cmpEl), stageOut = $('[data-stage]', cmpEl);
-      var scrubbing = false, lastStage = null;
-      var cmp = makeGroup(cmpEl, {
-        autoplay: true,
-        onFrame: function (f) {
-          if (!scrub) return;
-          var maxFrame = parseFloat(scrub.max) || AP.LAST_FRAME;   // the scrubber ends on the end state
-          var shown = Math.min(f, maxFrame);
-          if (!scrubbing) scrub.value = shown;
-          scrub.style.setProperty('--fill', ((shown - 1) / (maxFrame - 1) * 100).toFixed(2) + '%');
-          var stage = stageAt(f);
-          if (stage !== lastStage) {
-            lastStage = stage;
-            scrub.setAttribute('aria-valuetext', stage[1] + ': ' + stage[2]);
-            if (stageOut) stageOut.innerHTML = '<b>' + stage[1] + TEXT.stageMark + '</b> ' + stage[2];
-          }
-        },
-        onState: function (on) {
-          if (controls) controls.classList.toggle('is-paused', !on);
-          if (label) label.textContent = on ? TEXT.pause : TEXT.play;
-        }
-      });
-      if (btn) btn.addEventListener('click', function () { cmp.setPlaying(!cmp.playing); });
+  // Comparison: two clips on one clock (the "with" clip leads), play/pause, a scrubber and a stage line.
+  function initCompareVideos() {
+    var cmp = $('[data-compare]');
+    var videos = cmp ? $$('video', cmp) : [];
+    if (videos.length < 2) return;
+    var lead = $('[data-variant="with"] video', cmp) || videos[0];
+    var controls = $('.compare__controls', cmp);
+    var btn = $('[data-toggle]', cmp), label = btn && $('[data-toggle-label]', btn);
+    var scrub = $('[data-scrub]', cmp), stageOut = $('[data-stage]', cmp);
+    var end = scrub ? parseFloat(scrub.max) : 6.3;   // the scrubber stops on the outcome, before the fade
+    var wanted = !saveData, visible = false, lastStage = null, raf = 0;
+
+    function each(fn) { videos.forEach(fn); }
+    function align() {
+      var t = lead.currentTime;
+      each(function (v) { if (v !== lead && Math.abs(v.currentTime - t) > 0.08) v.currentTime = t; });
+    }
+    function show(t) {
       if (scrub) {
-        // Scrubbing pauses playback and moves both canvases to the chosen frame.
-        scrub.addEventListener('input', function () {
-          scrubbing = true;
-          if (cmp.playing) cmp.setPlaying(false);
-          cmp.t = AP.timeAt(parseFloat(scrub.value));
-          cmp.render();
-          scrubbing = false;
-        });
+        var shown = Math.min(t, end);
+        if (doc.activeElement !== scrub || !lead.paused) scrub.value = shown;
+        scrub.style.setProperty('--fill', (shown / end * 100).toFixed(2) + '%');
       }
-      // Small screens show one canvas at a time; the switch flips between them on the same frame.
-      var views = $$('.compare__switch [data-show]', cmpEl);
-      if (views.length) {
-        cmpEl.setAttribute('data-view', 'with');
-        views.forEach(function (b) {
-          b.addEventListener('click', function () {
-            cmpEl.setAttribute('data-view', b.getAttribute('data-show'));
-            views.forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
-            cmp.render();
-          });
-        });
+      var stage = stageAt(t);
+      if (stage !== lastStage) {
+        lastStage = stage;
+        if (scrub) scrub.setAttribute('aria-valuetext', stage[1] + ': ' + stage[2]);
+        if (stageOut) stageOut.innerHTML = '<b>' + stage[1] + TEXT.stageMark + '</b> ' + stage[2];
       }
-      cmp.render();
     }
+    function tick() {
+      show(lead.currentTime);
+      align();
+      raf = lead.paused ? 0 : window.requestAnimationFrame(tick);
+    }
+    function update() {
+      if (controls) controls.classList.toggle('is-paused', !wanted);
+      if (label) label.textContent = wanted ? TEXT.pause : TEXT.play;
+      if (reduced) { each(showPoster); return; }
+      if (wanted && visible) { each(loadVideo); align(); each(playVideo); }
+      else each(function (v) { v.pause(); });
+    }
+    lead.addEventListener('playing', function () { if (!raf) raf = window.requestAnimationFrame(tick); });
+    lead.addEventListener('seeked', function () { show(lead.currentTime); });
+    if (btn) btn.addEventListener('click', function () { wanted = !wanted; update(); });
+    if (scrub) {
+      // Scrubbing pauses both clips and moves them to the chosen moment.
+      scrub.addEventListener('input', function () {
+        if (wanted) { wanted = false; update(); }
+        var t = parseFloat(scrub.value);
+        each(function (v) { loadVideo(v); v.currentTime = t; });
+        show(t);
+      });
+    }
+    // Small screens show one clip at a time; the switch flips between them at the same moment.
+    var views = $$('.compare__switch [data-show]', cmp);
+    if (views.length) {
+      cmp.setAttribute('data-view', 'with');
+      views.forEach(function (b) {
+        b.addEventListener('click', function () {
+          cmp.setAttribute('data-view', b.getAttribute('data-show'));
+          views.forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+        });
+      });
+    }
+    watchVisible(cmp, function (on) { visible = on; update(); });
+    motionListeners.push(update);
+    show(0);
+    update();
+  }
 
-    // Product figure: a still of the cool module with its boards.
-    $$('[data-prop-still]').forEach(function (el) {
-      makeGroup(el, { fixedFrame: parseFloat(el.getAttribute('data-prop-still')) || 8 });
-    });
-
-    doc.addEventListener('visibilitychange', kick);
+  function initVideos() {
+    initHeroVideo();
+    initCompareVideos();
     if (motionQuery) {
       var onMotionChange = function (e) {
         reduced = e.matches;
         root.classList.toggle('reduced-motion', reduced);
-        groups.forEach(function (g) { g.render(); });
-        kick();
+        motionListeners.forEach(function (fn) { fn(); });
       };
       if (motionQuery.addEventListener) motionQuery.addEventListener('change', onMotionChange);
       else if (motionQuery.addListener) motionQuery.addListener(onMotionChange);
     }
-    kick();
   }
 
   /* ------------------------------------------------------------------
@@ -308,7 +258,7 @@
     settleHashTarget();
     initNav();
     initSectionHighlight();
-    initPropagation();
+    initVideos();
   }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init);
   else init();
