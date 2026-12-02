@@ -169,9 +169,25 @@
     update();
   }
 
+  // Radiation panel: two short seamless loops with no shared clock; each plays while it is on screen.
+  // With reduced motion or Save-Data, the poster (every path drawn at once) is the still.
+  function initPanelVideos() {
+    $$('.rad-video').forEach(function (video) {
+      var visible = false;
+      function update() {
+        if (reduced || saveData) { showPoster(video); return; }
+        if (visible) { loadVideo(video); playVideo(video); } else video.pause();
+      }
+      watchVisible(video, function (on) { visible = on; update(); });
+      motionListeners.push(update);
+      update();
+    });
+  }
+
   function initVideos() {
     initHeroVideo();
     initCompareVideos();
+    initPanelVideos();
     if (motionQuery) {
       var onMotionChange = function (e) {
         reduced = e.matches;
