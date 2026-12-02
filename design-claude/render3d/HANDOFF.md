@@ -45,6 +45,14 @@ photoreal pass and lay each one beside its 3D source. Reject any output where:
   reaches the visible narrow face early in the 5.1-6.4 s phase; the end state is unchanged.
 - Video: 1040x800, 24 fps, 216 frames, 32 samples (about 30 s a frame on 4 CPU cores), rendered to
   `drafts/final/`.
+- Heat colour: the wrap used to turn brown just ahead of the glow, which read as a muddy phase between blue and
+  orange (worst in the comparison clips). The scorch is now dark red, starts where the glow starts, and carries a
+  small red emission floor, so the change reads blue -> red -> orange -> amber, like the site's existing palette.
+- Comparison (owner chose two short videos): `scene.py compare-with|compare-without`, 7 s, same fixed camera
+  (the video's end framing). Middle cell 0.8-2.1 s; without boards the neighbours follow 2.5-3.8 s and the outer
+  cells 4.1-5.4 s, with no light linking (the glow reaching them is the point); hold to 6.3 s, fade 6.3-6.9 s.
+  Rendered at 640x492, 20 samples.
+- Product section: the owner chose the insert still.
 
 ## Then: step 5
 - Site changes go in both `site/index.html` and `site/ko/index.html`: the hero video (autoplay, muted, small file;

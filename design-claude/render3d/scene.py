@@ -6,6 +6,9 @@ Stills:     python3 scene.py <shot> <out.png> <width> <height> <samples>
                    block   middle cell in thermal runaway, heat held at the boards on both sides
 Animation:  python3 scene.py anim <out_dir> <width> <height> <samples> <fps> [first_frame last_frame]
             writes <out_dir>/f0001.png ... (transparent PNGs; run post.py on each, then encode)
+Comparison: python3 scene.py compare-with|compare-without <out_dir> <width> <height> <samples> <fps> [first last]
+            the same fixed camera and clock for both clips: with boards the heat stops at the middle cell,
+            without them it reaches the neighbours and then the outer cells
 
 Cell dimensions are plausible, not product data: 26.5 x 148 x 98 mm.
 Board: matte white sheet, no film (the film in the product photos is packaging), 1.2 mm thick
@@ -186,14 +189,14 @@ def render(p, out):
         h = math(m, 'SUBTRACT', 1.0, OUT(ln, 'Value'), clamp=True)              # 1 at the core, 0 at the rim
         front = 1.0 - 1.12 * heat ** 0.4      # the front reaches the visible narrow face early in the heat phase, full spread at heat = 1
         g = remap(m, h, front, front + 0.9, 0.0, 1.0, False)                    # glowing region grows with heat
-        scorch = remap(m, h, front - 0.16, front + 0.06)                         # wrap browns just ahead of the glow
+        scorch = remap(m, h, front + 0.0, front + 0.10)                          # the wrap turns dark red only where it glows
         mot, _ = noise(m, co, 160, 5.0, 0.6)                                    # uneven, blistered surface
-        base = mix(m, scorch, FILM_BLUE, (0.12, 0.035, 0.02, 1))
+        base = mix(m, scorch, FILM_BLUE, (0.25, 0.02, 0.01, 1))                 # dark red, not brown: blue never passes through a muddy tone
         m.node_tree.links.new(base, b.inputs['Base Color'])
-        col = ramp(m, g, [(0.0, (0.35, 0.02, 0.008, 1)), (0.3, (0.80, 0.06, 0.012, 1)), (0.55, (1.0, 0.22, 0.03, 1)),
+        col = ramp(m, g, [(0.0, (0.75, 0.05, 0.012, 1)), (0.3, (0.90, 0.09, 0.015, 1)), (0.55, (1.0, 0.22, 0.03, 1)),
                           (0.8, (1.0, 0.42, 0.07, 1)), (1.0, (1.0, 0.62, 0.16, 1))])
         m.node_tree.links.new(col, b.inputs['Emission Color'])
-        s = math(m, 'MULTIPLY', math(m, 'POWER', g, 1.2), 1.7 * heat)
+        s = math(m, 'MULTIPLY', math(m, 'ADD', math(m, 'MULTIPLY', scorch, 0.3), math(m, 'POWER', g, 1.2)), 1.7 * heat)   # a red floor where heat has arrived
         s = math(m, 'MULTIPLY', s, remap(m, mot, 0.3, 0.7, 0.72, 1.12, False))
         bump(m, b, mot, 0.25, 0.0004)
         put(m, b.inputs['Emission Strength'], s)
@@ -212,7 +215,6 @@ def render(p, out):
     grain, _ = noise(M_PLATE, coords(M_PLATE), 3000, 2.0, 0.5)
     bump(M_PLATE, pb, grain, 0.08, 0.00002)
     M_PLASTIC_K, _ = principled('plastic black', **{'Base Color': (0.025, 0.027, 0.03, 1), 'Roughness': 0.5})
-    M_GLOW_HOLE, gb = principled('open vent', **{'Base Color': (0.05, 0.01, 0.005, 1), 'Emission Color': (1.0, 0.32, 0.05, 1)})
 
     # ---------- geometry helpers ----------
     def finish(o, m, bevel, segments=4):
@@ -258,8 +260,9 @@ def render(p, out):
         # vent: raised oval rim and a thin foil disc (burst open when the cell runs away)
         cyl(f'cell{i}.ventrim', 0.0058, 0.0004, (x, 0, LID_Z + 0.0001), M_LID, (1, 2.2, 1), 0.00012)
         if hot and heat > 0.35:
-            cyl(f'cell{i}.venthole', 0.0046, 0.00045, (x, 0, LID_Z + 0.00012), M_GLOW_HOLE, (1, 2.2, 1), 0.0001)
-            gb.inputs['Emission Strength'].default_value = 1.6 * heat
+            vm, _ = principled(f'open vent {i}', **{'Base Color': (0.05, 0.01, 0.005, 1), 'Emission Color': (1.0, 0.32, 0.05, 1),
+                                                    'Emission Strength': 1.6 * heat})
+            cyl(f'cell{i}.venthole', 0.0046, 0.00045, (x, 0, LID_Z + 0.00012), vm, (1, 2.2, 1), 0.0001)
         else:
             cyl(f'cell{i}.ventfoil', 0.0046, 0.00045, (x, 0, LID_Z + 0.00008), M_VENT, (1, 2.2, 1), 0.0001)
         cyl(f'cell{i}.port', 0.0021, 0.0007, (x, -flip * WD * 0.13, LID_Z + 0.0002), M_LID, (1, 1, 1), 0.00015)
@@ -277,30 +280,35 @@ def render(p, out):
     x0 = -pitch * (N - 1) / 2
     heat = p['heat']
     hot_i = N // 2
+    heats = p.get('heats') or [heat if i == hot_i else 0.0 for i in range(N)]   # per cell, 0 = cool
+    boards_on = p.get('boards', True)
     wraps = []
     for i in range(N):
-        hot = (i == hot_i and heat > 0)
-        wraps.append(cell(i, x0 + i * pitch, hot_material(heat) if hot else M_FILM, hot, heat))
+        wraps.append(cell(i, x0 + i * pitch, hot_material(heats[i]) if heats[i] > 0 else M_FILM, heats[i] > 0, heats[i]))
     lifts = p['lifts']
     tilts = p.get('tilts', [0.0] * (N - 1))
     core_z = (FILM_TOP - 0.0002) / 2 - 0.004 - (BOARD_Z0 + BOARD_H / 2)   # hot core height in board coordinates
-    for j in range(N - 1):
+    warm_boards = []
+    for j in range(N - 1 if boards_on else 0):
         bx = x0 + (j + 0.5) * pitch
-        side = 0
-        if heat > 0 and j == hot_i - 1: side = 1      # board left of the hot cell: its +x face is the hot one
-        if heat > 0 and j == hot_i: side = -1
-        board(j, bx, lifts[j], board_material(side, heat, core_z) if side else board_material(), tilts[j])
+        hl, hr = heats[j], heats[j + 1]          # board j sits between cell j (its -x face) and cell j+1 (its +x face)
+        side, hb = (1, hr) if hr > 0 and hr >= hl else ((-1, hl) if hl > 0 else (0, 0.0))
+        if side: warm_boards.append(f'board{j}')
+        board(j, bx, lifts[j], board_material(side, hb, core_z) if side else board_material(), tilts[j])
 
-    if heat > 0:
-        # Light linking: the glowing cell and the hot faces of its two boards do not light the other cells.
+    hot_cells = [i for i in range(N) if heats[i] > 0]
+    if boards_on and hot_cells:
+        # Light linking: the glowing cells and the hot faces of their boards do not light the cool cells.
         # Physically some of that glow would glint off the neighbours' metal tops, but in a concept image an
         # orange glint on a neighbour reads as heat that got through, which is the opposite of the point.
+        # Without boards nothing is held back: the glow reaching the neighbours is the point of that clip.
+        hot_prefix = tuple(f'cell{i}.' for i in hot_cells)
         cool = bpy.data.collections.new('cells kept cool')
         for o in bpy.data.objects:
-            if o.name.startswith('cell') and not o.name.startswith(f'cell{hot_i}.'): cool.objects.link(o)
+            if o.name.startswith('cell') and not o.name.startswith(hot_prefix): cool.objects.link(o)
         for k_ in range(len(cool.collection_objects)): cool.collection_objects[k_].light_linking.link_state = 'EXCLUDE'
         for o in bpy.data.objects:
-            if o.name.startswith(f'cell{hot_i}.') or o.name in (f'board{hot_i - 1}', f'board{hot_i}'):
+            if o.name.startswith(hot_prefix) or o.name in warm_boards:
                 o.light_linking.receiver_collection = cool
 
     half = pitch * (N - 1) / 2 + T / 2
@@ -405,16 +413,30 @@ def frame_params(t):
                 target=(lerp(a['target'][0], b['target'][0], u), 0.0, lerp(a['target'][2], b['target'][2], ss((t - 0.4) / 3.4))),
                 lens=lerp(a['lens'], b['lens'], u), exposure=lerp(a['exposure'], b['exposure'], u))
 
+# ---------- comparison: same camera and clock, with and without boards ----------
+CMP_DURATION = 7.0               # 2.1-6.3 s holds the outcome; the encode fades 6.3-6.9 s to the page colour
+
+def compare_params(t, variant):
+    heats = [0.0] * N
+    heats[N // 2] = ss((t - 0.8) / 1.3)                            # 0.8-2.1 s: the middle cell runs away
+    if variant == 'without':                                       # no boards: the neighbours follow, then the outer cells
+        heats[1] = heats[3] = ss((t - 2.5) / 1.3)
+        heats[0] = heats[4] = ss((t - 4.1) / 1.3)
+    e = ANIM_END
+    return dict(gap=DIAGRAM_GAP, lifts=[0.0] * (N - 1), heat=max(heats), heats=heats, boards=(variant == 'with'),
+                module=False, key=KEY, cam=e['cam'], target=e['target'], lens=e['lens'], exposure=e['exposure'])
+
 if __name__ == '__main__':
-    if SHOT == 'anim':
+    if SHOT == 'anim' or SHOT in ('compare-with', 'compare-without'):
         import os
-        fps = int(ARGS[5]); total = int(round(DURATION * fps))
+        clock = frame_params if SHOT == 'anim' else (lambda t: compare_params(t, SHOT.split('-', 1)[1]))
+        fps = int(ARGS[5]); total = int(round((DURATION if SHOT == 'anim' else CMP_DURATION) * fps))
         first, last = (int(ARGS[6]), int(ARGS[7])) if len(ARGS) > 7 else (1, total)
         os.makedirs(OUT, exist_ok=True)
         for f in range(first, last + 1):
             path = os.path.join(OUT, 'f%04d.png' % f)
             if os.path.exists(path): continue
-            secs = render(frame_params((f - 1) / fps), path)
+            secs = render(clock((f - 1) / fps), path)
             print('FRAME %d/%d %.1fs' % (f, total, secs), flush=True)
     else:
         print('RENDER_SECONDS %.1f  %s %dx%d %dspp' % (render(SHOTS[SHOT], OUT), SHOT, W, H, SPP))
