@@ -391,7 +391,7 @@ sub { font-size: 0.72em; line-height: 0; }
 .rad-compare h4 { text-align: center; font-size: clamp(0.875rem, 0.8rem + 0.3vw, 1.0625rem); font-weight: 500; }
 .rad-compare p { text-align: center; font-size: var(--fs-label); line-height: 1.4; color: var(--color-text); }
 .rad-controls { grid-column: 1 / -1; display: flex; justify-content: flex-end; margin-top: var(--space-8); }
-.rad-video { display: block; width: 100%; height: auto; aspect-ratio: 640 / 440; border-radius: 4px; background: var(--color-bg); }
+.rad-video { display: block; width: 100%; height: auto; aspect-ratio: 640 / 448; border-radius: 4px; background: var(--color-bg); }
 
 /* Conductivity panel */
 .kappa { margin-top: var(--space-24); }
