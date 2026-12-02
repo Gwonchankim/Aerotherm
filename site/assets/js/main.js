@@ -194,17 +194,19 @@
     show(0);
   }
 
-  // Radiation panel: two short seamless loops with no shared clock, one play/pause button for both.
+  // Radiation and Knudsen panels: two short seamless loops each, with no shared clock, one play/pause button per panel.
   function initPanelVideos() {
-    var panel = $('.rad-compare'), videos = panel ? $$('.rad-video', panel) : [];
-    if (!videos.length) return;
-    var btn = $('[data-rad-toggle]', panel);
-    var setLabel = function () {};
-    var player = makePlayer({ videos: videos, el: panel, onState: function (on) {
-      if (btn) btn.classList.toggle('is-paused', !on); setLabel(on);
-    } });
-    setLabel = bindButton(btn, player, [TEXT.heroPause, TEXT.heroPlay]);
-    setLabel(player.wanted);
+    $$('.rad-compare').forEach(function (panel) {
+      var videos = $$('.rad-video', panel);
+      if (!videos.length) return;
+      var btn = $('[data-rad-toggle]', panel);
+      var setLabel = function () {};
+      var player = makePlayer({ videos: videos, el: panel, onState: function (on) {
+        if (btn) btn.classList.toggle('is-paused', !on); setLabel(on);
+      } });
+      setLabel = bindButton(btn, player, [TEXT.heroPause, TEXT.heroPlay]);
+      setLabel(player.wanted);
+    });
   }
 
   function initVideos() {

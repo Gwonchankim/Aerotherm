@@ -311,12 +311,6 @@ sub { font-size: 0.72em; line-height: 0; }
 .icon .dot-blue, .icon .dot-warm { fill: currentColor; }
 /* Icons are static: only the diagrams that explain a mechanism move. */
 .ic-mol { transform: translate(var(--ax), var(--ay)); }
-/* A molecule on a closed triangular chord path (also used by the Knudsen panel) */
-@keyframes tri-path {
-  0%, 100% { transform: translate(var(--ax), var(--ay)); }
-  33.333% { transform: translate(var(--bx), var(--by)); }
-  66.667% { transform: translate(var(--cx), var(--cy)); }
-}
 
 /* ---------- About ---------- */
 .about__grid { display: grid; gap: var(--space-32); }
@@ -363,10 +357,6 @@ sub { font-size: 0.72em; line-height: 0; }
 .principle > p { margin-top: var(--space-24); }
 .principle > p + p { margin-top: var(--space-12); }
 
-/* Knudsen panel: molecules bounce between pore walls (2.4 s, linear between collisions) */
-.fig-knudsen .mol { fill: var(--color-blue); transform: translate(var(--ax), var(--ay)); animation: tri-path 2.4s linear infinite; }
-.fig-knudsen .mol:nth-of-type(2n) { animation-delay: -0.9s; }
-.fig-knudsen .mol:nth-of-type(3n) { animation-delay: -1.7s; }
 .fig-label { font-family: var(--font-body); font-weight: 500; fill: var(--color-navy); }
 
 /* Solid-conduction panel: warm pulses fade as they travel the silica network */
@@ -384,7 +374,8 @@ sub { font-size: 0.72em; line-height: 0; }
   100% { transform: translate(var(--x1), var(--y1)); opacity: 0; }
 }
 
-/* Radiation panel: two 3D loops (design-claude/render3d/scene_ir.py); each poster, a long exposure of every path, is the still */
+/* Radiation and Knudsen panels: two 3D loops each (design-claude/render3d/scene_ir.py, scene_kn.py); the posters are
+   the stills (radiation: a long exposure of every path; Knudsen: a frame with the relay under way) */
 .rad-compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .rad-compare__col { padding-inline: var(--space-4); }
 .rad-compare__col + .rad-compare__col { box-shadow: -1px 0 0 var(--color-rule); }
@@ -392,6 +383,7 @@ sub { font-size: 0.72em; line-height: 0; }
 .rad-compare p { text-align: center; font-size: var(--fs-label); line-height: 1.4; color: var(--color-text); }
 .rad-controls { grid-column: 1 / -1; display: flex; justify-content: flex-end; margin-top: var(--space-8); }
 .rad-video { display: block; width: 100%; height: auto; aspect-ratio: 640 / 448; border-radius: 4px; background: var(--color-bg); }
+.rad-video--kn { aspect-ratio: 480 / 368; }
 
 /* Conductivity panel */
 .kappa { margin-top: var(--space-24); }

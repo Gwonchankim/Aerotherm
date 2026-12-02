@@ -166,35 +166,27 @@ if (location.protocol !== 'file:') {
           <div class="principle__fig rad-compare">
             <figure class="rad-compare__col">
               <h4>Open air</h4>
-              <svg class="fig-knudsen" viewBox="16 54 418 318" role="img" aria-label="Diagram: open air. Molecules collide with each other after travelling about 70 nanometres on average, the mean free path.">
-                <rect x="20" y="58" width="410" height="310" rx="20" fill="#F1F5F8" stroke="#CFDDE6" stroke-width="2"/>
-                <path d="M80 330h290" fill="none" stroke="#405363" stroke-width="3" stroke-dasharray="10 8"/>
-                <path d="M80 316v28M370 316v28" fill="none" stroke="#405363" stroke-width="3"/>
-                <circle class="mol" r="8" style="--ax:80px;--ay:120px;--bx:250px;--by:280px;--cx:370px;--cy:110px"/>
-                <circle class="mol" r="8" style="--ax:380px;--ay:290px;--bx:120px;--by:250px;--cx:220px;--cy:100px"/>
-                <circle class="mol" r="8" style="--ax:150px;--ay:180px;--bx:340px;--by:200px;--cx:260px;--cy:290px"/>
-                <circle class="mol" r="8" style="--ax:300px;--ay:100px;--bx:90px;--by:300px;--cx:390px;--cy:230px"/>
-                <circle class="mol" r="8" style="--ax:220px;--ay:240px;--bx:390px;--by:150px;--cx:100px;--cy:110px"/>
-                <circle class="mol" r="8" style="--ax:60px;--ay:270px;--bx:200px;--by:130px;--cx:330px;--cy:290px"/>
-                <circle class="mol" r="8" style="--ax:400px;--ay:120px;--bx:170px;--by:300px;--cx:60px;--cy:160px"/>
-              </svg>
+              <video class="rad-video rad-video--kn" width="480" height="368" muted loop playsinline preload="none" poster="assets/img/knudsen-air-poster.webp" aria-label="Video: open air between a hot cell on the left and its neighbor on the right. Molecules that touch the hot cell leave fast and glowing orange and hand their heat on when they hit other molecules; one that reaches the neighbor flashes there and comes back slow and blue.">
+                <source src="assets/video/knudsen-air.webm" type="video/webm">
+                <source src="assets/video/knudsen-air.mp4" type="video/mp4">
+              </video>
               <p>Molecules hit each other · mean free path ≈ 70&nbsp;nm</p>
             </figure>
             <figure class="rad-compare__col">
               <h4>Nanopores</h4>
-              <svg class="fig-knudsen" viewBox="446 54 418 318" role="img" aria-label="Diagram: pores smaller than 70 nanometres. Each molecule hits the pore walls instead of other molecules.">
-                <rect x="450" y="58" width="410" height="310" rx="20" fill="#E0E9EF" stroke="#CFDDE6" stroke-width="2"/>
-                <g fill="#F6F9FB" stroke="#6F8FA4" stroke-width="3.5">
-                  <ellipse cx="565" cy="140" rx="70" ry="54"/><ellipse cx="755" cy="140" rx="70" ry="54"/>
-                  <ellipse cx="565" cy="268" rx="70" ry="54"/><ellipse cx="755" cy="268" rx="70" ry="54"/>
-                </g>
-                <circle class="mol" r="7" style="--ax:530px;--ay:132px;--bx:602px;--by:150px;--cx:570px;--cy:108px"/>
-                <circle class="mol" r="7" style="--ax:792px;--ay:140px;--bx:720px;--by:118px;--cx:752px;--cy:165px"/>
-                <circle class="mol" r="7" style="--ax:600px;--ay:252px;--bx:532px;--by:268px;--cx:560px;--cy:228px"/>
-                <circle class="mol" r="7" style="--ax:720px;--ay:240px;--bx:788px;--by:262px;--cx:748px;--cy:286px"/>
-              </svg>
+              <video class="rad-video rad-video--kn" width="480" height="368" muted loop playsinline preload="none" poster="assets/img/knudsen-pores-poster.webp" aria-label="Video: the same gap filled with a board cut open to show its pores, one molecule in each. The molecules only hit their pore walls. Those next to the hot cell turn warm, the rest stay cool and blue, and none reaches the neighbor.">
+                <source src="assets/video/knudsen-pores.webm" type="video/webm">
+                <source src="assets/video/knudsen-pores.mp4" type="video/mp4">
+              </video>
               <p>Molecules hit the walls · pores &lt; 70&nbsp;nm</p>
             </figure>
+            <div class="rad-controls">
+              <button class="icon-btn" type="button" data-rad-toggle>
+                <svg class="i-pause" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true" focusable="false"><rect x="1.5" y="1" width="3" height="10" rx="1"/><rect x="7.5" y="1" width="3" height="10" rx="1"/></svg>
+                <svg class="i-play" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true" focusable="false"><path d="M2.5 1.2v9.6a.6.6 0 0 0 .9.5l8-4.8a.6.6 0 0 0 0-1l-8-4.8a.6.6 0 0 0-.9.5z"/></svg>
+                <span data-toggle-label>Pause video</span>
+              </button>
+            </div>
           </div>
           <p>The pores in the board are smaller than the mean free path of air molecules (about 70&nbsp;nm at room temperature and atmospheric pressure). Molecules hit the pore walls instead of each other, which sharply cuts heat conduction through the gas, and the pores are too small for convection to develop.</p>
         </article>

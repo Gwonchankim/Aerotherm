@@ -167,35 +167,27 @@ if (location.protocol !== 'file:') {
           <div class="principle__fig rad-compare">
             <figure class="rad-compare__col">
               <h4>일반 공기</h4>
-              <svg class="fig-knudsen" viewBox="16 54 418 318" role="img" aria-label="도식: 일반 공기. 분자가 서로 부딪히며 움직이고, 충돌 사이의 평균 거리(평균 자유 행로)는 약 70나노미터입니다.">
-                <rect x="20" y="58" width="410" height="310" rx="20" fill="#F1F5F8" stroke="#CFDDE6" stroke-width="2"/>
-                <path d="M80 330h290" fill="none" stroke="#405363" stroke-width="3" stroke-dasharray="10 8"/>
-                <path d="M80 316v28M370 316v28" fill="none" stroke="#405363" stroke-width="3"/>
-                <circle class="mol" r="8" style="--ax:80px;--ay:120px;--bx:250px;--by:280px;--cx:370px;--cy:110px"/>
-                <circle class="mol" r="8" style="--ax:380px;--ay:290px;--bx:120px;--by:250px;--cx:220px;--cy:100px"/>
-                <circle class="mol" r="8" style="--ax:150px;--ay:180px;--bx:340px;--by:200px;--cx:260px;--cy:290px"/>
-                <circle class="mol" r="8" style="--ax:300px;--ay:100px;--bx:90px;--by:300px;--cx:390px;--cy:230px"/>
-                <circle class="mol" r="8" style="--ax:220px;--ay:240px;--bx:390px;--by:150px;--cx:100px;--cy:110px"/>
-                <circle class="mol" r="8" style="--ax:60px;--ay:270px;--bx:200px;--by:130px;--cx:330px;--cy:290px"/>
-                <circle class="mol" r="8" style="--ax:400px;--ay:120px;--bx:170px;--by:300px;--cx:60px;--cy:160px"/>
-              </svg>
+              <video class="rad-video rad-video--kn" width="480" height="368" muted loop playsinline preload="none" poster="../assets/img/knudsen-air-poster.webp" aria-label="영상: 왼쪽 뜨거운 셀과 오른쪽 이웃 셀 사이의 일반 공기. 뜨거운 셀에 닿은 분자는 주황빛으로 빠르게 튀어 나가 다른 분자와 부딪히며 열을 넘겨줍니다. 이웃 셀에 닿은 분자는 그곳에 빛을 남기고 느린 파란 분자로 돌아옵니다.">
+                <source src="../assets/video/knudsen-air.webm" type="video/webm">
+                <source src="../assets/video/knudsen-air.mp4" type="video/mp4">
+              </video>
               <p>분자끼리 충돌 · 평균 자유 행로 ≈ 70&nbsp;nm</p>
             </figure>
             <figure class="rad-compare__col">
               <h4>나노 기공</h4>
-              <svg class="fig-knudsen" viewBox="446 54 418 318" role="img" aria-label="도식: 70나노미터보다 작은 나노 기공. 기공 안의 분자는 다른 분자 대신 기공 벽에 부딪힙니다.">
-                <rect x="450" y="58" width="410" height="310" rx="20" fill="#E0E9EF" stroke="#CFDDE6" stroke-width="2"/>
-                <g fill="#F6F9FB" stroke="#6F8FA4" stroke-width="3.5">
-                  <ellipse cx="565" cy="140" rx="70" ry="54"/><ellipse cx="755" cy="140" rx="70" ry="54"/>
-                  <ellipse cx="565" cy="268" rx="70" ry="54"/><ellipse cx="755" cy="268" rx="70" ry="54"/>
-                </g>
-                <circle class="mol" r="7" style="--ax:530px;--ay:132px;--bx:602px;--by:150px;--cx:570px;--cy:108px"/>
-                <circle class="mol" r="7" style="--ax:792px;--ay:140px;--bx:720px;--by:118px;--cx:752px;--cy:165px"/>
-                <circle class="mol" r="7" style="--ax:600px;--ay:252px;--bx:532px;--by:268px;--cx:560px;--cy:228px"/>
-                <circle class="mol" r="7" style="--ax:720px;--ay:240px;--bx:788px;--by:262px;--cx:748px;--cy:286px"/>
-              </svg>
+              <video class="rad-video rad-video--kn" width="480" height="368" muted loop playsinline preload="none" poster="../assets/img/knudsen-pores-poster.webp" aria-label="영상: 같은 틈을 기공이 드러나게 자른 보드가 채우고, 기공마다 분자가 하나씩 있습니다. 분자는 기공 벽에만 부딪힙니다. 뜨거운 셀 쪽 분자만 따뜻해지고 나머지는 차가운 파란색 그대로이며, 이웃 셀까지 가는 분자는 없습니다.">
+                <source src="../assets/video/knudsen-pores.webm" type="video/webm">
+                <source src="../assets/video/knudsen-pores.mp4" type="video/mp4">
+              </video>
               <p>벽과 충돌 · 기공 &lt; 70&nbsp;nm</p>
             </figure>
+            <div class="rad-controls">
+              <button class="icon-btn" type="button" data-rad-toggle>
+                <svg class="i-pause" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true" focusable="false"><rect x="1.5" y="1" width="3" height="10" rx="1"/><rect x="7.5" y="1" width="3" height="10" rx="1"/></svg>
+                <svg class="i-play" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true" focusable="false"><path d="M2.5 1.2v9.6a.6.6 0 0 0 .9.5l8-4.8a.6.6 0 0 0 0-1l-8-4.8a.6.6 0 0 0-.9.5z"/></svg>
+                <span data-toggle-label>영상 일시정지</span>
+              </button>
+            </div>
           </div>
           <p>보드 속 기공은 상온·대기압에서 공기 분자의 평균 자유 행로(약 70&nbsp;nm)보다 작습니다. 분자끼리 부딪히는 대신 기공 벽에 부딪히면서 기체를 통한 열전도가 크게 줄고, 기공이 작아 대류도 거의 일어나지 않습니다.</p>
         </article>
