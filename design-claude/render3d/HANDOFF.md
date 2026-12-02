@@ -71,3 +71,14 @@ photoreal pass and lay each one beside its 3D source. Reject any output where:
   `site/README.md` describes them and lists the checks run; `site/review/` has fresh screenshots.
 - Not done: step 3 (Higgsfield photoreal pass, needs the connector in a new session) and the merge to the default
   branch, which deploys the site. A pull request is opened only when the owner asks.
+
+## Radiation panel (after the first deploy)
+- Owner chose: a magnified board slice, a faint residual transmission with the additive, a short flash where infrared
+  lands on the neighbour, and the convection wisps kept.
+- `scene_ir.py`: infrared as orange wave packets (renders about #EE742C); blue-grey grains in a staggered lattice so
+  no straight line crosses the board untouched; a seeded isotropic walk, brightness x0.45 per hit, absorbed below
+  0.13. Of 25 paths: 7 absorbed, 8 back, 9 out the ends, 1 to the neighbour at 0.2. After a hit a packet fades once it
+  is outside the board, except the one that reaches the neighbour. Weak packets fade by coverage, not by darkening.
+- 640x440, 24 fps, a 4 s loop with no fade (t = 0 and t = 4 s render identically). Posters are long exposures of
+  every path. In the site both loops play while on screen; reduced motion, Save-Data and no-JS show the posters.
+- The panel is small (315 px wide per column at 1440, 126 px on a phone); the shapes were sized for that.

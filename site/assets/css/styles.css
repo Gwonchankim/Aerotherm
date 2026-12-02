@@ -383,28 +383,14 @@ sub { font-size: 0.72em; line-height: 0; }
   100% { transform: translate(var(--x1), var(--y1)); opacity: 0; }
 }
 
-/* Radiation panel: IR waves keep a moving phase; convection shimmer rises and stops at the board */
+/* Radiation panel: two 3D loops (design-claude/render3d/scene_ir.py); each poster, a long exposure of every path, is the still */
 .rad-compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .rad-compare__col { padding-inline: var(--space-4); }
 .rad-compare__col + .rad-compare__col { box-shadow: -1px 0 0 var(--color-rule); }
 .rad-compare h4 { text-align: center; font-size: clamp(0.875rem, 0.8rem + 0.3vw, 1.0625rem); font-weight: 500; }
 .rad-compare p { text-align: center; font-size: var(--fs-label); line-height: 1.4; color: var(--color-text); }
-.fig-rad .ir { fill: none; stroke: var(--color-heat-orange-aa); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.fig-rad .ir-move { animation: ir-phase 0.8s linear infinite; }
-.fig-rad .ir-back { animation: ir-scatter 0.8s ease-out infinite; }
-.fig-rad .ir-back.d1 { animation-delay: -0.27s; }
-.fig-rad .ir-back.d2 { animation-delay: -0.53s; }
-.fig-rad .shimmer { fill: none; stroke: var(--color-heat-amber-aa); stroke-width: 2.5; stroke-linecap: round; opacity: 0.75; }
-.fig-rad .shimmer-move { animation: shimmer-rise 1.2s linear infinite; }
-.fig-rad .board { fill: #D8EDF5; stroke: var(--color-aerogel-edge); stroke-width: 2; }
-.fig-rad .opacifier { fill: #4F86A3; }
-@keyframes ir-phase { from { transform: translateX(0); } to { transform: translateX(96px); } }
-@keyframes ir-scatter {
-  0% { transform: translate(8px, 6px); opacity: 0; }
-  30% { opacity: 1; }
-  100% { transform: translate(-10px, -8px); opacity: 0; }
-}
-@keyframes shimmer-rise { from { transform: translateY(0); } to { transform: translateY(-64px); } }
+.rad-controls { grid-column: 1 / -1; display: flex; justify-content: flex-end; margin-top: var(--space-8); }
+.rad-video { display: block; width: 100%; height: auto; aspect-ratio: 640 / 440; border-radius: 4px; background: var(--color-bg); }
 
 /* Conductivity panel */
 .kappa { margin-top: var(--space-24); }
@@ -444,9 +430,7 @@ sub { font-size: 0.72em; line-height: 0; }
 .compare__stage { grid-column: 1 / -1; font-size: var(--fs-small); color: var(--color-text); min-height: 1.55em; }
 .compare__stage b { color: var(--color-navy); font-weight: 600; }
 .compare__still { display: none; margin-top: var(--space-24); }
-.reduced-motion .compare__controls { display: none; }
 .reduced-motion .compare__still { display: block; }
-.reduced-motion .hero__figure .icon-btn { display: none; }
 .compare__note { margin-top: var(--space-24); }
 @media (min-width: 820px) {
   .compare__controls { grid-template-columns: auto minmax(0, 1fr) minmax(0, 22em); }

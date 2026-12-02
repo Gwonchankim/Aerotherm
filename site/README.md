@@ -56,7 +56,7 @@ Not tokens, but still open:
 
 **Layout and components**
 
-- Technology leads with the radiation panel. Both comparison diagrams (radiation and Knudsen) are two SVG columns with their labels in HTML, so the text stays 13 to 14 px on a phone.
+- Technology leads with the radiation panel. Both comparison figures (radiation and Knudsen) are two columns with their labels in HTML, so the text stays 13 to 14 px on a phone; the radiation columns are 3D loops, the Knudsen columns SVG.
 - The comparison's controls sit above the two videos. Below 820 px only one video shows at a time, with a switch ("No board" / "With AeroTherm") that keeps the same moment.
 - About shows three facts (founded, location, applications) instead of an icon row. The R&D lab render is removed until there are real sample or test photos.
 - The hero's two buttons sit side by side. The Contact section is one button to the Google Form; the unconnected form, the place block and the contact details are removed.
@@ -76,10 +76,11 @@ Not tokens, but still open:
 - The hero video and the two comparison clips replace the canvas animations, after feedback that the code-drawn cells looked unconvincing. They are 3D renders (Blender, Cycles) from `design-claude/render3d/scene.py`, put on the page colour by `post.py`; `design-claude/render3d/HANDOFF.md` has the timings, the choices made and the checks. They are concept illustrations, not test data, keep the "How it works (illustration)" tag, and contain no text, numbers or logos.
 - `assets/video/hero`: 1040 × 800, 24 fps, a 9 s loop. The boards drop in one by one, the cells close up on them, the middle cell runs away and the heat stops at the boards. `compare-without` and `compare-with`: 640 × 492, 24 fps, 7 s, one fixed camera and one clock; without boards the heat reaches the neighbours and then the outer cells. Each is WebM (VP9) first with MP4 (H.264) as the fallback: hero 380 KB / 597 KB, with 73 KB / 80 KB, without 96 KB / 126 KB.
 - Every video starts and ends on the page colour, so the loop never jumps.
-- The `<video>` elements have no `autoplay` attribute and use `preload="none"`. `main.js` loads and plays a video only when JavaScript runs, reduced motion is off and the video is near the screen, and pauses it off screen. Without JavaScript or with reduced motion, the poster (`assets/img/*-poster.webp`) is the still and no video data is downloaded: the hero shows the blocked state, the comparison shows each outcome. With Save-Data on, the videos start paused.
+- The `<video>` elements have no `autoplay` attribute and use `preload="none"`. `main.js` loads and plays a video only when JavaScript runs, reduced motion is off and the video is near the screen, and pauses it off screen. Without JavaScript, the poster (`assets/img/*-poster.webp`) is the still and no video data is downloaded: the hero shows the blocked state, the comparison shows each outcome. With reduced motion or Save-Data on, the videos also start on their posters, but their play buttons stay, so a visitor can choose to watch. If the browser refuses to start a video by itself (autoplay blocked, as on a phone in low-power mode), its button turns to Play and one tap starts it.
 - The hero has a pause button, as WCAG 2.2.2 requires for a looping video. The comparison clips share the "with" clip's clock; the other is re-aligned whenever it drifts more than 0.08 s. The scrubber runs from 0 to 6.3 s, the outcome, and the stage labels in `main.js` are in seconds of the clips.
-- With reduced motion, the play button and scrubber are replaced by a one-line note, as before.
+- With reduced motion, a one-line note under the comparison says the videos start as still frames and that Play shows them; the buttons and the scrubber stay.
 - The Product still (`product-insert-640.webp`, `-960.webp`) is the insert render, cropped to 4:3.
+- Radiation panel: `radiation-without` and `radiation-with` (640 × 440, 24 fps, a seamless 4 s loop with no fade; WebM 118 KB / 102 KB, MP4 169 KB / 151 KB) from `design-claude/render3d/scene_ir.py`. A magnified board slice between a hot cell and its neighbour; infrared is drawn as orange wave packets, as in the earlier SVG. Without the additive they cross the board and flash on the neighbour. With it, blue-grey grains scatter them in a seeded walk (each hit turns a packet and multiplies its brightness by 0.45): of 25 paths, 7 are absorbed, 8 go back, 9 leave by the ends and one reaches the neighbour faintly, so the picture shows a strong reduction, not a total block. Grain size, spacing and wavelength are exaggerated. The two loops have no shared clock and share one play/pause button under the columns; they play while on screen, and with reduced motion, Save-Data or no JavaScript the poster, a long exposure of every path, is the still until Play is pressed.
 
 **Landing on #links**
 
@@ -98,7 +99,7 @@ Not tokens, but still open:
 **Color and contrast (WCAG AA)**
 
 - Secondary text is `#566C7D` and blue text `#2A6FAB`; the brand blue `#438CCB` is kept for graphics only.
-- In the SVG diagrams, infrared lines use `#D95F1B` and convection shimmer `#B97509`, to reach 3:1 on the light background. The videos keep the heat ramp itself (amber, orange, red).
+- The videos keep the heat ramp itself (amber, orange, red); the radiation loops' infrared renders about `#EE742C`. The remaining SVG diagrams use their own 3:1 line colours.
 
 **Fonts**
 
@@ -110,6 +111,8 @@ Not tokens, but still open:
 - Both pages in Chromium at 390 and 1440 px: no console errors, no horizontal scrolling, and both HTML files have balanced tags.
 - Opening `#technology` lands with the heading below the sticky header (136 px from the top at 390 px, below a 72 px header; 192 px at 1440 px, below a 96 px header).
 - With the 3D videos (both pages, Chromium): the hero plays from the WebM source and its button pauses it and relabels itself; the two comparison clips play within 0.01 s of each other; moving the scrubber to 4 s pauses both at 4.00 s and shows the "Spread or hold" stage; the switch shows one clip at a time below 820 px and changes `aria-pressed`. With reduced motion, and with JavaScript off, every video stays on its poster with no video data loaded (`readyState` 0).
+- When videos do not start by themselves (both pages, all three groups): with reduced motion they wait on their posters with the button reading Play, and one click starts them; with `play()` refused unless there is a user gesture (emulating a phone in low-power mode), the button turns to Play and one click starts them. No page errors.
+- Radiation loops (both pages): both play while the panel is on screen at 1440 and 390 px; with reduced motion and with JavaScript off they stay on their posters with no video data loaded. On the decoded loops there are 4,689 strong-orange pixels per frame between the board and the neighbour without the additive and 25 with it; t = 0 and t = 4 s render identically.
 - On the decoded videos: every orange pixel in the hero and "with" clips is on the middle cell; in the "without" clip the front faces start to glow at 1.17 s (middle), 2.88 s (neighbours) and 4.42 / 4.54 s (outer cells); each video's first and last frames match the page colour within 5 levels.
 - The English Knudsen labels fit their columns, and the diagram labels render at 13 to 14 px on a 390 px screen.
 

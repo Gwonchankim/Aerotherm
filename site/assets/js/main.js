@@ -48,10 +48,11 @@
   root.classList.toggle('reduced-motion', reduced);
 
   /* ------------------------------------------------------------------
-   * How-it-works videos: the hero loop and the two comparison clips (3D renders).
-   * Without JavaScript, or with reduced motion, each video shows its poster, a still of the
-   * key moment, and nothing is downloaded. Otherwise a video loads as it nears the screen and
-   * plays only while visible. With Save-Data on, videos start paused behind their play button.
+   * How-it-works videos: the hero loop, the two comparison clips and the two radiation loops (3D renders).
+   * Each video starts on its poster, a still of the key moment, and nothing is downloaded until it plays.
+   * Near the screen they play by themselves, unless reduced motion or Save-Data is on: then they wait for
+   * their play button. If the browser refuses to start them (autoplay blocked, a phone in low-power mode),
+   * the button turns to Play, so one tap starts them. Without JavaScript the posters stay.
    * ------------------------------------------------------------------ */
   var saveData = !!(navigator.connection && navigator.connection.saveData);
   var motionListeners = [];
@@ -65,10 +66,6 @@
   function loadVideo(v) {
     if (v.getAttribute('preload') !== 'auto') { v.setAttribute('preload', 'auto'); v.load(); }
   }
-  function playVideo(v) {
-    var p = v.play();
-    if (p && p.catch) p.catch(function () {});   // playback refused: the poster stays and the button still works
-  }
   function showPoster(v) {
     // Reduced motion turned on after a video started: reloading without preload puts the poster back.
     if (v.getAttribute('preload') === 'auto') { v.pause(); v.setAttribute('preload', 'none'); v.load(); }
@@ -80,22 +77,54 @@
     }, { rootMargin: '120px 0px' }).observe(el);
   }
 
-  // Hero: one looping video with its own pause button.
+  // A player: a group of videos with one play/pause state, played while its element is on screen.
+  function makePlayer(opts) {
+    var player = { wanted: !reduced && !saveData, visible: false };
+    function apply() {
+      if (opts.onState) opts.onState(player.wanted);
+      if (player.wanted && player.visible) {
+        opts.videos.forEach(function (v) {
+          loadVideo(v);
+          var p = v.play();
+          if (p && p.catch) p.catch(function (err) {
+            if (err && err.name === 'AbortError') return;      // replaced by a later pause or load
+            if (player.wanted) { player.wanted = false; apply(); }   // refused: show Play, one tap starts it
+          });
+        });
+        if (opts.afterPlay) opts.afterPlay();
+      } else {
+        opts.videos.forEach(function (v) { v.pause(); });
+      }
+    }
+    // A click is a user gesture, so the browser lets the video start even where autoplay is blocked.
+    player.toggle = function () { player.wanted = !player.wanted; apply(); };
+    player.set = function (on) { player.wanted = on; apply(); };
+    watchVisible(opts.el, function (on) { player.visible = on; apply(); });
+    motionListeners.push(function () {
+      if (reduced) { player.wanted = false; opts.videos.forEach(showPoster); if (opts.onState) opts.onState(false); }
+      else { player.wanted = !saveData; apply(); }
+    });
+    apply();
+    return player;
+  }
+
+  function bindButton(btn, player, labels) {
+    if (!btn) return function () {};
+    var label = $('[data-toggle-label]', btn);
+    btn.addEventListener('click', player.toggle);
+    return function (on) { if (label) label.textContent = on ? labels[0] : labels[1]; };
+  }
+
+  // Hero: one looping video with its own play/pause button.
   function initHeroVideo() {
     var fig = $('[data-hero-video]'), video = fig && $('video', fig);
     if (!video) return;
-    var btn = $('[data-toggle]', fig), label = btn && $('[data-toggle-label]', btn);
-    var wanted = !saveData, visible = false;
-    function update() {
-      fig.classList.toggle('is-paused', !wanted);
-      if (label) label.textContent = wanted ? TEXT.heroPause : TEXT.heroPlay;
-      if (reduced) { showPoster(video); return; }
-      if (wanted && visible) { loadVideo(video); playVideo(video); } else video.pause();
-    }
-    if (btn) btn.addEventListener('click', function () { wanted = !wanted; update(); });
-    watchVisible(fig, function (on) { visible = on; update(); });
-    motionListeners.push(update);
-    update();
+    var setLabel = function () {};
+    var player = makePlayer({ videos: [video], el: fig, onState: function (on) {
+      fig.classList.toggle('is-paused', !on); setLabel(on);
+    } });
+    setLabel = bindButton($('[data-toggle]', fig), player, [TEXT.heroPause, TEXT.heroPlay]);
+    setLabel(player.wanted);
   }
 
   // Comparison: two clips on one clock (the "with" clip leads), play/pause, a scrubber and a stage line.
@@ -105,10 +134,9 @@
     if (videos.length < 2) return;
     var lead = $('[data-variant="with"] video', cmp) || videos[0];
     var controls = $('.compare__controls', cmp);
-    var btn = $('[data-toggle]', cmp), label = btn && $('[data-toggle-label]', btn);
     var scrub = $('[data-scrub]', cmp), stageOut = $('[data-stage]', cmp);
     var end = scrub ? parseFloat(scrub.max) : 6.3;   // the scrubber stops on the outcome, before the fade
-    var wanted = !saveData, visible = false, lastStage = null, raf = 0;
+    var lastStage = null, raf = 0;
 
     function each(fn) { videos.forEach(fn); }
     function align() {
@@ -133,20 +161,18 @@
       align();
       raf = lead.paused ? 0 : window.requestAnimationFrame(tick);
     }
-    function update() {
-      if (controls) controls.classList.toggle('is-paused', !wanted);
-      if (label) label.textContent = wanted ? TEXT.pause : TEXT.play;
-      if (reduced) { each(showPoster); return; }
-      if (wanted && visible) { each(loadVideo); align(); each(playVideo); }
-      else each(function (v) { v.pause(); });
-    }
+    var setLabel = function () {};
+    var player = makePlayer({ videos: videos, el: cmp, afterPlay: align, onState: function (on) {
+      if (controls) controls.classList.toggle('is-paused', !on); setLabel(on);
+    } });
+    setLabel = bindButton($('[data-toggle]', cmp), player, [TEXT.pause, TEXT.play]);
+    setLabel(player.wanted);
     lead.addEventListener('playing', function () { if (!raf) raf = window.requestAnimationFrame(tick); });
     lead.addEventListener('seeked', function () { show(lead.currentTime); });
-    if (btn) btn.addEventListener('click', function () { wanted = !wanted; update(); });
     if (scrub) {
       // Scrubbing pauses both clips and moves them to the chosen moment.
       scrub.addEventListener('input', function () {
-        if (wanted) { wanted = false; update(); }
+        if (player.wanted) player.set(false);
         var t = parseFloat(scrub.value);
         each(function (v) { loadVideo(v); v.currentTime = t; });
         show(t);
@@ -163,15 +189,26 @@
         });
       });
     }
-    watchVisible(cmp, function (on) { visible = on; update(); });
-    motionListeners.push(update);
     show(0);
-    update();
+  }
+
+  // Radiation panel: two short seamless loops with no shared clock, one play/pause button for both.
+  function initPanelVideos() {
+    var panel = $('.rad-compare'), videos = panel ? $$('.rad-video', panel) : [];
+    if (!videos.length) return;
+    var btn = $('[data-rad-toggle]', panel);
+    var setLabel = function () {};
+    var player = makePlayer({ videos: videos, el: panel, onState: function (on) {
+      if (btn) btn.classList.toggle('is-paused', !on); setLabel(on);
+    } });
+    setLabel = bindButton(btn, player, [TEXT.heroPause, TEXT.heroPlay]);
+    setLabel(player.wanted);
   }
 
   function initVideos() {
     initHeroVideo();
     initCompareVideos();
+    initPanelVideos();
     if (motionQuery) {
       var onMotionChange = function (e) {
         reduced = e.matches;

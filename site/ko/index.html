@@ -136,56 +136,27 @@ if (location.protocol !== 'file:') {
           <div class="principle__fig rad-compare">
             <figure class="rad-compare__col">
               <h4>차폐 첨가제 없음</h4>
-              <svg class="fig-rad" viewBox="60 100 480 330" role="img" aria-label="도식: 적외선 차폐 첨가제가 없는 보드. 위로 올라가는 대류 아지랑이는 보드에서 멈추지만, 적외선 파동은 보드를 지나 반대편으로 이어집니다.">
-                <defs>
-                  <path id="rad-wave" d="M-96 0q24-10 48 0t48 0 48 0 48 0 48 0 48 0 48 0 48 0"/>
-                  <path id="rad-shimmer" d="M0 0q7 16 0 32t0 32 0 32 0 32 0 32 0 32 0 32"/>
-                  <clipPath id="rad-clip-in"><rect x="70" y="120" width="196" height="290"/></clipPath>
-                  <clipPath id="rad-clip-out"><rect x="356" y="120" width="162" height="290"/></clipPath>
-                  <clipPath id="rad-clip-shimmer"><rect x="215" y="266" width="60" height="140"/></clipPath>
-                </defs>
-                <g clip-path="url(#rad-clip-shimmer)"><g class="shimmer-move">
-                  <use class="shimmer" href="#rad-shimmer" x="231" y="266"/><use class="shimmer" href="#rad-shimmer" x="244" y="250"/><use class="shimmer" href="#rad-shimmer" x="257" y="266"/>
-                </g></g>
-                <g clip-path="url(#rad-clip-in)"><g class="ir-move">
-                  <use class="ir" href="#rad-wave" x="70" y="158"/><use class="ir" href="#rad-wave" x="70" y="207"/><use class="ir" href="#rad-wave" x="70" y="255"/><use class="ir" href="#rad-wave" x="70" y="300"/><use class="ir" href="#rad-wave" x="70" y="346"/>
-                </g></g>
-                <path class="ir" d="M268 152l10 6-10 6M268 201l10 6-10 6M268 249l10 6-10 6M268 294l10 6-10 6M268 340l10 6-10 6"/>
-                <rect class="board" x="280" y="115" width="70" height="300" rx="5"/>
-                <g clip-path="url(#rad-clip-out)"><g class="ir-move">
-                  <use class="ir" href="#rad-wave" x="354" y="158"/><use class="ir" href="#rad-wave" x="354" y="207"/><use class="ir" href="#rad-wave" x="354" y="255"/><use class="ir" href="#rad-wave" x="354" y="300"/><use class="ir" href="#rad-wave" x="354" y="346"/>
-                </g></g>
-                <path class="ir" d="M520 152l10 6-10 6M520 201l10 6-10 6M520 249l10 6-10 6M520 294l10 6-10 6M520 340l10 6-10 6"/>
-              </svg>
+              <video class="rad-video" width="640" height="440" muted loop playsinline preload="none" poster="../assets/img/radiation-without-poster.webp" aria-label="영상: 왼쪽 뜨거운 셀에서 나온 적외선 파동이 적외선 차폐 첨가제가 없는 보드를 곧게 지나 오른쪽 이웃 셀에 닿습니다. 위로 올라가는 대류 아지랑이는 보드에서 멈춥니다.">
+                <source src="../assets/video/radiation-without.webm" type="video/webm">
+                <source src="../assets/video/radiation-without.mp4" type="video/mp4">
+              </video>
               <p>적외선 통과</p>
             </figure>
             <figure class="rad-compare__col">
               <h4>차폐 첨가제 있음</h4>
-              <svg class="fig-rad" viewBox="60 100 480 330" role="img" aria-label="도식: 적외선 차폐 첨가제가 든 보드. 첨가제 입자가 들어오는 적외선을 산란시켜 열원 쪽으로 되돌리고, 대류 아지랑이도 보드에서 멈춰 반대편으로는 아무것도 지나가지 않습니다.">
-                <g clip-path="url(#rad-clip-shimmer)"><g class="shimmer-move">
-                  <use class="shimmer" href="#rad-shimmer" x="231" y="266"/><use class="shimmer" href="#rad-shimmer" x="244" y="250"/><use class="shimmer" href="#rad-shimmer" x="257" y="266"/>
-                </g></g>
-                <g clip-path="url(#rad-clip-in)"><g class="ir-move">
-                  <use class="ir" href="#rad-wave" x="70" y="158"/><use class="ir" href="#rad-wave" x="70" y="207"/><use class="ir" href="#rad-wave" x="70" y="255"/><use class="ir" href="#rad-wave" x="70" y="300"/><use class="ir" href="#rad-wave" x="70" y="346"/>
-                </g></g>
-                <path class="ir" d="M268 152l10 6-10 6M268 201l10 6-10 6M268 249l10 6-10 6M268 294l10 6-10 6M268 340l10 6-10 6"/>
-                <rect class="board" x="280" y="115" width="70" height="300" rx="5"/>
-                <g class="opacifier">
-                  <circle cx="296" cy="136" r="5"/><circle cx="315" cy="136" r="5"/><circle cx="334" cy="136" r="5"/>
-                  <circle cx="296" cy="184" r="5"/><circle cx="315" cy="184" r="5"/><circle cx="334" cy="184" r="5"/>
-                  <circle cx="296" cy="232" r="5"/><circle cx="315" cy="232" r="5"/><circle cx="334" cy="232" r="5"/>
-                  <circle cx="296" cy="280" r="5"/><circle cx="315" cy="280" r="5"/><circle cx="334" cy="280" r="5"/>
-                  <circle cx="296" cy="328" r="5"/><circle cx="315" cy="328" r="5"/><circle cx="334" cy="328" r="5"/>
-                  <circle cx="296" cy="376" r="5"/><circle cx="315" cy="376" r="5"/><circle cx="334" cy="376" r="5"/>
-                </g>
-                <path class="ir ir-back" d="M272 147l-24-19m11 0h-11v10"/>
-                <path class="ir ir-back d1" d="M272 196l-24-19m11 0h-11v10"/>
-                <path class="ir ir-back d2" d="M272 244l-24-19m11 0h-11v10"/>
-                <path class="ir ir-back" d="M272 289l-24-19m11 0h-11v10"/>
-                <path class="ir ir-back d1" d="M272 335l-24-19m11 0h-11v10"/>
-              </svg>
+              <video class="rad-video" width="640" height="440" muted loop playsinline preload="none" poster="../assets/img/radiation-with-poster.webp" aria-label="영상: 같은 적외선 파동이 적외선 차폐 첨가제가 든 보드로 들어갑니다. 첨가제 입자가 파동을 산란시켜 일부는 열원 쪽으로 되돌리고 나머지는 흡수해, 이웃 셀에는 희미한 흔적만 닿습니다. 위로 올라가는 대류 아지랑이는 보드에서 멈춥니다.">
+                <source src="../assets/video/radiation-with.webm" type="video/webm">
+                <source src="../assets/video/radiation-with.mp4" type="video/mp4">
+              </video>
               <p>적외선 산란·흡수</p>
             </figure>
+            <div class="rad-controls">
+              <button class="icon-btn" type="button" data-rad-toggle>
+                <svg class="i-pause" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true" focusable="false"><rect x="1.5" y="1" width="3" height="10" rx="1"/><rect x="7.5" y="1" width="3" height="10" rx="1"/></svg>
+                <svg class="i-play" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true" focusable="false"><path d="M2.5 1.2v9.6a.6.6 0 0 0 .9.5l8-4.8a.6.6 0 0 0 0-1l-8-4.8a.6.6 0 0 0-.9.5z"/></svg>
+                <span data-toggle-label>영상 일시정지</span>
+              </button>
+            </div>
           </div>
           <p>온도가 오르면 복사로 전달되는 열이 빠르게 커집니다(절대온도의 네제곱에 비례). 보드에 섞은 적외선 차폐 첨가제가 적외선을 산란·흡수해, 복사열이 보드를 그대로 통과하지 못하게 합니다.</p>
         </article>
@@ -326,7 +297,7 @@ if (location.protocol !== 'file:') {
             <p>보드가 이웃 셀로 전달되는 열을 줄이도록 설계한 구조</p>
           </article>
         </div>
-        <p class="compare__still note">동작 줄이기 설정이 켜져 있어 정지 화면으로 보여 드립니다.</p>
+        <p class="compare__still note">동작 줄이기 설정이 켜져 있어 정지 화면으로 시작합니다. 재생 버튼을 누르면 영상을 볼 수 있습니다.</p>
       </div>
     </div>
   </section>

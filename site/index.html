@@ -135,56 +135,27 @@ if (location.protocol !== 'file:') {
           <div class="principle__fig rad-compare">
             <figure class="rad-compare__col">
               <h4>Without shielding additive</h4>
-              <svg class="fig-rad" viewBox="60 100 480 330" role="img" aria-label="Diagram: a board without an infrared-shielding additive. Rising convection shimmer stops at the board, but infrared waves pass through and continue on the other side.">
-                <defs>
-                  <path id="rad-wave" d="M-96 0q24-10 48 0t48 0 48 0 48 0 48 0 48 0 48 0 48 0"/>
-                  <path id="rad-shimmer" d="M0 0q7 16 0 32t0 32 0 32 0 32 0 32 0 32 0 32"/>
-                  <clipPath id="rad-clip-in"><rect x="70" y="120" width="196" height="290"/></clipPath>
-                  <clipPath id="rad-clip-out"><rect x="356" y="120" width="162" height="290"/></clipPath>
-                  <clipPath id="rad-clip-shimmer"><rect x="215" y="266" width="60" height="140"/></clipPath>
-                </defs>
-                <g clip-path="url(#rad-clip-shimmer)"><g class="shimmer-move">
-                  <use class="shimmer" href="#rad-shimmer" x="231" y="266"/><use class="shimmer" href="#rad-shimmer" x="244" y="250"/><use class="shimmer" href="#rad-shimmer" x="257" y="266"/>
-                </g></g>
-                <g clip-path="url(#rad-clip-in)"><g class="ir-move">
-                  <use class="ir" href="#rad-wave" x="70" y="158"/><use class="ir" href="#rad-wave" x="70" y="207"/><use class="ir" href="#rad-wave" x="70" y="255"/><use class="ir" href="#rad-wave" x="70" y="300"/><use class="ir" href="#rad-wave" x="70" y="346"/>
-                </g></g>
-                <path class="ir" d="M268 152l10 6-10 6M268 201l10 6-10 6M268 249l10 6-10 6M268 294l10 6-10 6M268 340l10 6-10 6"/>
-                <rect class="board" x="280" y="115" width="70" height="300" rx="5"/>
-                <g clip-path="url(#rad-clip-out)"><g class="ir-move">
-                  <use class="ir" href="#rad-wave" x="354" y="158"/><use class="ir" href="#rad-wave" x="354" y="207"/><use class="ir" href="#rad-wave" x="354" y="255"/><use class="ir" href="#rad-wave" x="354" y="300"/><use class="ir" href="#rad-wave" x="354" y="346"/>
-                </g></g>
-                <path class="ir" d="M520 152l10 6-10 6M520 201l10 6-10 6M520 249l10 6-10 6M520 294l10 6-10 6M520 340l10 6-10 6"/>
-              </svg>
+              <video class="rad-video" width="640" height="440" muted loop playsinline preload="none" poster="assets/img/radiation-without-poster.webp" aria-label="Video: infrared waves from the hot cell on the left pass straight through a board without an infrared-shielding additive and reach the neighboring cell on the right. Rising convection shimmer stops at the board.">
+                <source src="assets/video/radiation-without.webm" type="video/webm">
+                <source src="assets/video/radiation-without.mp4" type="video/mp4">
+              </video>
               <p>Infrared passes through</p>
             </figure>
             <figure class="rad-compare__col">
               <h4>With shielding additive</h4>
-              <svg class="fig-rad" viewBox="60 100 480 330" role="img" aria-label="Diagram: a board with an infrared-shielding additive. The additive particles scatter the incoming infrared back toward the source; convection shimmer also stops at the board, and nothing passes to the other side.">
-                <g clip-path="url(#rad-clip-shimmer)"><g class="shimmer-move">
-                  <use class="shimmer" href="#rad-shimmer" x="231" y="266"/><use class="shimmer" href="#rad-shimmer" x="244" y="250"/><use class="shimmer" href="#rad-shimmer" x="257" y="266"/>
-                </g></g>
-                <g clip-path="url(#rad-clip-in)"><g class="ir-move">
-                  <use class="ir" href="#rad-wave" x="70" y="158"/><use class="ir" href="#rad-wave" x="70" y="207"/><use class="ir" href="#rad-wave" x="70" y="255"/><use class="ir" href="#rad-wave" x="70" y="300"/><use class="ir" href="#rad-wave" x="70" y="346"/>
-                </g></g>
-                <path class="ir" d="M268 152l10 6-10 6M268 201l10 6-10 6M268 249l10 6-10 6M268 294l10 6-10 6M268 340l10 6-10 6"/>
-                <rect class="board" x="280" y="115" width="70" height="300" rx="5"/>
-                <g class="opacifier">
-                  <circle cx="296" cy="136" r="5"/><circle cx="315" cy="136" r="5"/><circle cx="334" cy="136" r="5"/>
-                  <circle cx="296" cy="184" r="5"/><circle cx="315" cy="184" r="5"/><circle cx="334" cy="184" r="5"/>
-                  <circle cx="296" cy="232" r="5"/><circle cx="315" cy="232" r="5"/><circle cx="334" cy="232" r="5"/>
-                  <circle cx="296" cy="280" r="5"/><circle cx="315" cy="280" r="5"/><circle cx="334" cy="280" r="5"/>
-                  <circle cx="296" cy="328" r="5"/><circle cx="315" cy="328" r="5"/><circle cx="334" cy="328" r="5"/>
-                  <circle cx="296" cy="376" r="5"/><circle cx="315" cy="376" r="5"/><circle cx="334" cy="376" r="5"/>
-                </g>
-                <path class="ir ir-back" d="M272 147l-24-19m11 0h-11v10"/>
-                <path class="ir ir-back d1" d="M272 196l-24-19m11 0h-11v10"/>
-                <path class="ir ir-back d2" d="M272 244l-24-19m11 0h-11v10"/>
-                <path class="ir ir-back" d="M272 289l-24-19m11 0h-11v10"/>
-                <path class="ir ir-back d1" d="M272 335l-24-19m11 0h-11v10"/>
-              </svg>
+              <video class="rad-video" width="640" height="440" muted loop playsinline preload="none" poster="assets/img/radiation-with-poster.webp" aria-label="Video: the same infrared waves enter a board with an infrared-shielding additive. Its particles scatter them, sending some back toward the source and absorbing the rest, so only a faint trace reaches the neighboring cell. Rising convection shimmer stops at the board.">
+                <source src="assets/video/radiation-with.webm" type="video/webm">
+                <source src="assets/video/radiation-with.mp4" type="video/mp4">
+              </video>
               <p>Infrared scattered and absorbed</p>
             </figure>
+            <div class="rad-controls">
+              <button class="icon-btn" type="button" data-rad-toggle>
+                <svg class="i-pause" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true" focusable="false"><rect x="1.5" y="1" width="3" height="10" rx="1"/><rect x="7.5" y="1" width="3" height="10" rx="1"/></svg>
+                <svg class="i-play" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true" focusable="false"><path d="M2.5 1.2v9.6a.6.6 0 0 0 .9.5l8-4.8a.6.6 0 0 0 0-1l-8-4.8a.6.6 0 0 0-.9.5z"/></svg>
+                <span data-toggle-label>Pause video</span>
+              </button>
+            </div>
           </div>
           <p>Radiant heat rises sharply with temperature (with the fourth power of absolute temperature). The infrared-shielding additive mixed into the board scatters and absorbs infrared, so radiant heat cannot pass straight through.</p>
         </article>
@@ -325,7 +296,7 @@ if (location.protocol !== 'file:') {
             <p>The board is designed to cut the heat passed to neighboring cells</p>
           </article>
         </div>
-        <p class="compare__still note">Reduced motion is on, so these are still frames.</p>
+        <p class="compare__still note">Reduced motion is on, so the videos start as still frames. Press Play to watch them.</p>
       </div>
     </div>
   </section>
