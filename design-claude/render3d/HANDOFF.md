@@ -1,6 +1,6 @@
 # 3D visuals: where things stand
 
-Branch: `claude/happy-bardeen-uu7t1b` (not merged; `site/` is untouched so far).
+Branch: `claude/happy-bardeen-uu7t1b` (not merged into the default branch, so nothing is live yet).
 
 ## Done
 - `scene.py` second pass, from the product photos the owner supplied:
@@ -64,3 +64,10 @@ photoreal pass and lay each one beside its 3D source. Reject any output where:
 - Site changes go in both `site/index.html` and `site/ko/index.html`: the hero video (autoplay, muted, small file;
   a still for reduced motion and no-JS), the "without board / with AeroTherm" comparison, and the product-section
   still. Keep the "how it works, concept" label. No measured figures, certifications or customers.
+
+## Status at the end of the render session
+- Done: v3 stills, the hero video, both comparison clips, posters, and the site changes in both languages (hero video,
+  comparison clips on the existing scrubber, the Product still). Files are in `site/assets/video/` and `site/assets/img/`;
+  `site/README.md` describes them and lists the checks run; `site/review/` has fresh screenshots.
+- Not done: step 3 (Higgsfield photoreal pass, needs the connector in a new session) and the merge to the default
+  branch, which deploys the site. A pull request is opened only when the owner asks.

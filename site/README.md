@@ -109,7 +109,8 @@ Not tokens, but still open:
 
 - Both pages in Chromium at 390 and 1440 px: no console errors, no horizontal scrolling, and both HTML files have balanced tags.
 - Opening `#technology` lands with the heading below the sticky header (136 px from the top at 390 px, below a 72 px header; 192 px at 1440 px, below a 96 px header).
-- The hero animates; the comparison's switch shows one animation at a time below 820 px and changes `aria-pressed`; the scrubber ends at frame 60.
+- With the 3D videos (both pages, Chromium): the hero plays from the WebM source and its button pauses it and relabels itself; the two comparison clips play within 0.01 s of each other; moving the scrubber to 4 s pauses both at 4.00 s and shows the "Spread or hold" stage; the switch shows one clip at a time below 820 px and changes `aria-pressed`. With reduced motion, and with JavaScript off, every video stays on its poster with no video data loaded (`readyState` 0).
+- On the decoded videos: every orange pixel in the hero and "with" clips is on the middle cell; in the "without" clip the front faces start to glow at 1.17 s (middle), 2.88 s (neighbours) and 4.42 / 4.54 s (outer cells); each video's first and last frames match the page colour within 5 levels.
 - The English Knudsen labels fit their columns, and the diagram labels render at 13 to 14 px on a 390 px screen.
 
 Not checked: Safari and Firefox (only Chromium was available), and screen readers.
