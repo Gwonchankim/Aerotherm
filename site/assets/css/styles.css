@@ -163,6 +163,19 @@ sub { font-size: 0.72em; line-height: 0; }
   text-transform: none;
   overflow-wrap: anywhere;
 }
+/* Temporary data: reads as normal text, with a dotted underline so it is not mistaken for a measured value. */
+.ph--temp {
+  display: inline;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px dotted var(--color-text-secondary);
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+}
 
 .section-head { margin-bottom: var(--space-48); }
 .section-head h2 { margin-top: var(--space-24); }
@@ -472,6 +485,7 @@ sub { font-size: 0.72em; line-height: 0; }
 .spec th { text-align: left; font-weight: 400; color: var(--color-text); padding-right: var(--space-16); }
 .spec td { text-align: right; }
 .spec td .ph { white-space: nowrap; }
+.spec td .ph--temp { white-space: normal; }
 /* Phones: label above value, so a long token never squeezes its label */
 @media (max-width: 479.98px) {
   .spec tbody tr { display: block; padding: var(--space-12) 0; border-top: 1px solid var(--color-rule); }

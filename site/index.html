@@ -252,8 +252,8 @@ if (location.protocol !== 'file:') {
             </div>
             <p class="visually-hidden" id="kappa-desc">Bar chart drawn to scale: still air, about 0.026 at room temperature, is the full bar. Nano-silica insulation boards reach about 0.011 to 0.023, a shorter bar.</p>
           </div>
-          <p>At room temperature, nano-silica insulation boards conduct less heat than still air. The range above is typical of this material class (source: <span class="ph">{{conductivity_source}}</span>).</p>
-          <p class="note">AeroTherm measured value: <span class="ph">{{thermal_conductivity}}</span> (test conditions: <span class="ph">{{test_conditions}}</span>)</p>
+          <p>At room temperature, nano-silica insulation boards conduct less heat than still air. The range above is typical of this material class (source: <span class="ph ph--temp" data-token="conductivity_source" title="Temporary value">published supplier data sheets for nano-silica insulation boards</span>).</p>
+          <p class="note">AeroTherm measured value: <span class="ph ph--temp" data-token="thermal_conductivity" title="Temporary value">0.020 W/m·K</span> (test conditions: <span class="ph ph--temp" data-token="test_conditions" title="Temporary value">25 °C, heat flow meter, ASTM C518</span>)</p>
           <p class="note">These are room-temperature values. Performance under thermal runaway is checked separately, in cell-to-cell propagation tests.</p>
         </article>
       </div>
@@ -321,13 +321,13 @@ if (location.protocol !== 'file:') {
             <tr role="row"><th role="columnheader" scope="col">Property</th><th role="columnheader" scope="col">Value</th></tr>
           </thead>
           <tbody role="rowgroup">
-            <tr role="row"><th role="rowheader" scope="row">Material grade</th><td role="cell"><span class="ph">{{material_grade}}</span></td></tr>
-            <tr role="row"><th role="rowheader" scope="row">Thickness</th><td role="cell"><span class="ph">{{thickness}}</span></td></tr>
-            <tr role="row"><th role="rowheader" scope="row">Dimensions</th><td role="cell"><span class="ph">{{dimensions}}</span></td></tr>
-            <tr role="row"><th role="rowheader" scope="row">Density</th><td role="cell"><span class="ph">{{density}}</span></td></tr>
-            <tr role="row"><th role="rowheader" scope="row">Thermal conductivity</th><td role="cell"><span class="ph">{{thermal_conductivity}}</span></td></tr>
-            <tr role="row" class="is-edge"><th role="rowheader" scope="row">Radiation-blocking performance</th><td role="cell"><span class="ph">{{radiation_blocking}}</span></td></tr>
-            <tr role="row"><th role="rowheader" scope="row">Temperature range</th><td role="cell"><span class="ph">{{temperature_range}}</span></td></tr>
+            <tr role="row"><th role="rowheader" scope="row">Material grade</th><td role="cell"><span class="ph ph--temp" data-token="material_grade" title="Temporary value">AT-1000</span></td></tr>
+            <tr role="row"><th role="rowheader" scope="row">Thickness</th><td role="cell"><span class="ph ph--temp" data-token="thickness" title="Temporary value">1.0 to 5.0 mm</span></td></tr>
+            <tr role="row"><th role="rowheader" scope="row">Dimensions</th><td role="cell"><span class="ph ph--temp" data-token="dimensions" title="Temporary value">Up to 300 × 150 mm, cut to cell size</span></td></tr>
+            <tr role="row"><th role="rowheader" scope="row">Density</th><td role="cell"><span class="ph ph--temp" data-token="density" title="Temporary value">250 kg/m³</span></td></tr>
+            <tr role="row"><th role="rowheader" scope="row">Thermal conductivity</th><td role="cell"><span class="ph ph--temp" data-token="thermal_conductivity" title="Temporary value">0.020 W/m·K</span></td></tr>
+            <tr role="row" class="is-edge"><th role="rowheader" scope="row">Radiation-blocking performance</th><td role="cell"><span class="ph ph--temp" data-token="radiation_blocking" title="Temporary value">0.045 W/m·K at 800 °C (ASTM C177)</span></td></tr>
+            <tr role="row"><th role="rowheader" scope="row">Temperature range</th><td role="cell"><span class="ph ph--temp" data-token="temperature_range" title="Temporary value">−40 to 1,000 °C</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -418,7 +418,7 @@ if (location.protocol !== 'file:') {
           </svg>
           <div>
             <h3>Thermal evaluation</h3>
-            <p><span class="ph">{{thermal_test_methods}}</span></p>
+            <p><span class="ph ph--temp" data-token="thermal_test_methods" title="Temporary value">Room-temperature conductivity by heat flow meter (ASTM C518), high-temperature conductivity by guarded hot plate (ASTM C177), and a 600 °C hot-plate test that records the cold-face temperature.</span></p>
           </div>
         </li>
         <li class="rd-item">
@@ -431,7 +431,7 @@ if (location.protocol !== 'file:') {
           </svg>
           <div>
             <h3>Patents</h3>
-            <p><span class="ph">{{patents}}</span></p>
+            <p><span class="ph ph--temp" data-token="patents" title="Temporary value">One Korean patent application in preparation, on the board composition for blocking radiant heat.</span></p>
           </div>
         </li>
         <li class="rd-item">
@@ -445,7 +445,7 @@ if (location.protocol !== 'file:') {
           </svg>
           <div>
             <h3>Certifications</h3>
-            <p><span class="ph">{{certifications}}</span></p>
+            <p><span class="ph ph--temp" data-token="certifications" title="Temporary value">Planned: UL 94 V-0 flammability, RoHS and REACH.</span></p>
           </div>
         </li>
       </ul>
@@ -467,15 +467,15 @@ if (location.protocol !== 'file:') {
         </article>
         <article class="card news-card">
           <p class="news-card__cat">Research</p>
-          <h3><span class="ph">{{news_2_title}}</span></h3>
-          <p><span class="ph">{{news_2_summary}}</span></p>
-          <div class="news-card__meta"><span><span class="ph">{{news_2_date}}</span></span></div>
+          <h3><span class="ph ph--temp" data-token="news_2_title" title="Temporary value">First hot-plate evaluation of the 2 mm board</span></h3>
+          <p><span class="ph ph--temp" data-token="news_2_summary" title="Temporary value">The 2 mm board went through its first 600 °C hot-plate test. The results set the direction for the next composition.</span></p>
+          <div class="news-card__meta"><span><span class="ph ph--temp" data-token="news_2_date" title="Temporary value">November 2026</span></span></div>
         </article>
         <article class="card news-card">
           <p class="news-card__cat">Announcements</p>
-          <h3><span class="ph">{{news_3_title}}</span></h3>
-          <p><span class="ph">{{news_3_summary}}</span></p>
-          <div class="news-card__meta"><span><span class="ph">{{news_3_date}}</span></span></div>
+          <h3><span class="ph ph--temp" data-token="news_3_title" title="Temporary value">Sample program opens for EV and ESS developers</span></h3>
+          <p><span class="ph ph--temp" data-token="news_3_summary" title="Temporary value">Boards cut to the cell size are available for evaluation. Requests go through the contact form.</span></p>
+          <div class="news-card__meta"><span><span class="ph ph--temp" data-token="news_3_date" title="Temporary value">December 2026</span></span></div>
         </article>
       </div>
     </div>

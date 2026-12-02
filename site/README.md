@@ -15,26 +15,26 @@ site/
 └── review/                   screenshots of the built pages
 ```
 
-## Placeholders that need real AeroTherm data
+## Temporary values that need real AeroTherm data
 
-Every unfilled fact is a visible `{{token}}` with a dashed outline. Search `index.html` and `ko/index.html` for `{{` to find them all; both pages use the same tokens.
+Every fact that AeroTherm has not yet supplied is filled with a **temporary value**, made up so the layout can be judged with realistic content. None of them is a measurement or a confirmed fact. Each one is wrapped in `<span class="ph ph--temp" data-token="…">` and shows a dotted underline on the page; search `index.html` and `ko/index.html` for `ph--temp` to find them all. Replace each with the real value and remove the `ph ph--temp` classes, or remove the item, before the page is published as fact.
 
-| Token | Where | What is needed |
-| --- | --- | --- |
-| `{{thermal_conductivity}}` | Technology, "Thermal conductivity at room temperature" panel; Product spec table | AeroTherm's measured thermal conductivity, with unit |
-| `{{test_conditions}}` | Technology, conductivity panel | Conditions of that measurement: temperature, method or standard |
-| `{{conductivity_source}}` | Technology, conductivity panel | A citable source for the 0.011–0.023 W/m·K range of nano-silica insulation boards, or remove the range |
-| `{{material_grade}}` | Product spec table | Grade or product designation |
-| `{{thickness}}` | Product spec table | Board thickness or range |
-| `{{dimensions}}` | Product spec table | Board sizes offered |
-| `{{density}}` | Product spec table | Density, with unit |
-| `{{radiation_blocking}}` | Product spec table, "Radiation-blocking performance" row | The measured figure and its test method |
-| `{{temperature_range}}` | Product spec table | Service temperature range |
-| `{{thermal_test_methods}}` | R&D, "Thermal evaluation" | Test methods or standards used |
-| `{{patents}}` | R&D, "Patents" | Patent or application details, or remove the item |
-| `{{certifications}}` | R&D, "Certifications" | Certifications held, or remove the item |
-| `{{news_2_title}}`, `{{news_2_summary}}`, `{{news_2_date}}` | News, second card (Research) | A real news item, or remove the card |
-| `{{news_3_title}}`, `{{news_3_summary}}`, `{{news_3_date}}` | News, third card (Announcements) | A real news item, or remove the card |
+| Token (`data-token`) | Where | Temporary value | What is needed |
+| --- | --- | --- | --- |
+| `thermal_conductivity` | Technology, conductivity panel; Product spec table | 0.020 W/m·K | AeroTherm's measured thermal conductivity |
+| `test_conditions` | Technology, conductivity panel | 25 °C, heat flow meter, ASTM C518 | Conditions of that measurement |
+| `conductivity_source` | Technology, conductivity panel | "published supplier data sheets…" | A citable source for the 0.011–0.023 W/m·K range, or remove the range |
+| `material_grade` | Product spec table | AT-1000 | Grade or product designation |
+| `thickness` | Product spec table | 1.0 to 5.0 mm | Board thickness or range |
+| `dimensions` | Product spec table | Up to 300 × 150 mm, cut to cell size | Board sizes offered |
+| `density` | Product spec table | 250 kg/m³ | Density |
+| `radiation_blocking` | Product spec table | 0.045 W/m·K at 800 °C (ASTM C177) | The measured figure and its test method |
+| `temperature_range` | Product spec table | −40 to 1,000 °C | Service temperature range |
+| `thermal_test_methods` | R&D, "Thermal evaluation" | ASTM C518, ASTM C177, 600 °C hot-plate test | Test methods actually used |
+| `patents` | R&D, "Patents" | One Korean application in preparation | Real patent or application details, or remove the item |
+| `certifications` | R&D, "Certifications" | Planned: UL 94 V-0, RoHS, REACH | Certifications held or really planned, or remove the item |
+| `news_2_title`, `news_2_summary`, `news_2_date` | News, second card (Research) | First hot-plate evaluation, November 2026 | A real news item, or remove the card |
+| `news_3_title`, `news_3_summary`, `news_3_date` | News, third card (Announcements) | Sample program opens, December 2026 | A real news item, or remove the card |
 
 Not tokens, but still open:
 

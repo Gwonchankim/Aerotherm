@@ -253,8 +253,8 @@ if (location.protocol !== 'file:') {
             </div>
             <p class="visually-hidden" id="kappa-desc">실제 비율로 그린 막대 그래프: 상온의 정지 공기(약 0.026)가 전체 길이의 막대입니다. 나노실리카 단열 보드는 약 0.011에서 0.023으로, 더 짧은 막대입니다.</p>
           </div>
-          <p>나노실리카 단열 보드는 상온에서 정지 공기보다 열을 덜 전달합니다. 위 값은 이 소재군의 일반적인 범위입니다(출처: <span class="ph">{{conductivity_source}}</span>).</p>
-          <p class="note">AeroTherm 측정값: <span class="ph">{{thermal_conductivity}}</span> (측정 조건: <span class="ph">{{test_conditions}}</span>)</p>
+          <p>나노실리카 단열 보드는 상온에서 정지 공기보다 열을 덜 전달합니다. 위 값은 이 소재군의 일반적인 범위입니다(출처: <span class="ph ph--temp" data-token="conductivity_source" title="임시 값">나노실리카 단열 보드 제조사 공개 데이터시트</span>).</p>
+          <p class="note">AeroTherm 측정값: <span class="ph ph--temp" data-token="thermal_conductivity" title="임시 값">0.020 W/m·K</span> (측정 조건: <span class="ph ph--temp" data-token="test_conditions" title="임시 값">25 °C, 열유속계법, ASTM C518</span>)</p>
           <p class="note">상온 값입니다. 열폭주 조건의 성능은 셀 간 열전이 시험으로 따로 확인합니다.</p>
         </article>
       </div>
@@ -322,13 +322,13 @@ if (location.protocol !== 'file:') {
             <tr role="row"><th role="columnheader" scope="col">항목</th><th role="columnheader" scope="col">값</th></tr>
           </thead>
           <tbody role="rowgroup">
-            <tr role="row"><th role="rowheader" scope="row">소재 등급</th><td role="cell"><span class="ph">{{material_grade}}</span></td></tr>
-            <tr role="row"><th role="rowheader" scope="row">두께</th><td role="cell"><span class="ph">{{thickness}}</span></td></tr>
-            <tr role="row"><th role="rowheader" scope="row">치수</th><td role="cell"><span class="ph">{{dimensions}}</span></td></tr>
-            <tr role="row"><th role="rowheader" scope="row">밀도</th><td role="cell"><span class="ph">{{density}}</span></td></tr>
-            <tr role="row"><th role="rowheader" scope="row">열전도율</th><td role="cell"><span class="ph">{{thermal_conductivity}}</span></td></tr>
-            <tr role="row" class="is-edge"><th role="rowheader" scope="row">복사 차단 성능</th><td role="cell"><span class="ph">{{radiation_blocking}}</span></td></tr>
-            <tr role="row"><th role="rowheader" scope="row">사용 온도 범위</th><td role="cell"><span class="ph">{{temperature_range}}</span></td></tr>
+            <tr role="row"><th role="rowheader" scope="row">소재 등급</th><td role="cell"><span class="ph ph--temp" data-token="material_grade" title="임시 값">AT-1000</span></td></tr>
+            <tr role="row"><th role="rowheader" scope="row">두께</th><td role="cell"><span class="ph ph--temp" data-token="thickness" title="임시 값">1.0~5.0 mm</span></td></tr>
+            <tr role="row"><th role="rowheader" scope="row">치수</th><td role="cell"><span class="ph ph--temp" data-token="dimensions" title="임시 값">최대 300 × 150 mm, 셀 크기에 맞춰 재단</span></td></tr>
+            <tr role="row"><th role="rowheader" scope="row">밀도</th><td role="cell"><span class="ph ph--temp" data-token="density" title="임시 값">250 kg/m³</span></td></tr>
+            <tr role="row"><th role="rowheader" scope="row">열전도율</th><td role="cell"><span class="ph ph--temp" data-token="thermal_conductivity" title="임시 값">0.020 W/m·K</span></td></tr>
+            <tr role="row" class="is-edge"><th role="rowheader" scope="row">복사 차단 성능</th><td role="cell"><span class="ph ph--temp" data-token="radiation_blocking" title="임시 값">800 °C에서 0.045 W/m·K (ASTM C177)</span></td></tr>
+            <tr role="row"><th role="rowheader" scope="row">사용 온도 범위</th><td role="cell"><span class="ph ph--temp" data-token="temperature_range" title="임시 값">−40~1,000 °C</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -419,7 +419,7 @@ if (location.protocol !== 'file:') {
           </svg>
           <div>
             <h3>열 성능 평가</h3>
-            <p><span class="ph">{{thermal_test_methods}}</span></p>
+            <p><span class="ph ph--temp" data-token="thermal_test_methods" title="임시 값">상온 열전도율은 열유속계법(ASTM C518), 고온 열전도율은 보호열판법(ASTM C177)으로 측정하고, 600 °C 열판 시험으로 이면 온도를 기록합니다.</span></p>
           </div>
         </li>
         <li class="rd-item">
@@ -432,7 +432,7 @@ if (location.protocol !== 'file:') {
           </svg>
           <div>
             <h3>특허</h3>
-            <p><span class="ph">{{patents}}</span></p>
+            <p><span class="ph ph--temp" data-token="patents" title="임시 값">복사열 차단 보드 조성에 관한 국내 특허 1건 출원 준비 중.</span></p>
           </div>
         </li>
         <li class="rd-item">
@@ -446,7 +446,7 @@ if (location.protocol !== 'file:') {
           </svg>
           <div>
             <h3>인증</h3>
-            <p><span class="ph">{{certifications}}</span></p>
+            <p><span class="ph ph--temp" data-token="certifications" title="임시 값">추진 예정: UL 94 V-0 난연 등급, RoHS, REACH.</span></p>
           </div>
         </li>
       </ul>
@@ -468,15 +468,15 @@ if (location.protocol !== 'file:') {
         </article>
         <article class="card news-card">
           <p class="news-card__cat">연구</p>
-          <h3><span class="ph">{{news_2_title}}</span></h3>
-          <p><span class="ph">{{news_2_summary}}</span></p>
-          <div class="news-card__meta"><span><span class="ph">{{news_2_date}}</span></span></div>
+          <h3><span class="ph ph--temp" data-token="news_2_title" title="임시 값">2 mm 보드 첫 열판 평가</span></h3>
+          <p><span class="ph ph--temp" data-token="news_2_summary" title="임시 값">2 mm 보드로 첫 600 °C 열판 시험을 진행했습니다. 결과를 다음 조성 개선에 반영합니다.</span></p>
+          <div class="news-card__meta"><span><span class="ph ph--temp" data-token="news_2_date" title="임시 값">2026년 11월</span></span></div>
         </article>
         <article class="card news-card">
           <p class="news-card__cat">공지</p>
-          <h3><span class="ph">{{news_3_title}}</span></h3>
-          <p><span class="ph">{{news_3_summary}}</span></p>
-          <div class="news-card__meta"><span><span class="ph">{{news_3_date}}</span></span></div>
+          <h3><span class="ph ph--temp" data-token="news_3_title" title="임시 값">EV·ESS 개발사 대상 샘플 프로그램 시작</span></h3>
+          <p><span class="ph ph--temp" data-token="news_3_summary" title="임시 값">셀 크기에 맞춰 재단한 보드를 평가용으로 제공합니다. 문의 양식으로 신청할 수 있습니다.</span></p>
+          <div class="news-card__meta"><span><span class="ph ph--temp" data-token="news_3_date" title="임시 값">2026년 12월</span></span></div>
         </article>
       </div>
     </div>
