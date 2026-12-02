@@ -53,6 +53,12 @@ photoreal pass and lay each one beside its 3D source. Reject any output where:
   cells 4.1-5.4 s, with no light linking (the glow reaching them is the point); hold to 6.3 s, fade 6.3-6.9 s.
   Rendered at 640x492, 20 samples.
 - Product section: the owner chose the insert still.
+- Neighbour check on the final frames: the right neighbour's terminal top carried a faint warm cast (R-B +9 against
+  -5 on the other terminals), a glossy reflection of the glow that light linking does not stop. The hot cell and the
+  warm board faces are now hidden from glossy rays (`visible_glossy = False`) in shots with boards; the terminal
+  reads -13 after the fix. Hero frames 124-216 and the "with" clip were re-rendered for it.
+- Encodes: H.264 CRF 22 and VP9 CRF 36 (two-pass) are visually identical to the frames (RGB PSNR about 40 dB for
+  both, mostly from 4:2:0 chroma); the hero is about 600 KB as MP4 and 390 KB as WebM.
 
 ## Then: step 5
 - Site changes go in both `site/index.html` and `site/ko/index.html`: the hero video (autoplay, muted, small file;

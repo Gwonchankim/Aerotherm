@@ -310,6 +310,7 @@ def render(p, out):
         for o in bpy.data.objects:
             if o.name.startswith(hot_prefix) or o.name in warm_boards:
                 o.light_linking.receiver_collection = cool
+                o.visible_glossy = False   # and no glossy reflection of the glow on a neighbour's metal top either
 
     half = pitch * (N - 1) / 2 + T / 2
     if p.get('module'):
