@@ -374,7 +374,7 @@ SHOTS = {
 }
 
 # ---------- animation: boards fly in, the stack closes, one cell runs away, the boards hold ----------
-DURATION = 9.0                   # 6.4-8.4 s holds the blocked state; the encode fades 8.4-9.0 s to the page colour
+DURATION = 9.0                   # 6.4-8.4 s holds the blocked state; the encode fades 8.3-8.9 s to the page colour, so the last frame is already the page colour
 DROP = 0.32                      # boards start this far above their seated height, out of frame
 # the video sits in a 1.30:1 frame on the page, so it is framed tighter than the 16:9 stills
 ANIM_START = dict(gap=0.014, cam=(-0.44, -0.86, 0.42), target=(0.010, 0.0, 0.086), lens=88, exposure=0.0)

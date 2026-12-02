@@ -31,7 +31,7 @@ photoreal pass and lay each one beside its 3D source. Reject any output where:
 - Owner's choices: no code patch, keep the straps, video at 1.30:1 (the hero figure on the page is 880x675).
 - `drafts/animatic/animatic-624x480-12fps.mp4`: 9 s. Boards drop in one by one leaning slightly in their own plane
   (0.5-3.1 s), the cells close up (3.7-4.7 s), the middle cell runs away with the heat spreading from its centre
-  (5.1-6.4 s), the blocked state holds, and the last 0.6 s fades to the page colour so the loop does not jump.
+  (5.1-6.4 s), the blocked state holds, and 8.3-8.9 s fades to the page colour, so the last frame matches the first and the loop does not jump.
 - The animation has its own framing (`ANIM_START`, `ANIM_END`) and a key light from the front right (`ANIM_KEY`):
   with the stills' front-left key, the falling white boards were the same brightness as the page and disappeared.
   If the owner likes it, re-render the stills with the same key so stills and video match.
