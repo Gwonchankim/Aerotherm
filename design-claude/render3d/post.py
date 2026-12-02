@@ -1,7 +1,11 @@
-"""Composite a transparent render over the page background and add a soft glow around hot areas."""
+"""Composite a transparent render over the page background and add a soft glow around hot areas.
+
+post.py <src> <dst> [--halo]   --halo keeps the glow off the hot pixels themselves (a halo around them), for small
+hot objects such as the Knudsen panel's molecules, which the glow would otherwise wash out to pale coral."""
 import sys, numpy as np
 from PIL import Image, ImageFilter
 src, dst = sys.argv[1], sys.argv[2]
+HALO = '--halo' in sys.argv[3:]
 BG = np.array([246, 249, 251], dtype=np.float32) / 255
 im = np.asarray(Image.open(src).convert('RGBA')).astype(np.float32) / 255
 rgb, a = im[..., :3], im[..., 3:4]
@@ -21,6 +25,7 @@ glow = np.zeros_like(comp)
 for radius, gain in ((w / 220, 0.55), (w / 70, 0.40), (w / 26, 0.26)):
     g8 = Image.fromarray((np.clip(src_glow, 0, 1) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(radius))
     glow += np.asarray(g8).astype(np.float32) / 255 * gain
+if HALO: glow *= (1 - np.clip(warm * 1.5, 0, 1))[..., None]
 out = 1 - (1 - comp) * (1 - np.clip(glow, 0, 1))       # screen blend
 Image.fromarray((np.clip(out, 0, 1) * 255 + 0.5).astype(np.uint8)).save(dst)
 print('saved', dst, 'glow pixels', int((warm > 0.2).sum()))
