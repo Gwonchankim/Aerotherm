@@ -75,18 +75,19 @@ if (location.protocol !== 'file:') {
             </a>
           </div>
         </div>
-        <figure class="hero__figure" data-prop-hero>
-          <div class="prop" data-variant="with" data-still="32">
-            <canvas class="prop__canvas" width="880" height="675" role="img" aria-label="Animation: five battery cells stand side by side with an AeroTherm board between each pair. The middle cell overheats and turns red. Heat and infrared rays reach the boards on both sides and stop there. The neighboring cells stay blue, and the failed cell cools to a dark ember."></canvas>
-            <span class="loader" aria-hidden="true"><span class="loader__track"></span><span class="loader__fill"></span><span class="loader__barrier"></span></span>
-            <noscript><img class="prop__fallback" src="assets/img/hero-frame-32.png" width="1200" height="675" alt="Five battery cells with AeroTherm boards between them. The middle cell is red-hot and infrared rays strike the boards on both sides, which glow at their edges while the neighboring cells stay blue."></noscript>
+        <figure class="hero__figure" data-hero-video>
+          <div class="prop" data-variant="with">
+            <video class="prop__video" width="1040" height="800" muted loop playsinline preload="none" poster="assets/img/hero-poster.webp" aria-label="Video: four AeroTherm boards drop one by one into the gaps between five battery cells, and the cells close up on them. The middle cell goes into thermal runaway and glows hot, but the heat stops at the boards on both sides and the neighboring cells stay blue.">
+              <source src="assets/video/hero.webm" type="video/webm">
+              <source src="assets/video/hero.mp4" type="video/mp4">
+            </video>
           </div>
           <figcaption>
             <span class="fig-tag">How it works (illustration)</span>
             <button class="icon-btn" type="button" data-toggle>
               <svg class="i-pause" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true" focusable="false"><rect x="1.5" y="1" width="3" height="10" rx="1"/><rect x="7.5" y="1" width="3" height="10" rx="1"/></svg>
               <svg class="i-play" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true" focusable="false"><path d="M2.5 1.2v9.6a.6.6 0 0 0 .9.5l8-4.8a.6.6 0 0 0 0-1l-8-4.8a.6.6 0 0 0-.9.5z"/></svg>
-              <span data-toggle-label>Pause animation</span>
+              <span data-toggle-label>Pause video</span>
             </button>
           </figcaption>
         </figure>
@@ -293,31 +294,33 @@ if (location.protocol !== 'file:') {
           <p class="fig-tag">How it works: an illustration, not test data</p>
         </div>
         <div class="compare__switch" role="group" aria-label="Choose view"><button type="button" data-show="without" aria-pressed="false">No board</button><button type="button" data-show="with" aria-pressed="true">With AeroTherm</button></div>
-        <div class="compare__controls" role="group" aria-label="Animation controls">
+        <div class="compare__controls" role="group" aria-label="Video controls">
           <button class="btn btn--outline" type="button" data-toggle>
             <svg class="i-pause" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true" focusable="false"><rect x="1.5" y="1" width="3" height="10" rx="1"/><rect x="7.5" y="1" width="3" height="10" rx="1"/></svg>
             <svg class="i-play" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true" focusable="false"><path d="M2.5 1.2v9.6a.6.6 0 0 0 .9.5l8-4.8a.6.6 0 0 0 0-1l-8-4.8a.6.6 0 0 0-.9.5z"/></svg>
-            <span data-toggle-label>Pause</span><span class="visually-hidden"> both animations</span>
+            <span data-toggle-label>Pause</span><span class="visually-hidden"> both videos</span>
           </button>
-          <input class="scrubber" type="range" min="1" max="60" step="0.25" value="1" aria-label="Position in the event, both animations" data-scrub>
+          <input class="scrubber" type="range" min="0" max="6.3" step="0.05" value="0" aria-label="Position in the event, both videos" data-scrub>
           <p class="compare__stage" data-stage aria-hidden="true"></p>
         </div>
         <div class="card-grid card-grid--2">
           <article class="card compare__card" data-side="without">
             <h4>No board</h4>
-            <div class="prop" data-variant="without" data-still="60">
-              <canvas class="prop__canvas" width="880" height="675" role="img" aria-label="How it works, without a board: five battery cells stand side by side with empty gaps between them. The middle cell overheats and turns red. Heat and infrared rays cross the gaps, the neighboring cells turn red one after another, and the whole module ends in thermal runaway."></canvas>
-              <span class="loader" aria-hidden="true"><span class="loader__track"></span><span class="loader__fill"></span><span class="loader__barrier"></span></span>
-              <noscript><img class="prop__fallback" src="assets/img/without-frame-60.png" width="1200" height="675" loading="lazy" alt="Without AeroTherm, end state: all five battery cells are red-hot and infrared rays cross the empty gaps between them."></noscript>
+            <div class="prop" data-variant="without">
+              <video class="prop__video" width="640" height="492" muted loop playsinline preload="none" poster="assets/img/compare-without-poster.webp" aria-label="How it works, without a board: five battery cells stand with empty gaps between them. The middle cell goes into thermal runaway, the heat spreads to its neighbors and then to the outer cells, and all five cells end up glowing hot.">
+                <source src="assets/video/compare-without.webm" type="video/webm">
+                <source src="assets/video/compare-without.mp4" type="video/mp4">
+              </video>
             </div>
             <p>Without a board, heat spreads from cell to cell</p>
           </article>
           <article class="card compare__card" data-side="with">
             <h4>With AeroTherm</h4>
-            <div class="prop" data-variant="with" data-still="32">
-              <canvas class="prop__canvas" width="880" height="675" role="img" aria-label="How it works, with AeroTherm: the same five cells with an AeroTherm board between each pair. The middle cell overheats and turns red. Heat and infrared rays reach the boards on both sides and stop there. The neighboring cells stay blue, and the failed cell cools to a dark ember."></canvas>
-              <span class="loader" aria-hidden="true"><span class="loader__track"></span><span class="loader__fill"></span><span class="loader__barrier"></span></span>
-              <noscript><img class="prop__fallback" src="assets/img/hero-frame-32.png" width="1200" height="675" loading="lazy" alt="With AeroTherm, the moment of impact: the middle cell is red-hot and infrared rays strike the boards on both sides, while the neighboring cells stay blue."></noscript>
+            <div class="prop" data-variant="with">
+              <video class="prop__video" width="640" height="492" muted loop playsinline preload="none" poster="assets/img/compare-with-poster.webp" aria-label="How it works, with AeroTherm: the same five cells with an AeroTherm board between each pair. The middle cell goes into thermal runaway, but the heat stops at the boards on both sides and the neighboring cells stay blue.">
+                <source src="assets/video/compare-with.webm" type="video/webm">
+                <source src="assets/video/compare-with.mp4" type="video/mp4">
+              </video>
             </div>
             <p>The board is designed to cut the heat passed to neighboring cells</p>
           </article>
@@ -334,6 +337,10 @@ if (location.protocol !== 'file:') {
         <h2 id="product-title">An insulation board that goes between battery cells</h2>
         <p class="lead">A nano-silica board made with aerogel, placed between neighboring battery cells.</p>
         <p>It is designed to cut the heat that spreads to the next cell when one cell goes into thermal runaway. An infrared-shielding additive in the fine-pored aerogel structure also cuts radiant heat at high temperatures.</p>
+        <figure class="product__figure">
+          <img src="assets/img/product-insert-960.webp" srcset="assets/img/product-insert-640.webp 640w, assets/img/product-insert-960.webp 960w" sizes="(min-width: 960px) 480px, calc(100vw - 48px)" width="960" height="720" loading="lazy" decoding="async" alt="Four thin white AeroTherm boards being lowered, one after another, into the gaps between five blue battery cells.">
+          <figcaption class="fig-tag">How it works (illustration)</figcaption>
+        </figure>
       </div>
 
       <div class="spec">
@@ -538,7 +545,6 @@ if (location.protocol !== 'file:') {
   </div>
 </footer>
 
-<script defer src="assets/js/propagation.js"></script>
 <script defer src="assets/js/main.js"></script>
 </body>
 </html>

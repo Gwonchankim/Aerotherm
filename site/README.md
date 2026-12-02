@@ -8,10 +8,10 @@ site/
 ├── ko/index.html             Korean page (same structure, translated text)
 ├── assets/
 │   ├── css/styles.css        design tokens (custom properties) and all styles
-│   ├── js/propagation.js     canvas renderer, ported from design-claude/source/render.html
-│   ├── js/main.js            animation clocks and controls, menu, landing on #links, EN/KO interface text
+│   ├── js/main.js            video playback and controls, menu, landing on #links, EN/KO interface text
 │   ├── fonts/                Manrope and Inter (WOFF2), Pretendard for Hangul, with their OFL licenses
-│   └── img/                  logo and favicon (SVG), WebP illustrations, the two no-JavaScript stills
+│   ├── img/                  logo and favicon (SVG), WebP illustrations, the product still, the video posters
+│   └── video/                hero and comparison videos (WebM and MP4), rendered in design-claude/render3d
 └── review/                   screenshots of the built pages
 ```
 
@@ -40,7 +40,7 @@ Not tokens, but still open:
 
 - **Inquiries** go to a Google Form. The Contact section is a heading, one sentence and a single "Contact us" button that goes to the form in the same tab; the hero's "Request a sample" button opens the form in a new tab. Both use the plain form link for now. When there is a pre-filled link with the inquiry type set to "샘플 요청" (form editor › ⋮ › Get pre-filled link), put it on the hero button. The English page uses the same, Korean form until there is an English one. There is no address, phone or email on the page; the footer names Pyeongtaek only.
 - **Evidence for the radiation claim.** Infrared-shielding additives are also used in other high-temperature silica insulation, so the Radiation panel calls the feature a "core function", not a differentiator. Comparative data measured under the same conditions (high-temperature conductivity, or a cell-to-cell propagation test such as UL 9540A for ESS or the GB 38031 thermal propagation test for EVs) would let the page say more.
-- The two pages are separate files. A change to the copy or markup has to be made in both, and text set by script (the animation stage labels and button labels) is in the `TEXT` table at the top of `assets/js/main.js`.
+- The two pages are separate files. A change to the copy or markup has to be made in both, and text set by script (the comparison's stage labels and the button labels) is in the `TEXT` table at the top of `assets/js/main.js`.
 
 ## Where the page departs from the design, and why
 
@@ -57,7 +57,7 @@ Not tokens, but still open:
 **Layout and components**
 
 - Technology leads with the radiation panel. Both comparison diagrams (radiation and Knudsen) are two SVG columns with their labels in HTML, so the text stays 13 to 14 px on a phone.
-- The comparison's controls sit above the two animations. Below 820 px only one animation shows at a time, with a switch ("No board" / "With AeroTherm") that keeps the same frame.
+- The comparison's controls sit above the two videos. Below 820 px only one video shows at a time, with a switch ("No board" / "With AeroTherm") that keeps the same moment.
 - About shows three facts (founded, location, applications) instead of an icon row. The R&D lab render is removed until there are real sample or test photos.
 - The hero's two buttons sit side by side. The Contact section is one button to the Google Form; the unconnected form, the place block and the contact details are removed.
 - The header is sticky, and its links collapse into a menu below 1200 px. The two application images are photoreal cutaway renders (`design/assets/application-*-render.png`, generated from `prompts/aerotherm-application-renders.md`) in a shared 16:9 frame. `design-claude/source/application_renders.py` makes the page's WebP files: it scales the ESS rack to 87.5% so both renders have the same margins, and maps their background to the page background. The one-line legend names the pale blue boards and the orange cell in thermal runaway, which could otherwise read as a cell in orange film. Known liberties in the renders: the front busbar is drawn as one rail across several cells (real modules link neighbouring terminals), and the lifted board passes under it.
@@ -68,16 +68,18 @@ Not tokens, but still open:
 - Labels are sentence case at weight 500, with no wide tracking. Headings are weight 500; only h1 and h2 keep tight tracking. "Core function" is a quiet text label instead of an uppercase pill, and the product kicker is gone.
 - Technology: the radiation card spans the row (diagram left, text right from 1100 px), and the other three principles share the next row.
 - Icons are static and take the secondary text color; only the diagrams that explain a mechanism move.
-- The hero text is centred against the animation, and the Product section no longer repeats the hero's module drawing.
+- The hero text is centred against the video. The Product section shows the boards going in between the cells, not the hero's module.
 - Spacing and sizes sit on the 4 px grid, inner panels use a 4 px radius inside 8 px cards, and transitions share one curve (`--ease`).
 
-**Propagation animation**
+**How-it-works videos**
 
-- The canvases show a crop of the 1200 × 675 scene (x 140 to 1020), so the module fills about 80% of the canvas. The no-JavaScript images are cropped the same way.
-- On the page it plays at half the GIF's speed (100 ms per frame) and holds the end state for 2 s, so the moment the heat reaches the boards is easy to follow. The GIF's fade to the background between loops read as a blink, so the end state now cross-fades back to the first frame (8.4 s per loop). The comparison's scrubber runs from frame 1 to the end state, frame 60.
-- The hero has a pause button, as WCAG 2.2.2 requires for a looping animation.
-- Glow and blur radii scale with the canvas, and the ground shadow has a fallback for browsers without canvas filters.
-- With reduced motion, the play button and scrubber are replaced by a one-line note, and the canvases show frame 32 (with) and frame 60 (without).
+- The hero video and the two comparison clips replace the canvas animations, after feedback that the code-drawn cells looked unconvincing. They are 3D renders (Blender, Cycles) from `design-claude/render3d/scene.py`, put on the page colour by `post.py`; `design-claude/render3d/HANDOFF.md` has the timings, the choices made and the checks. They are concept illustrations, not test data, keep the "How it works (illustration)" tag, and contain no text, numbers or logos.
+- `assets/video/hero`: 1040 × 800, 24 fps, a 9 s loop. The boards drop in one by one, the cells close up on them, the middle cell runs away and the heat stops at the boards. `compare-without` and `compare-with`: 640 × 492, 24 fps, 7 s, one fixed camera and one clock; without boards the heat reaches the neighbours and then the outer cells. Each is WebM (VP9) first with MP4 (H.264) as the fallback: hero 380 KB / 597 KB, with 73 KB / 80 KB, without 96 KB / 126 KB.
+- Every video starts and ends on the page colour, so the loop never jumps.
+- The `<video>` elements have no `autoplay` attribute and use `preload="none"`. `main.js` loads and plays a video only when JavaScript runs, reduced motion is off and the video is near the screen, and pauses it off screen. Without JavaScript or with reduced motion, the poster (`assets/img/*-poster.webp`) is the still and no video data is downloaded: the hero shows the blocked state, the comparison shows each outcome. With Save-Data on, the videos start paused.
+- The hero has a pause button, as WCAG 2.2.2 requires for a looping video. The comparison clips share the "with" clip's clock; the other is re-aligned whenever it drifts more than 0.08 s. The scrubber runs from 0 to 6.3 s, the outcome, and the stage labels in `main.js` are in seconds of the clips.
+- With reduced motion, the play button and scrubber are replaced by a one-line note, as before.
+- The Product still (`product-insert-640.webp`, `-960.webp`) is the insert render, cropped to 4:3.
 
 **Landing on #links**
 
@@ -96,7 +98,7 @@ Not tokens, but still open:
 **Color and contrast (WCAG AA)**
 
 - Secondary text is `#566C7D` and blue text `#2A6FAB`; the brand blue `#438CCB` is kept for graphics only.
-- In the SVG diagrams, infrared lines use `#D95F1B` and convection shimmer `#B97509`, to reach 3:1 on the light background. The canvas keeps the exact heat ramp.
+- In the SVG diagrams, infrared lines use `#D95F1B` and convection shimmer `#B97509`, to reach 3:1 on the light background. The videos keep the heat ramp itself (amber, orange, red).
 
 **Fonts**
 
@@ -107,7 +109,8 @@ Not tokens, but still open:
 
 - Both pages in Chromium at 390 and 1440 px: no console errors, no horizontal scrolling, and both HTML files have balanced tags.
 - Opening `#technology` lands with the heading below the sticky header (136 px from the top at 390 px, below a 72 px header; 192 px at 1440 px, below a 96 px header).
-- The hero animates; the comparison's switch shows one animation at a time below 820 px and changes `aria-pressed`; the scrubber ends at frame 60.
+- With the 3D videos (both pages, Chromium): the hero plays from the WebM source and its button pauses it and relabels itself; the two comparison clips play within 0.01 s of each other; moving the scrubber to 4 s pauses both at 4.00 s and shows the "Spread or hold" stage; the switch shows one clip at a time below 820 px and changes `aria-pressed`. With reduced motion, and with JavaScript off, every video stays on its poster with no video data loaded (`readyState` 0).
+- On the decoded videos: every orange pixel in the hero and "with" clips is on the middle cell; in the "without" clip the front faces start to glow at 1.17 s (middle), 2.88 s (neighbours) and 4.42 / 4.54 s (outer cells); each video's first and last frames match the page colour within 5 levels.
 - The English Knudsen labels fit their columns, and the diagram labels render at 13 to 14 px on a 390 px screen.
 
 Not checked: Safari and Firefox (only Chromium was available), and screen readers.
