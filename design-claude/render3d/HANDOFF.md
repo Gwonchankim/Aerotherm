@@ -1,6 +1,7 @@
 # 3D visuals: where things stand
 
-Branch: `claude/happy-bardeen-uu7t1b` (not merged into the default branch, so nothing is live yet).
+Branch: `claude/happy-bardeen-uu7t1b`. It reaches the default branch, and so the live site, only through pull
+requests the owner asks for; the sections below are in the order the work was done.
 
 ## Done
 - `scene.py` second pass, from the product photos the owner supplied:
@@ -82,3 +83,32 @@ photoreal pass and lay each one beside its 3D source. Reject any output where:
 - 640x440, 24 fps, a 4 s loop with no fade (t = 0 and t = 4 s render identically). Posters are long exposures of
   every path. In the site both loops play while on screen; reduced motion, Save-Data and no-JS show the posters.
 - The panel is small (315 px wide per column at 1440, 126 px on a phone); the shapes were sized for that.
+
+## Comparison clips, second version (after the owner saw pink bars and asked for AeroTherm to show more)
+- Pink bars along the top of the 640x492 clips on the owner's browser. The files decode cleanly in software, so the
+  cause is taken to be a hardware decoder and a height that is not a multiple of 8 (the bar was split where VP9's
+  two tile columns meet). Every video is now a multiple of 16 on both sides: comparison 624x480 (re-rendered),
+  radiation 640x448 (the 640x440 frames padded with the page colour), hero 1040x800 as before. Not reproducible
+  here; the owner has to confirm on their browser.
+- `scene.py compare-with|compare-without` now runs 9.25 s: the four boards drop into the gaps one by one
+  (0.4-2.6 s, overlapping so two or three are in the air at once; the "without" clip keeps empty gaps), the middle
+  cell runs away from 3.0 s, neighbours from 4.7 s and outer cells from 6.3 s without boards, hold to 8.6 s, fade
+  8.6-9.2 s. `CMP_GAP` 9 mm and `CMP_CAM` (a little higher) make the seated boards read as white strips.
+  222 frames, 20 samples, about 8 s a frame.
+- On the decoded clips: with boards only the middle front face turns warm (3.38 s); without, 3.38 / 5.08 /
+  6.67-6.79 s. The site's stage labels gained "Boards go in" and the scrubber runs to 8.6 s.
+
+## Knudsen panel (owner approved the plan as recommended)
+- `scene_kn.py air|pores`: the same hot cell (left) and neighbour (right) as `scene_ir.py`. The plan said hot wall
+  below and cold wall above; it was built left to right to match the radiation panel above it and because the
+  panel is wider than tall.
+- air: seven molecules on three straight tracks (two crossing in an X, one lane of three). A molecule that touches
+  the hot face leaves fast and orange; head-on collisions swap velocities, so the speed is handed on; arrivals at
+  the neighbour flash and return slow and blue. Exact loop: equal spheres colliding head-on between two walls move
+  like points passing through each other, so each "carrier" makes one round trip per 4 s. A seeded search (seed 936)
+  picks phases so molecules on different tracks never come closer than 0.16 units; 10 collisions per loop.
+- pores: a block cut through six round pores, one molecule each on a closed star-polygon orbit with a whole number
+  of laps. The two by the hot face are amber and faster; the block's warmth falls off as exp(-x/0.62).
+- The cells cast no shadow and no light into the gap, or a blue molecule beside the hot face reads dirty grey.
+  `post.py --halo` keeps the glow off the hot pixels themselves; without it the hot molecules wash out to coral.
+- 480x368 (the panel column is only 152 px wide at 1440), 32 samples, 96 frames each; posters are frame 37.
