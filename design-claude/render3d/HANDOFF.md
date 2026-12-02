@@ -7,9 +7,9 @@ Branch: `claude/happy-bardeen-uu7t1b` (not merged; `site/` is untouched so far).
   - Board: matte white sheet with a cool hint (`#EEF2F5`), faint fibre grain and mottling, **1.2 mm thick**
     (owner: 1-1.5 mm). **No film**: the clear film in the photos is packaging, per the owner.
   - Cells: aluminium can rim above the blue wrap, a wrap overlap seam, a laser-weld bead around the lid, a vent
-    disc, a fill port and an etched 2D-code patch (random dots, encodes nothing, no characters). Both terminals are
-    aluminium, so orange appears only where there is heat.
-  - Hero: ribbed end plates, two steel straps per side, busbars with stress-relief humps and weld lines.
+    disc and a fill port. Both terminals are aluminium, so orange appears only where there is heat. (An etched
+    2D-code patch on the lids was tried in v2 and removed at the owner's request; the v2 stills still show it.)
+  - Hero: ribbed end plates, two steel straps per side (owner: keep them), busbars with stress-relief humps and weld lines.
   - Block: an uneven heat front from an orange centre to red corners, an open vent, and boards whose face toward the
     hot cell glows amber while the far face stays white. Light linking keeps the hot cell's light off the other
     cells, so no orange glint lands on a neighbour.
@@ -27,9 +27,17 @@ photoreal pass and lay each one beside its 3D source. Reject any output where:
 - letters, numbers, logos or a readable code appear anywhere;
 - the cell count, terminal count or layout changes.
 
-## Then: step 4 and step 5
-- The animatic comes after the owner picks a direction. Note that the hero figure on the page is 880x675
-  (about 1.30:1), not 16:9, so the hero video should be rendered at that aspect.
+## Animatic (step 4, first pass)
+- Owner's choices: no code patch, keep the straps, video at 1.30:1 (the hero figure on the page is 880x675).
+- `drafts/animatic/animatic-624x480-12fps.mp4`: 9 s. Boards drop in one by one leaning slightly in their own plane
+  (0.5-3.1 s), the cells close up (3.7-4.7 s), the middle cell runs away with the heat spreading from its centre
+  (5.1-6.4 s), the blocked state holds, and the last 0.6 s fades to the page colour so the loop does not jump.
+- The animation has its own framing (`ANIM_START`, `ANIM_END`) and a key light from the front right (`ANIM_KEY`):
+  with the stills' front-left key, the falling white boards were the same brightness as the page and disappeared.
+  If the owner likes it, re-render the stills with the same key so stills and video match.
+- `post.py` now feathers alpha toward the frame edges, so floor shadows never meet the edge of the image.
+
+## Then: step 5
 - Site changes go in both `site/index.html` and `site/ko/index.html`: the hero video (autoplay, muted, small file;
   a still for reduced motion and no-JS), the "without board / with AeroTherm" comparison, and the product-section
   still. Keep the "how it works, concept" label. No measured figures, certifications or customers.

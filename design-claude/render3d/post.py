@@ -5,6 +5,12 @@ src, dst = sys.argv[1], sys.argv[2]
 BG = np.array([246, 249, 251], dtype=np.float32) / 255
 im = np.asarray(Image.open(src).convert('RGBA')).astype(np.float32) / 255
 rgb, a = im[..., :3], im[..., 3:4]
+# feather the alpha toward the frame edges so a floor shadow never meets the edge of the image
+hh, ww = a.shape[:2]
+yy, xx = np.mgrid[0:hh, 0:ww]
+d = np.minimum(np.minimum(xx, ww - 1 - xx), np.minimum(yy, hh - 1 - yy)).astype(np.float32)
+edge = np.clip(d / (0.07 * min(ww, hh)), 0, 1)
+a = a * (edge * edge * (3 - 2 * edge))[..., None]
 comp = rgb * a + BG * (1 - a)
 # glow: warm, bright pixels only
 r, g, b = comp[..., 0], comp[..., 1], comp[..., 2]

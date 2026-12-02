@@ -198,19 +198,6 @@ def render(p, out):
         put(m, b.inputs['Emission Strength'], s)
         return m
 
-    def code_material():
-        """Laser-etched 2D code on the lid: random dots with an L finder edge. Encodes nothing, no characters."""
-        m, b = principled('etched code', **{'Metallic': 0.6, 'Roughness': 0.5})
-        x, y, _ = sep(m, mapping(m, coords(m), (14 / 0.0062, 14 / 0.0062, 1), (0.0031 * 14 / 0.0062, 0.0031 * 14 / 0.0062, 0)))
-        fx, fy = math(m, 'FLOOR', x), math(m, 'FLOOR', y)
-        cmb = NODE(m, 'ShaderNodeCombineXYZ'); put(m, cmb.inputs[0], fx); put(m, cmb.inputs[1], fy)
-        wn = NODE(m, 'ShaderNodeTexWhiteNoise', noise_dimensions='3D'); put(m, wn.inputs['Vector'], OUT(cmb, 'Vector'))
-        bit = math(m, 'GREATER_THAN', OUT(wn, 'Value'), 0.52)
-        edge = math(m, 'MAXIMUM', math(m, 'LESS_THAN', fx, 1.0), math(m, 'LESS_THAN', fy, 1.0))
-        dot = math(m, 'MAXIMUM', bit, edge)
-        put(m, b.inputs['Base Color'], mix(m, dot, (0.70, 0.71, 0.73, 1), (0.16, 0.16, 0.17, 1)))
-        return m
-
     M_FILM = film_material()
     M_CAN = metal('can rim', (0.76, 0.77, 0.79, 1), 0.34, 0.0)
     M_LID = metal('lid', (0.72, 0.73, 0.75, 1), 0.32, 0.12, 0.5)
@@ -224,7 +211,6 @@ def render(p, out):
     grain, _ = noise(M_PLATE, coords(M_PLATE), 3000, 2.0, 0.5)
     bump(M_PLATE, pb, grain, 0.08, 0.00002)
     M_PLASTIC_K, _ = principled('plastic black', **{'Base Color': (0.025, 0.027, 0.03, 1), 'Roughness': 0.5})
-    M_CODE = code_material()
     M_GLOW_HOLE, gb = principled('open vent', **{'Base Color': (0.05, 0.01, 0.005, 1), 'Emission Color': (1.0, 0.32, 0.05, 1)})
 
     # ---------- geometry helpers ----------
@@ -274,11 +260,12 @@ def render(p, out):
             cyl(f'cell{i}.ventfoil', 0.0046, 0.00045, (x, 0, LID_Z + 0.00008), M_VENT, (1, 2.2, 1), 0.0001)
         cyl(f'cell{i}.port', 0.0021, 0.0007, (x, -flip * WD * 0.13, LID_Z + 0.0002), M_LID, (1, 1, 1), 0.00015)
         cyl(f'cell{i}.portcap', 0.0013, 0.0007, (x, -flip * WD * 0.13, LID_Z + 0.0006), M_TERM, (1, 1, 1), 0.0002)
-        box(f'cell{i}.code', (0.0062, 0.0062, 0.00004), (x, flip * WD * 0.13, LID_Z + 0.00002), M_CODE, 0.0)
         return wrap
 
-    def board(j, x, lift, mat):
-        return box(f'board{j}', (TB, BOARD_W, BOARD_H), (x, 0, BOARD_Z0 + BOARD_H / 2 + lift), mat, 0.00035, 3)
+    def board(j, x, lift, mat, tilt=0.0):
+        o = box(f'board{j}', (TB, BOARD_W, BOARD_H), (x, 0, BOARD_Z0 + BOARD_H / 2 + lift), mat, 0.00035, 3)
+        o.rotation_euler = (tilt, 0, 0)       # in-plane lean only: the board never moves toward a cell face
+        return o
 
     # ---------- layout per shot ----------
     gap = p['gap']                                   # space between neighbouring cells
@@ -291,13 +278,14 @@ def render(p, out):
         hot = (i == hot_i and heat > 0)
         wraps.append(cell(i, x0 + i * pitch, hot_material(heat) if hot else M_FILM, hot, heat))
     lifts = p['lifts']
+    tilts = p.get('tilts', [0.0] * (N - 1))
     core_z = (FILM_TOP - 0.0002) / 2 - 0.004 - (BOARD_Z0 + BOARD_H / 2)   # hot core height in board coordinates
     for j in range(N - 1):
         bx = x0 + (j + 0.5) * pitch
         side = 0
         if heat > 0 and j == hot_i - 1: side = 1      # board left of the hot cell: its +x face is the hot one
         if heat > 0 and j == hot_i: side = -1
-        board(j, bx, lifts[j], board_material(side, heat, core_z) if side else board_material())
+        board(j, bx, lifts[j], board_material(side, heat, core_z) if side else board_material(), tilts[j])
 
     if heat > 0:
         # Light linking: the glowing cell and the hot faces of its two boards do not light the other cells.
@@ -347,7 +335,7 @@ def render(p, out):
         d = Vector(target) - Vector(loc); l.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler(); return l
     C = (0, 0, HH * 0.5)
     k = 1.0 - 0.15 * heat                   # dim the studio slightly so the heat reads
-    area('key', (-0.55, -0.50, 0.75), C, 0.55, 17 * k)
+    area('key', p.get('key', (-0.55, -0.50, 0.75)), C, 0.55, 17 * k)
     area('fill', (0.70, -0.45, 0.35), C, 0.8, 3.2 * k, (0.90, 0.95, 1.0))
     area('rim', (0.25, 0.75, 0.55), C, 0.45, 9 * k, (0.95, 0.97, 1.0)).visible_glossy = False
     area('top', (0.0, 0.18, 0.95), C, 0.9, 3.6 * k, (1, 1, 1), 0.35)   # strip, set back so lids show a falloff not a flat white
@@ -386,7 +374,12 @@ SHOTS = {
 }
 
 # ---------- animation: boards fly in, the stack closes, one cell runs away, the boards hold ----------
-DURATION = 8.0
+DURATION = 9.0                   # 6.4-8.4 s holds the blocked state; the encode fades 8.4-9.0 s to the page colour
+DROP = 0.32                      # boards start this far above their seated height, out of frame
+# the video sits in a 1.30:1 frame on the page, so it is framed tighter than the 16:9 stills
+ANIM_START = dict(gap=0.014, cam=(-0.44, -0.86, 0.42), target=(0.010, 0.0, 0.086), lens=88, exposure=0.0)
+ANIM_END = dict(gap=DIAGRAM_GAP, cam=(-0.30, -0.76, 0.40), target=(0.002, 0.0, 0.052), lens=108, exposure=0.1)
+ANIM_KEY = (0.50, -0.58, 0.75)   # key from the front right, so the faces of the white boards turn a soft grey toward camera
 clamp = lambda v: max(0.0, min(1.0, v))
 ss = lambda v: (lambda u: u * u * (3 - 2 * u))(clamp(v))            # smoothstep
 ease_out = lambda v: 1 - (1 - clamp(v)) ** 3
@@ -397,10 +390,13 @@ def frame_params(t):
     """Scene state at time t (seconds)."""
     close = ss((t - 3.7) / 1.0)                                    # 3.7-4.7 s: cells close up on the boards
     heat = ss((t - 5.1) / 1.3)                                     # 5.1-6.4 s: the middle cell runs away
-    lifts = [0.20 * (1 - ease_out((t - (0.5 + 0.45 * j)) / 1.25)) for j in range(N - 1)]   # boards land one by one
+    land = [ease_out((t - (0.5 + 0.45 * j)) / 1.25) for j in range(N - 1)]                  # boards land one by one
+    lifts = [DROP * (1 - v) for v in land]
+    # each board comes in leaning a little in its own plane and is upright well before it reaches the slot
+    tilts = [(1 if j % 2 else -1) * math.radians(10) * (1 - v) ** 2 for j, v in enumerate(land)]
     u = ss(t / DURATION)
-    a, b = SHOTS['insert'], SHOTS['block']
-    return dict(gap=lerp(a['gap'], b['gap'], close), lifts=lifts, heat=heat, module=False,
+    a, b = ANIM_START, ANIM_END
+    return dict(gap=lerp(a['gap'], b['gap'], close), lifts=lifts, tilts=tilts, heat=heat, module=False, key=ANIM_KEY,
                 cam=lerp3(a['cam'], b['cam'], u),
                 target=(lerp(a['target'][0], b['target'][0], u), 0.0, lerp(a['target'][2], b['target'][2], ss((t - 0.4) / 3.4))),
                 lens=lerp(a['lens'], b['lens'], u), exposure=lerp(a['exposure'], b['exposure'], u))
