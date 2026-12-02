@@ -135,7 +135,7 @@ if (location.protocol !== 'file:') {
           <div class="principle__fig rad-compare">
             <figure class="rad-compare__col">
               <h4>Without radiant-heat blocking</h4>
-              <video class="rad-video" width="640" height="440" muted loop playsinline preload="none" poster="assets/img/radiation-without-poster.webp" aria-label="Video: infrared waves from the hot cell on the left pass straight through a board without radiant-heat blocking and reach the neighboring cell on the right. Rising convection shimmer stops at the board.">
+              <video class="rad-video" width="640" height="448" muted loop playsinline preload="none" poster="assets/img/radiation-without-poster.webp" aria-label="Video: infrared waves from the hot cell on the left pass straight through a board without radiant-heat blocking and reach the neighboring cell on the right. Rising convection shimmer stops at the board.">
                 <source src="assets/video/radiation-without.webm" type="video/webm">
                 <source src="assets/video/radiation-without.mp4" type="video/mp4">
               </video>
@@ -143,7 +143,7 @@ if (location.protocol !== 'file:') {
             </figure>
             <figure class="rad-compare__col">
               <h4>With radiant-heat blocking</h4>
-              <video class="rad-video" width="640" height="440" muted loop playsinline preload="none" poster="assets/img/radiation-with-poster.webp" aria-label="Video: the same infrared waves enter a board with radiant-heat blocking. Particles in the board scatter them, sending some back toward the source and absorbing the rest, so only a faint trace reaches the neighboring cell. Rising convection shimmer stops at the board.">
+              <video class="rad-video" width="640" height="448" muted loop playsinline preload="none" poster="assets/img/radiation-with-poster.webp" aria-label="Video: the same infrared waves enter a board with radiant-heat blocking. Particles in the board scatter them, sending some back toward the source and absorbing the rest, so only a faint trace reaches the neighboring cell. Rising convection shimmer stops at the board.">
                 <source src="assets/video/radiation-with.webm" type="video/webm">
                 <source src="assets/video/radiation-with.mp4" type="video/mp4">
               </video>
@@ -166,35 +166,27 @@ if (location.protocol !== 'file:') {
           <div class="principle__fig rad-compare">
             <figure class="rad-compare__col">
               <h4>Open air</h4>
-              <svg class="fig-knudsen" viewBox="16 54 418 318" role="img" aria-label="Diagram: open air. Molecules collide with each other after travelling about 70 nanometres on average, the mean free path.">
-                <rect x="20" y="58" width="410" height="310" rx="20" fill="#F1F5F8" stroke="#CFDDE6" stroke-width="2"/>
-                <path d="M80 330h290" fill="none" stroke="#405363" stroke-width="3" stroke-dasharray="10 8"/>
-                <path d="M80 316v28M370 316v28" fill="none" stroke="#405363" stroke-width="3"/>
-                <circle class="mol" r="8" style="--ax:80px;--ay:120px;--bx:250px;--by:280px;--cx:370px;--cy:110px"/>
-                <circle class="mol" r="8" style="--ax:380px;--ay:290px;--bx:120px;--by:250px;--cx:220px;--cy:100px"/>
-                <circle class="mol" r="8" style="--ax:150px;--ay:180px;--bx:340px;--by:200px;--cx:260px;--cy:290px"/>
-                <circle class="mol" r="8" style="--ax:300px;--ay:100px;--bx:90px;--by:300px;--cx:390px;--cy:230px"/>
-                <circle class="mol" r="8" style="--ax:220px;--ay:240px;--bx:390px;--by:150px;--cx:100px;--cy:110px"/>
-                <circle class="mol" r="8" style="--ax:60px;--ay:270px;--bx:200px;--by:130px;--cx:330px;--cy:290px"/>
-                <circle class="mol" r="8" style="--ax:400px;--ay:120px;--bx:170px;--by:300px;--cx:60px;--cy:160px"/>
-              </svg>
+              <video class="rad-video rad-video--kn" width="480" height="368" muted loop playsinline preload="none" poster="assets/img/knudsen-air-poster.webp" aria-label="Video: open air between a hot cell on the left and its neighbor on the right. Molecules that touch the hot cell leave fast and glowing orange and hand their heat on when they hit other molecules; one that reaches the neighbor flashes there and comes back slow and blue.">
+                <source src="assets/video/knudsen-air.webm" type="video/webm">
+                <source src="assets/video/knudsen-air.mp4" type="video/mp4">
+              </video>
               <p>Molecules hit each other · mean free path ≈ 70&nbsp;nm</p>
             </figure>
             <figure class="rad-compare__col">
               <h4>Nanopores</h4>
-              <svg class="fig-knudsen" viewBox="446 54 418 318" role="img" aria-label="Diagram: pores smaller than 70 nanometres. Each molecule hits the pore walls instead of other molecules.">
-                <rect x="450" y="58" width="410" height="310" rx="20" fill="#E0E9EF" stroke="#CFDDE6" stroke-width="2"/>
-                <g fill="#F6F9FB" stroke="#6F8FA4" stroke-width="3.5">
-                  <ellipse cx="565" cy="140" rx="70" ry="54"/><ellipse cx="755" cy="140" rx="70" ry="54"/>
-                  <ellipse cx="565" cy="268" rx="70" ry="54"/><ellipse cx="755" cy="268" rx="70" ry="54"/>
-                </g>
-                <circle class="mol" r="7" style="--ax:530px;--ay:132px;--bx:602px;--by:150px;--cx:570px;--cy:108px"/>
-                <circle class="mol" r="7" style="--ax:792px;--ay:140px;--bx:720px;--by:118px;--cx:752px;--cy:165px"/>
-                <circle class="mol" r="7" style="--ax:600px;--ay:252px;--bx:532px;--by:268px;--cx:560px;--cy:228px"/>
-                <circle class="mol" r="7" style="--ax:720px;--ay:240px;--bx:788px;--by:262px;--cx:748px;--cy:286px"/>
-              </svg>
+              <video class="rad-video rad-video--kn" width="480" height="368" muted loop playsinline preload="none" poster="assets/img/knudsen-pores-poster.webp" aria-label="Video: the same gap filled with a board cut open to show its pores, one molecule in each. The molecules only hit their pore walls. Those next to the hot cell turn warm, the rest stay cool and blue, and none reaches the neighbor.">
+                <source src="assets/video/knudsen-pores.webm" type="video/webm">
+                <source src="assets/video/knudsen-pores.mp4" type="video/mp4">
+              </video>
               <p>Molecules hit the walls · pores &lt; 70&nbsp;nm</p>
             </figure>
+            <div class="rad-controls">
+              <button class="icon-btn" type="button" data-rad-toggle>
+                <svg class="i-pause" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true" focusable="false"><rect x="1.5" y="1" width="3" height="10" rx="1"/><rect x="7.5" y="1" width="3" height="10" rx="1"/></svg>
+                <svg class="i-play" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true" focusable="false"><path d="M2.5 1.2v9.6a.6.6 0 0 0 .9.5l8-4.8a.6.6 0 0 0 0-1l-8-4.8a.6.6 0 0 0-.9.5z"/></svg>
+                <span data-toggle-label>Pause video</span>
+              </button>
+            </div>
           </div>
           <p>The pores in the board are smaller than the mean free path of air molecules (about 70&nbsp;nm at room temperature and atmospheric pressure). Molecules hit the pore walls instead of each other, which sharply cuts heat conduction through the gas, and the pores are too small for convection to develop.</p>
         </article>
@@ -271,14 +263,14 @@ if (location.protocol !== 'file:') {
             <svg class="i-play" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true" focusable="false"><path d="M2.5 1.2v9.6a.6.6 0 0 0 .9.5l8-4.8a.6.6 0 0 0 0-1l-8-4.8a.6.6 0 0 0-.9.5z"/></svg>
             <span data-toggle-label>Pause</span><span class="visually-hidden"> both videos</span>
           </button>
-          <input class="scrubber" type="range" min="0" max="6.3" step="0.05" value="0" aria-label="Position in the event, both videos" data-scrub>
+          <input class="scrubber" type="range" min="0" max="8.6" step="0.05" value="0" aria-label="Position in the event, both videos" data-scrub>
           <p class="compare__stage" data-stage aria-hidden="true"></p>
         </div>
         <div class="card-grid card-grid--2">
           <article class="card compare__card" data-side="without">
             <h4>No board</h4>
             <div class="prop" data-variant="without">
-              <video class="prop__video" width="640" height="492" muted loop playsinline preload="none" poster="assets/img/compare-without-poster.webp" aria-label="How it works, without a board: five battery cells stand with empty gaps between them. The middle cell goes into thermal runaway, the heat spreads to its neighbors and then to the outer cells, and all five cells end up glowing hot.">
+              <video class="prop__video" width="624" height="480" muted loop playsinline preload="none" poster="assets/img/compare-without-poster.webp" aria-label="How it works, without a board: five battery cells stand with empty gaps between them. The middle cell goes into thermal runaway, the heat spreads to its neighbors and then to the outer cells, and all five cells end up glowing hot.">
                 <source src="assets/video/compare-without.webm" type="video/webm">
                 <source src="assets/video/compare-without.mp4" type="video/mp4">
               </video>
@@ -288,7 +280,7 @@ if (location.protocol !== 'file:') {
           <article class="card compare__card" data-side="with">
             <h4>With AeroTherm</h4>
             <div class="prop" data-variant="with">
-              <video class="prop__video" width="640" height="492" muted loop playsinline preload="none" poster="assets/img/compare-with-poster.webp" aria-label="How it works, with AeroTherm: the same five cells with an AeroTherm board between each pair. The middle cell goes into thermal runaway, but the heat stops at the boards on both sides and the neighboring cells stay blue.">
+              <video class="prop__video" width="624" height="480" muted loop playsinline preload="none" poster="assets/img/compare-with-poster.webp" aria-label="How it works, with AeroTherm: four AeroTherm boards drop one by one into the gaps between the same five cells. The middle cell goes into thermal runaway, but the heat stops at the boards on both sides and the neighboring cells stay blue.">
                 <source src="assets/video/compare-with.webm" type="video/webm">
                 <source src="assets/video/compare-with.mp4" type="video/mp4">
               </video>
