@@ -52,7 +52,8 @@ Not tokens, but still open:
 - Claims are phrased as design intent ("designed to keep heat from spreading") until there is test data. ESS containers are mentioned as a consequence of stopping propagation between cells, not as a direct effect of the board.
 - The Knudsen panel says the effect is the drop in heat conduction through the gas, and states the conditions of the ~70 nm mean free path (room temperature, atmospheric pressure), so it is not read as the pore size.
 - The conductivity panel is titled for room temperature, shows the range once, asks for a source and AeroTherm's own value with its test conditions, and notes that thermal-runaway performance is a separate test. The "more than twice styrofoam or glass wool" sentence is removed until it can name the specimens and method.
-- Self-describing notes ("conceptual illustration", "placeholder", "not connected", the font licence line) are removed. One tag, "How it works: an illustration, not test data", sits right under the comparison's title.
+- Self-describing notes ("conceptual illustration", "placeholder", "not connected", the font licence line) are removed.
+- The board's infrared feature is called "radiant-heat blocking" (복사열 차단 기능) on both pages, in the radiation panel's columns, its body text, the Technology lead and the Product text, instead of "infrared-shielding additive" (적외선 차폐 첨가제), at the owner's request. One tag, "How it works: an illustration, not test data", sits right under the comparison's title.
 
 **Layout and components**
 
