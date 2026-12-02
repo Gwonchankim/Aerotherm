@@ -36,6 +36,7 @@ FILM_TOP = HH - 0.0022                  # the blue wrap stops 2.2 mm below the c
 ASSEMBLED_GAP = TB + 0.0004             # real stack: board plus a hair of clearance
 DIAGRAM_GAP = 0.0068                    # opened a little so the boards read in the heat shot
 PAGE_BG = (246, 249, 251)
+KEY = (0.50, -0.58, 0.75)               # key from the front right, so the white boards' camera-facing faces turn soft grey
 
 
 def render(p, out):
@@ -183,7 +184,7 @@ def render(p, out):
         q = mapping(m, OUT(pos, 'Vector'), (1 / (T * 2.6), 1 / (WD * 1.0), 1 / (HH * 0.66)), (0, 0, 0.004 / (HH * 0.66)))
         ln = NODE(m, 'ShaderNodeVectorMath', operation='LENGTH'); put(m, ln.inputs[0], q)
         h = math(m, 'SUBTRACT', 1.0, OUT(ln, 'Value'), clamp=True)              # 1 at the core, 0 at the rim
-        front = 1.0 - 1.12 * heat
+        front = 1.0 - 1.12 * heat ** 0.4      # the front reaches the visible narrow face early in the heat phase, full spread at heat = 1
         g = remap(m, h, front, front + 0.9, 0.0, 1.0, False)                    # glowing region grows with heat
         scorch = remap(m, h, front - 0.16, front + 0.06)                         # wrap browns just ahead of the glow
         mot, _ = noise(m, co, 160, 5.0, 0.6)                                    # uneven, blistered surface
@@ -192,7 +193,7 @@ def render(p, out):
         col = ramp(m, g, [(0.0, (0.35, 0.02, 0.008, 1)), (0.3, (0.80, 0.06, 0.012, 1)), (0.55, (1.0, 0.22, 0.03, 1)),
                           (0.8, (1.0, 0.42, 0.07, 1)), (1.0, (1.0, 0.62, 0.16, 1))])
         m.node_tree.links.new(col, b.inputs['Emission Color'])
-        s = math(m, 'MULTIPLY', math(m, 'POWER', g, 1.2), 2.0 * heat)
+        s = math(m, 'MULTIPLY', math(m, 'POWER', g, 1.2), 1.7 * heat)
         s = math(m, 'MULTIPLY', s, remap(m, mot, 0.3, 0.7, 0.72, 1.12, False))
         bump(m, b, mot, 0.25, 0.0004)
         put(m, b.inputs['Emission Strength'], s)
@@ -241,6 +242,9 @@ def render(p, out):
         box(f'cell{i}.can', (T, WD, HH), (x, 0, HH / 2), M_CAN, 0.0016)
         fw = 0.0002                                    # wrap thickness
         wrap = box(f'cell{i}.wrap', (T + 2 * fw, WD + 2 * fw, FILM_TOP + fw), (x, 0, (FILM_TOP + fw) / 2 - fw), film_mat, 0.0018)
+        if hot:   # the seam strip shares this material: measure the heat field from the wrap, not from the strip's own centre
+            for nd in film_mat.node_tree.nodes:
+                if nd.bl_idname == 'ShaderNodeTexCoord': nd.object = wrap
         # overlap seam of the wrap, running down the narrow side that faces the camera
         box(f'cell{i}.seam', (T * 0.56, 0.00014, FILM_TOP - 0.0045), (x + T * 0.13, -(WD / 2 + fw + 0.00007), FILM_TOP / 2 + 0.0002),
             film_mat, 0.00005, 2)
@@ -335,8 +339,8 @@ def render(p, out):
         d = Vector(target) - Vector(loc); l.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler(); return l
     C = (0, 0, HH * 0.5)
     k = 1.0 - 0.15 * heat                   # dim the studio slightly so the heat reads
-    area('key', p.get('key', (-0.55, -0.50, 0.75)), C, 0.55, 17 * k)
-    area('fill', (0.70, -0.45, 0.35), C, 0.8, 3.2 * k, (0.90, 0.95, 1.0))
+    area('key', p.get('key', KEY), C, 0.9, 17 * k)                    # large, so the floor shadow stays soft
+    area('fill', (-0.70, -0.45, 0.35), C, 0.8, 4.2 * k, (0.90, 0.95, 1.0))   # opposite the key, lifts the shadow side
     area('rim', (0.25, 0.75, 0.55), C, 0.45, 9 * k, (0.95, 0.97, 1.0)).visible_glossy = False
     area('top', (0.0, 0.18, 0.95), C, 0.9, 3.6 * k, (1, 1, 1), 0.35)   # strip, set back so lids show a falloff not a flat white
     wd = bpy.data.worlds.new('world'); sc.world = wd; wd.use_nodes = True
@@ -379,7 +383,7 @@ DROP = 0.32                      # boards start this far above their seated heig
 # the video sits in a 1.30:1 frame on the page, so it is framed tighter than the 16:9 stills
 ANIM_START = dict(gap=0.014, cam=(-0.44, -0.86, 0.42), target=(0.010, 0.0, 0.086), lens=88, exposure=0.0)
 ANIM_END = dict(gap=DIAGRAM_GAP, cam=(-0.30, -0.76, 0.40), target=(0.002, 0.0, 0.052), lens=108, exposure=0.1)
-ANIM_KEY = (0.50, -0.58, 0.75)   # key from the front right, so the faces of the white boards turn a soft grey toward camera
+ANIM_KEY = KEY
 clamp = lambda v: max(0.0, min(1.0, v))
 ss = lambda v: (lambda u: u * u * (3 - 2 * u))(clamp(v))            # smoothstep
 ease_out = lambda v: 1 - (1 - clamp(v)) ** 3

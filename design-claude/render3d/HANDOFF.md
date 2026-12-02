@@ -37,6 +37,15 @@ photoreal pass and lay each one beside its 3D source. Reject any output where:
   If the owner likes it, re-render the stills with the same key so stills and video match.
 - `post.py` now feathers alpha toward the frame edges, so floor shadows never meet the edge of the image.
 
+## Final pass (step 4, owner approved flow, timing and camera)
+- Stills and video now share one light set: a large key from the front right (`KEY`) and the fill on the opposite
+  side, so floor shadows are soft. Stills re-rendered without the lid code patch: `drafts/v3/`.
+- Fixed: the wrap's seam strip measured the heat field from its own centre, so at heat onset it lit up alone as a
+  red rectangle. Its heat field is now measured from the wrap. The heat front uses `heat ** 0.4`, so the glow still
+  reaches the visible narrow face early in the 5.1-6.4 s phase; the end state is unchanged.
+- Video: 1040x800, 24 fps, 216 frames, 32 samples (about 30 s a frame on 4 CPU cores), rendered to
+  `drafts/final/`.
+
 ## Then: step 5
 - Site changes go in both `site/index.html` and `site/ko/index.html`: the hero video (autoplay, muted, small file;
   a still for reduced motion and no-JS), the "without board / with AeroTherm" comparison, and the product-section
