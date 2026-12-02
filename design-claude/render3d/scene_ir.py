@@ -158,7 +158,11 @@ def wave_points(path, s0, s1, head, envelope=True):
     if len(ss) < 2: return None, None
     x = np.interp(ss, path['s'], path['p'][:, 0]); z = np.interp(ss, path['s'], path['p'][:, 1])
     wt = np.interp(ss, path['s'], path['w'])
-    out = np.maximum(np.maximum(-BX - x, np.abs(z) - BZ), 0) * (x < BX)          # outside the board, not on the far side
+    # After a hit, a packet fades once it is outside the board, whichever way it left. The one exception is a packet
+    # that goes on to reach the neighbour: it keeps its (already reduced) brightness on the far side, so the small
+    # residual transmission stays visible and nothing else reads as passing through.
+    out = np.maximum(np.maximum(np.maximum(-BX - x, x - BX), np.abs(z) - BZ), 0)
+    if path['end'] == 'nb': out = np.where(x < BX, out, np.maximum(np.abs(z) - BZ, 0))
     wt = wt * np.where(ss > path['s_hit'], np.exp(-out / OUT_FADE), 1.0)
     tx, tz = np.gradient(x), np.gradient(z); nrm = np.hypot(tx, tz) + 1e-9; tx, tz = tx / nrm, tz / nrm
     off = AMP * np.sin(2 * math.pi * (ss - head) / WAVE)
