@@ -2,6 +2,8 @@
 // The pages are plain HTML files; this script keeps their header and footer identical.
 // Change the menu, the contact address or the footer HERE, then run from the repository root:
 //   node design-claude/source/site-chrome.js
+// The menu ends with a "Request a sample" button that shows only in the collapsed menu (below 1024 px),
+// where the header's "Contact us" button is hidden.
 // It rewrites the blocks between <!-- chrome:header:start --> / <!-- chrome:header:end -->
 // and <!-- chrome:footer:start --> / <!-- chrome:footer:end --> in every page listed in PAGES.
 'use strict';
@@ -24,11 +26,16 @@ const PAGES = [
 const T = {
   en: { skip: 'Skip to content', home: 'AeroTherm, home', menu: 'Open menu', nav: 'Main menu', lang: 'Language',
     koLabel: '한국어', enLabel: 'English, current language', contact: 'Contact us', footNav: 'Footer',
+    sample: 'Request a sample', sampleNote: ' (opens a Google Form in a new tab)',
     address: 'Pyeongtaek, Gyeonggi-do, Republic of Korea' },
   ko: { skip: '본문으로 건너뛰기', home: 'AeroTherm, 홈으로', menu: '메뉴 열기', nav: '주 메뉴', lang: '언어',
     koLabel: '한국어, 현재 언어', enLabel: 'English', contact: '문의하기', footNav: '바닥글 메뉴',
+    sample: '샘플 요청', sampleNote: ' (새 창에서 구글 폼 열기)',
     address: '대한민국 경기도 평택' },
 };
+
+// The arrow of a button that opens a new tab, as on the hero's "Request a sample".
+const ARROW_OUT = '<svg class="btn__arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 10L10 4M5 4h5v5"/></svg>';
 
 const assets = (lang) => (lang === 'ko' ? '../assets' : 'assets');
 const links = (lang, page, indent) => PAGES.slice(1).map(([file, en, ko]) =>
@@ -51,6 +58,7 @@ function header(lang, page) {
       <ul>
 ${links(lang, page, '        ')}
       </ul>
+      <a class="btn btn--primary site-nav__cta" href="${FORM}" target="_blank" rel="noopener">${t.sample}<span class="visually-hidden">${t.sampleNote}</span>${ARROW_OUT}</a>
     </nav>
     <div class="lang" role="group" aria-label="${t.lang}">
       <a href="${ko}" lang="ko" hreflang="ko"${lang === 'ko' ? ' aria-current="true"' : ''} aria-label="${t.koLabel}">KO</a>

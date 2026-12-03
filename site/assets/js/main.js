@@ -121,6 +121,12 @@
   function initHeroVideo() {
     var fig = $('[data-hero-video]'), video = fig && $('video', fig);
     if (!video) return;
+    // The clip opens on the bare page colour and fades the cells in over its first half second, so a fresh start
+    // would swap the poster for an empty frame. Each time the clip is loaded it starts at 0.5 s; the loops after
+    // that play in full.
+    video.addEventListener('loadedmetadata', function () {
+      if (video.currentTime < 0.5 && video.duration > 1) video.currentTime = 0.5;
+    });
     var setLabel = function () {};
     var player = makePlayer({ videos: [video], el: fig, onState: function (on) {
       fig.classList.toggle('is-paused', !on); setLabel(on);
