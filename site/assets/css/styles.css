@@ -891,7 +891,7 @@ html:lang(ko) .hero--home h1 { line-height: 1.18; letter-spacing: -0.035em; max-
 }
 /* Pinned: the section is taller than the screen, and the pin stays under the header while it scrolls past.
    The clip is hidden until its first frame is ready; until then the same frame shows as a still behind it. */
-.scroll-hero .hero--home { height: 250vh; }
+.scroll-hero .hero--home { height: 320vh; }   /* 6.7 s of clip at the pace the first 4.4 s had in 250vh */
 .scroll-hero .hero__pin {
   position: sticky; top: var(--header-h); min-height: 0;
   height: calc(100vh - var(--header-h)); height: calc(100svh - var(--header-h));

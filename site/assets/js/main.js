@@ -27,10 +27,11 @@
       heroStages: [
         [0.12, 'Scroll, and the boards come down between the cells'],
         [2.75, 'Four AeroTherm boards come down between the cells, one by one'],
-        [4.2, 'The cells close up with a board between each pair'],
-        [99, 'One board between every pair of cells']
+        [4.7, 'The cells close up with a board between each pair'],
+        [5.9, 'The middle cell goes into thermal runaway'],
+        [99, 'The cells on both sides stay cool behind the boards']
       ],
-      heroScrubLabel: 'Video: five battery cells stand with gaps between them. As the page scrolls, four AeroTherm boards come down one by one into the gaps, and the cells close up around them.',
+      heroScrubLabel: 'Video: five battery cells stand with gaps between them. As the page scrolls, four AeroTherm boards come down one by one into the gaps, and the cells close up around them. Then the middle cell glows orange as it goes into thermal runaway, and the cells on both sides stay blue behind the boards.',
       heroPause: 'Pause video', heroPlay: 'Play video',
       pause: 'Pause', play: 'Play',
       menuOpen: 'Open menu', menuClose: 'Close menu'
@@ -50,10 +51,11 @@
       heroStages: [
         [0.12, '스크롤하면 보드가 셀 사이로 내려옵니다'],
         [2.75, 'AeroTherm 보드 네 장이 셀 사이로 하나씩 내려옵니다'],
-        [4.2, '셀이 보드를 사이에 두고 모입니다'],
-        [99, '셀 사이마다 보드가 한 장씩 들어갔습니다']
+        [4.7, '셀이 보드를 사이에 두고 모입니다'],
+        [5.9, '가운데 셀에서 열폭주가 일어납니다'],
+        [99, '양옆 셀은 보드 뒤에서 온도를 유지합니다']
       ],
-      heroScrubLabel: '영상: 배터리 셀 다섯 개가 틈을 두고 서 있습니다. 페이지를 내리면 AeroTherm 보드 네 장이 위에서 하나씩 내려와 셀 사이에 끼워지고, 셀이 보드를 사이에 두고 모입니다.',
+      heroScrubLabel: '영상: 배터리 셀 다섯 개가 틈을 두고 서 있습니다. 페이지를 내리면 AeroTherm 보드 네 장이 위에서 하나씩 내려와 셀 사이에 끼워지고, 셀이 보드를 사이에 두고 모입니다. 이어서 가운데 셀이 열폭주로 주황색으로 달아오르고, 양옆 셀은 보드 뒤에서 파란색 그대로입니다.',
       heroPause: '영상 일시정지', heroPlay: '영상 재생',
       pause: '일시정지', play: '재생',
       menuOpen: '메뉴 열기', menuClose: '메뉴 닫기'
@@ -151,8 +153,9 @@
     return !!inner && inner.offsetHeight <= pin.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) + 1;
   }
 
-  /* Hero on a wide, tall screen with motion allowed: the scroll position is the clock of a clip that shows only
-   * the boards coming down and the cells closing up (a keyframe every third frame, so seeking is quick). The clip
+  /* Hero on a wide, tall screen with motion allowed: the scroll position is the clock of a clip that shows the
+   * boards coming down, the cells closing up, and then the middle cell running away while its neighbours stay
+   * cool behind the boards (a keyframe every third frame, so seeking is quick). The clip
    * replaces the loop's sources, and stays hidden until its first frame is ready; the same frame is the still
    * behind it. If the window is resized so the pinned layout no longer fits, or reduced motion is turned on,
    * the hero goes back to the loop. */
@@ -174,7 +177,7 @@
     function target() {
       var r = hero.getBoundingClientRect(), span = r.height - pin.offsetHeight;
       var p = span > 0 ? (pin.getBoundingClientRect().top - r.top) / span : 0;
-      return Math.max(0, Math.min(1, (p - 0.02) / 0.88)) * end();   // a short rest on the bare cells, a hold on the closed module
+      return Math.max(0, Math.min(1, (p - 0.02) / 0.88)) * end();   // a short rest on the bare cells, a hold on the outcome
     }
     function frame() {
       raf = 0;

@@ -122,11 +122,14 @@ photoreal pass and lay each one beside its 3D source. Reject any output where:
   `102A43` (`post.py <raw> <dark> --bg 102A43`) for the home hero. The earlier `hero` clip, on the page colour, is
   unchanged and now sits in the prismatic scenario card on Applications. Fades are added when encoding, to the
   background colour: in 0-0.5 s, out 8.3-8.9 s.
-- `hero-dark-scrub.mp4` is frames 13-119 (0.5-4.9 s: cells alone, the four boards come down one by one, the cells
+- `hero-dark-scrub.mp4` was at first frames 13-119 (0.5-4.9 s: cells alone, the four boards come down one by one, the cells
   close up), H.264 with a keyframe every 3 frames and no B-frames, so a seek lands within a frame or two wherever
   the scroll position asks. There is no WebM of it: one file keeps the seek behaviour the same in every browser.
-  The runaway is left out of the scrub: scrolling shows the board going in, and the looping clip and the comparison
-  further down show what it does. `hero-dark-start.webp` is frame 13, the still under the clip until it has loaded.
+  The runaway was left out of that first scrub. The owner then asked for it to follow in the same scroll, so the
+  scrub is now frames 13-175 (0.5-7.25 s: the above, then the middle cell runs away over 5.1-6.4 s and the blocked
+  state holds), 6.79 s and 1.27 MB, from the same 216 rendered frames: nothing was rendered again. The page's hero
+  is 320vh tall instead of 250vh, so a second of clip takes about as much scrolling as before.
+  `hero-dark-start.webp` is frame 13, the still under the clip until it has loaded.
 - `scene_apps.py pouch-anim | container-anim` (and `pouch | container` for a still at a given moment): 624x480,
   24 samples, 120 frames at 24 fps, the same lights, floor and board material as `scene.py`.
   - pouch: eight pouch cells standing on edge on a cooling plate, tabs at the near end (aluminium and copper,
