@@ -223,7 +223,7 @@
         if (v.seeking) { busy = true; return; }
         if (Math.abs(v.currentTime - cur) > 0.02) { v.currentTime = cur; busy = true; }
       });
-      show(cur);
+      show(Math.min(cur, end - 0.001));   // the hold at the end is still the outcome, not the reset
       if (visible && (busy || cur !== t)) kick();
     }
     function kick() { if (!raf) raf = window.requestAnimationFrame(frame); }
