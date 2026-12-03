@@ -1,44 +1,82 @@
 # AeroTherm homepage
 
-A static single page in two languages: `index.html` (English) and `ko/index.html` (Korean), sharing `assets/` (CSS, JavaScript, fonts, images). No framework and no build step. Open either file from disk or serve the folder from any static server. Pushing changes under `site/` to the default branch publishes them to GitHub Pages (`.github/workflows/pages.yml`).
+A static site in two languages: six pages in English (`*.html`) and the same six in Korean (`ko/*.html`), sharing `assets/` (CSS, JavaScript, fonts, images). No framework and no build step. Open any file from disk or serve the folder from any static server. Pushing changes under `site/` to the default branch publishes them to GitHub Pages (`.github/workflows/pages.yml`).
 
 ```text
 site/
-├── index.html                English page
-├── ko/index.html             Korean page (same structure, translated text)
+├── index.html                home: full-height hero, the scroll-driven comparison scene, key figures, short technology and applications previews
+├── technology.html           the three ways the board limits heat
+├── product.html              specification, test data (#evidence), comparison with microporous boards (#compare)
+├── applications.html         cell, module and pack levels; EV and ESS
+├── resources.html            test documents (#documents), FAQ (#faq), news (#news)
+├── company.html              about (#about), R&D (#rd)
+├── ko/                       the same six pages in Korean
 ├── assets/
 │   ├── css/styles.css        design tokens (custom properties) and all styles
-│   ├── js/main.js            video playback and controls, menu, landing on #links, EN/KO interface text
+│   ├── js/main.js            video playback and controls, the home scroll scene, menu, header, fade-in, EN/KO interface text
 │   ├── fonts/                Manrope and Inter (WOFF2), Pretendard for Hangul, with their OFL licenses
 │   ├── img/                  logo and favicon (SVG), WebP illustrations, the product still, the video posters
 │   └── video/                hero, comparison, radiation and Knudsen videos (WebM and MP4), rendered in design-claude/render3d
 └── review/                   screenshots of the built pages
 ```
 
-## Placeholders that need real AeroTherm data
+Every page ends with the same contact section (`#contact`), so the header button "Contact us" works on all of them.
 
-Every unfilled fact is a visible `{{token}}` with a dashed outline. Search `index.html` and `ko/index.html` for `{{` to find them all; both pages use the same tokens.
+### Header and footer
 
-| Token | Where | What is needed |
+The header and footer of all twelve pages come from one file, `design-claude/source/site-chrome.js`. To change the menu, the contact address or the footer, edit that file and run `node design-claude/source/site-chrome.js` from the repository root. It rewrites the blocks between the `<!-- chrome:header:… -->` and `<!-- chrome:footer:… -->` markers in each page. Do not edit those blocks by hand; the next run overwrites them.
+
+### The scroll scene on the home page
+
+On screens at least 900 px wide and 620 px tall, the "One fault, two outcomes" section stays in place while the visitor scrolls, and the scroll position plays both comparison videos together. It uses `assets/video/compare-with-scrub.mp4` and `compare-without-scrub.mp4`, copies encoded with a keyframe every 3 frames so they can be stepped smoothly (`ffmpeg -i IN -c:v libx264 -preset slow -crf 23 -g 3 -bf 0 -pix_fmt yuv420p -movflags +faststart OUT`). If the comparison videos are rendered again, make these two copies again. The current copies were made from the 624 × 480, 9.25 s clips. On smaller screens, with reduced motion, or with data saving on, the section is the ordinary player with its own controls.
+
+## Temporary values that need real AeroTherm data
+
+Every fact that AeroTherm has not yet supplied is filled with a **temporary value**, made up so the layout can be judged with realistic content. None of them is a measurement or a confirmed fact. Each one is wrapped in `<span class="ph ph--temp" data-token="…">` and shows a dotted underline on the page; search the HTML files for `ph--temp` to find them all (`grep -rn "ph--temp" site --include=*.html`). The four large numbers in the navy band on the home page (token `figure`) repeat values from the product page and must change with them. Replace each with the real value and remove the `ph ph--temp` classes, or remove the item, before the page is published as fact.
+
+| Token (`data-token`) | Where | Temporary value | What is needed |
+| --- | --- | --- | --- |
+| `thermal_conductivity` | Technology, conductivity panel; Product spec table | 0.020 W/m·K | AeroTherm's measured thermal conductivity |
+| `test_conditions` | Technology, conductivity panel | 25 °C, heat flow meter, ASTM C518 | Conditions of that measurement |
+| `conductivity_source` | Technology, conductivity panel | "published supplier data sheets…" | A citable source for the 0.011–0.023 W/m·K range, or remove the range |
+| `material_grade` | Product spec table | AT-1000 | Grade or product designation |
+| `thickness` | Product spec table | 1.0 to 5.0 mm | Board thickness or range |
+| `dimensions` | Product spec table | Up to 300 × 150 mm, cut to cell size | Board sizes offered |
+| `density` | Product spec table | 250 kg/m³ | Density |
+| `radiation_blocking` | Product spec table | 0.045 W/m·K at 800 °C | The measured figure |
+| `temperature_range` | Product spec table | −40 to 1,000 °C | Service temperature range |
+| `spec_methods` | Product spec table, "Test method" column | ASTM C303, C518, D5470, C177, C165; IEC 62631-3-1, IEC 60243-1; UL 94; in-house hot-plate test | The method actually used for each row |
+| `spec_conductivity_pressed` | Product spec table | 0.026 W/m·K at 25 °C under 0.9 MPa | Conductivity measured under cell-stack pressure |
+| `spec_hotplate` | Product spec table, the only row split by thickness | 245 / 180 / 140 °C for 1 / 2 / 3 mm after 10 minutes on a 600 °C hot plate | Measured cold-face temperatures; the 2 mm value must match `test_hotplate` |
+| `spec_compression` | Product spec table | 15 % at 0.3 MPa, 27 % at 1.0 MPa | Measured compression; must agree with the compression chart |
+| `spec_insulation_resistance` | Product spec table | ≥ 500 MΩ at 1,000 V DC for 60 s | Measured value and method |
+| `spec_leakage_current` | Product spec table | ≤ 1 mA at 3,500 V DC for 60 s | Measured value and method |
+| `spec_flammability` | Product spec table | V-0 (test planned) | The UL 94 result once tested; must agree with `certifications` |
+| `spec_basis` | Product spec table, note under the table | Measured on the bare board, without film or adhesive | What the specimens actually were |
+| `thermal_test_methods` | R&D, "Thermal evaluation" | ASTM C518, ASTM C177, 600 °C hot-plate test | Test methods actually used |
+| `patents` | R&D, "Patents" | One Korean application in preparation | Real patent or application details, or remove the item |
+| `certifications` | R&D, "Certifications" | Planned: UL 94 V-0, RoHS, REACH | Certifications held or really planned, or remove the item |
+| `news_2_title`, `news_2_summary`, `news_2_date` | News, second card (Research) | First hot-plate evaluation, November 2026 | A real news item, or remove the card |
+| `news_3_title`, `news_3_summary`, `news_3_date` | News, third card (Announcements) | Sample program opens, December 2026 | A real news item, or remove the card |
+
+### Test data, comparison and FAQ (also temporary)
+
+These sections were added for the redesign and are filled with temporary values in the same way (`ph--temp`, dotted underline). The Test data section also carries a visible tag saying so.
+
+| Token (`data-token`) | Where | What is needed |
 | --- | --- | --- |
-| `{{thermal_conductivity}}` | Technology, "Thermal conductivity at room temperature" panel; Product spec table | AeroTherm's measured thermal conductivity, with unit |
-| `{{test_conditions}}` | Technology, conductivity panel | Conditions of that measurement: temperature, method or standard |
-| `{{conductivity_source}}` | Technology, conductivity panel | A citable source for the 0.011–0.023 W/m·K range of nano-silica insulation boards, or remove the range |
-| `{{material_grade}}` | Product spec table | Grade or product designation |
-| `{{thickness}}` | Product spec table | Board thickness or range |
-| `{{dimensions}}` | Product spec table | Board sizes offered |
-| `{{density}}` | Product spec table | Density, with unit |
-| `{{radiation_blocking}}` | Product spec table, "Radiation-blocking performance" row | The measured figure and its test method |
-| `{{temperature_range}}` | Product spec table | Service temperature range |
-| `{{thermal_test_methods}}` | R&D, "Thermal evaluation" | Test methods or standards used |
-| `{{patents}}` | R&D, "Patents" | Patent or application details, or remove the item |
-| `{{certifications}}` | R&D, "Certifications" | Certifications held, or remove the item |
-| `{{news_2_title}}`, `{{news_2_summary}}`, `{{news_2_date}}` | News, second card (Research) | A real news item, or remove the card |
-| `{{news_3_title}}`, `{{news_3_summary}}`, `{{news_3_date}}` | News, third card (Announcements) | A real news item, or remove the card |
+| `test_hotplate`, `test_conductivity`, `test_compression` and their `…_conditions` | Test data, the key figure and the conditions line of each chart | Measured results, specimen and conditions |
+| `test_methods` | Test data, "How the tests are run" | The methods actually used |
+| `compare` | Comparison table, AeroTherm column | Measured AeroTherm values |
+| `faq` | FAQ, the answers on sizes and on testing | Confirmed sizes and tests |
+
+- **The chart lines are temporary too.** The AeroTherm series and the "board without radiant-heat blocking" series are made up; only the still-air line is real (textbook values at atmospheric pressure). The data sits at the top of `design-claude/source/evidence-charts.js`. Put the measured points there and run `node design-claude/source/evidence-charts.js` from the repository root: it redraws the three charts and their value tables in `product.html` and `ko/product.html`, between the `<!-- chart:… -->` markers.
+- **The microporous column of the comparison table is real**, taken from published supplier data sheets read in December 2026: 0.021 to 0.024 W/m·K at room temperature, 0.038 to 0.050 W/m·K at 800 °C, 350 to 450 kg/m³, boards from 0.8 mm, UL 94 V-0 (Unicorn Insulations TT 1000 classic LB data sheet v3; Promat microporous materials page). Check them again before publishing. With the temporary AeroTherm values the table shows AeroTherm ahead on room-temperature conductivity and density only; whether the table belongs on the page depends on the real measurements.
+- The three protection levels in Applications (between cells, between modules, pack enclosure) are a general description, not data.
 
 Not tokens, but still open:
 
-- **Inquiries** go to a Google Form. The Contact section is a heading, one sentence and a single "Contact us" button that goes to the form in the same tab; the hero's "Request a sample" button opens the form in a new tab. Both use the plain form link for now. When there is a pre-filled link with the inquiry type set to "샘플 요청" (form editor › ⋮ › Get pre-filled link), put it on the hero button. The English page uses the same, Korean form until there is an English one. There is no address, phone or email on the page; the footer names Pyeongtaek only.
+- **Inquiries** go to a Google Form. The Contact section is a heading, one sentence, a single "Contact us" button that goes to the form in the same tab, and the email of the person in charge (dk.min@aerotherm.co.kr, a mailto link); the hero's "Request a sample" button opens the form in a new tab. Both use the plain form link for now. When there is a pre-filled link with the inquiry type set to "샘플 요청" (form editor › ⋮ › Get pre-filled link), put it on the hero button. The English page uses the same, Korean form until there is an English one. The same email is in the footer and in the FAQ answer on samples. There is no street address or phone on the page; the footer names Pyeongtaek only.
 - **Evidence for the radiation claim.** Infrared-shielding additives are also used in other high-temperature silica insulation, so the Radiation panel calls the feature a "core function", not a differentiator. Comparative data measured under the same conditions (high-temperature conductivity, or a cell-to-cell propagation test such as UL 9540A for ESS or the GB 38031 thermal propagation test for EVs) would let the page say more.
 - The two pages are separate files. A change to the copy or markup has to be made in both, and text set by script (the comparison's stage labels and the button labels) is in the `TEXT` table at the top of `assets/js/main.js`.
 
@@ -57,6 +95,8 @@ Not tokens, but still open:
 
 **Layout and components**
 
+- The product specification is a full-width table under the introduction: property, test method, and values for 1, 2 and 3 mm boards. A value that does not depend on thickness spans the three columns. Below 720 px each row stacks (property, method, values), and the thickness labels come from the cells' `data-th` attribute. The layout follows the specification tables of microporous battery sheets (Flamebor Battery Insulation, read in December 2026), which give a test standard for every row and add electrical insulation, conductivity under pressure and compression.
+- The product page's hero has two buttons, "Request a sample" (the Google Form, new tab) and "View test documents" (`resources.html#documents`). When the data sheet exists, point the second button at it.
 - Technology leads with the radiation panel. Both comparison figures (radiation and Knudsen) are two columns with their labels in HTML, so the text stays 13 to 14 px on a phone; the columns of both are 3D loops.
 - The comparison's controls sit above the two videos. Below 820 px only one video shows at a time, with a switch ("No board" / "With AeroTherm") that keeps the same moment.
 - About shows three facts (founded, location, applications) instead of an icon row. The R&D lab render is removed until there are real sample or test photos.
