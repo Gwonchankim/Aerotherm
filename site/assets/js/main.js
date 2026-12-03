@@ -73,17 +73,17 @@
   var saveData = !!(navigator.connection && navigator.connection.saveData);
   var motionListeners = [];
 
-  /* "AeroTherm™" in a line this file writes on a light background becomes the word mark image, as in the pages'
-   * headings. Whatever follows it without a space (a Korean particle, a comma) stays on its line. The image has
-   * dark letters, so the lines on the navy hero keep the plain text. */
+  /* "AeroTherm™" in a line this file writes becomes the word mark image, as in the pages' headings: the supplied
+   * image on a light background, its light copy (white where the supplied one is grey) on the navy hero.
+   * Whatever follows the name without a space (a Korean particle, a comma) stays on its line. */
   var SCRIPT = doc.currentScript || $('script[src*="assets/js/main.js"]');
-  var MARK = SCRIPT && SCRIPT.src
-    ? '<img class="wordmark" src="' + SCRIPT.src.replace(/js\/main\.js.*$/, 'img/aerotherm-tm.webp') + '" width="672" height="104" alt="AeroTherm™">'
-    : '';
-  function withMark(text) {
-    if (!MARK) return text;
+  var IMG_DIR = SCRIPT && SCRIPT.src ? SCRIPT.src.replace(/js\/main\.js.*$/, 'img/') : '';
+  function withMark(text, onNavy) {
+    if (!IMG_DIR) return text;
+    var mark = '<img class="wordmark" src="' + IMG_DIR + (onNavy ? 'aerotherm-tm-light.webp' : 'aerotherm-tm.webp') +
+      '" width="672" height="104" alt="AeroTherm™">';
     return text.replace(/AeroTherm™\u2060?(\S*)/g, function (m, tail) {
-      return tail ? '<span class="nobr">' + MARK + tail + '</span>' : MARK;
+      return tail ? '<span class="nobr">' + mark + tail + '</span>' : mark;
     });
   }
 
@@ -203,7 +203,7 @@
       }
       var stage = TEXT.heroStages[0];
       for (var i = 0; i < TEXT.heroStages.length; i++) { stage = TEXT.heroStages[i]; if (cur < stage[0]) break; }
-      if (stageOut && stage !== lastStage) { lastStage = stage; stageOut.textContent = stage[1]; }
+      if (stageOut && stage !== lastStage) { lastStage = stage; stageOut.innerHTML = withMark(stage[1], true); }
       if (visible && (busy || cur !== t)) kick();
     }
     function kick() { if (live && !raf) raf = window.requestAnimationFrame(frame); }

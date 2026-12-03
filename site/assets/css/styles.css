@@ -182,6 +182,11 @@ sub { font-size: 0.72em; line-height: 0; }
    baseline: the image runs 2.9% of its height below them, where the round letters overshoot. */
 .wordmark { display: inline-block; width: auto; height: 0.85em; vertical-align: -0.025em; }
 .nobr { white-space: nowrap; }   /* the word mark and the comma after it stay on one line */
+/* On navy the light copy of the word mark is used (img/aerotherm-tm-light.webp, white where the supplied one is grey).
+   The comparison's switch holds both and shows the one that suits each button's state. */
+.compare__switch .wordmark--light,
+.compare__switch button[aria-pressed="true"] .wordmark:not(.wordmark--light) { display: none; }
+.compare__switch button[aria-pressed="true"] .wordmark--light { display: inline-block; }
 .note { font-size: var(--fs-small); color: var(--color-text-secondary); }
 
 /* ---------- Buttons ---------- */
