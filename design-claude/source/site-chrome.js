@@ -49,7 +49,7 @@ function header(lang, page) {
 
 <header class="site-header">
   <div class="container site-header__inner">
-    <a class="logo" href="index.html" aria-label="${t.home}"><img src="${a}/img/logo.svg" width="204" height="44" alt="AeroTherm"></a>
+    <a class="logo" href="index.html" aria-label="${t.home}"><img src="${a}/img/logo.webp" width="581" height="144" alt="AeroTherm"></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
       <span class="nav-toggle__bars" aria-hidden="true"></span>
       <span class="visually-hidden">${t.menu}</span>
@@ -76,7 +76,7 @@ function footer(lang, page) {
   <div class="container">
     <div class="site-footer__inner">
       <div class="site-footer__brand">
-        <a class="logo" href="index.html" aria-label="${t.home}"><img src="${a}/img/logo-stacked.svg" width="132" height="100" loading="lazy" alt="AeroTherm"></a>
+        <a class="logo" href="index.html" aria-label="${t.home}"><img src="${a}/img/logo.webp" width="581" height="144" loading="lazy" alt="AeroTherm"></a>
         <address>${t.address}<br><a href="mailto:${EMAIL}">${EMAIL}</a></address>
       </div>
       <nav class="footer-nav" aria-label="${t.footNav}">

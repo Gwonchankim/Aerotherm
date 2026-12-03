@@ -178,6 +178,9 @@ sub { font-size: 0.72em; line-height: 0; }
 .section-head h2 { margin-top: var(--space-24); }
 .section-head .lead { margin-top: var(--space-16); }
 .lead { font-size: var(--fs-lead); line-height: 1.55; color: var(--color-text-secondary); max-width: 46em; }
+/* The supplied "Aerotherm™" word mark set in a line of text (img/aerotherm-tm.webp). Its letters stand on the text's
+   baseline: the image runs 1.6% of its height below them, where the round letters overshoot. */
+.wordmark { display: inline-block; width: auto; height: 0.84em; vertical-align: -0.014em; }
 .note { font-size: var(--fs-small); color: var(--color-text-secondary); }
 
 /* ---------- Buttons ---------- */
@@ -211,7 +214,7 @@ sub { font-size: 0.72em; line-height: 0; }
   height: 1px; background: var(--color-rule);
 }
 .logo { display: inline-flex; align-items: center; flex: none; }
-.logo img { display: block; width: auto; height: 32px; }
+.logo img { display: block; width: auto; height: 36px; }
 .site-nav { margin-left: auto; }
 .site-nav ul { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-24); }
 .site-nav a, .footer-nav a {
@@ -227,15 +230,16 @@ sub { font-size: 0.72em; line-height: 0; }
 .nav-toggle { display: none; }
 
 @media (min-width: 1024px) {
-  .logo img { height: 36px; }
+  .logo img { height: 40px; }
   .site-nav { margin-left: auto; margin-right: auto; }
   .lang { margin-right: var(--space-32); }
 }
+@media (min-width: 1200px) { .logo img { height: 46px; } }
 
 /* Collapsed menu below 1024 px. Without JavaScript the links simply wrap under the bar. */
 @media (max-width: 1023.98px) {
   .site-header__inner { flex-wrap: wrap; gap: var(--space-8) var(--space-16); }
-  .logo { margin-right: auto; padding-block: 20px; }
+  .logo { margin-right: auto; padding-block: 18px; }
   .btn--header { display: none; }
   .site-nav { order: 5; width: 100%; margin: 0; padding-bottom: var(--space-12); }
 
@@ -685,7 +689,7 @@ sub { font-size: 0.72em; line-height: 0; }
 /* ---------- Footer ---------- */
 .site-footer { background: var(--color-bg); }
 .site-footer__inner { display: grid; gap: var(--space-24); padding-block: var(--space-48); border-top: 1px solid var(--color-rule); }
-.site-footer .logo img { width: 132px; height: auto; }
+.site-footer .logo img { width: 208px; height: auto; }
 .site-footer address { margin-top: var(--space-24); font-style: normal; font-size: var(--fs-small); color: var(--color-text-secondary); }
 .footer-nav ul { display: flex; flex-wrap: wrap; gap: 0 var(--space-12); }
 .footer-nav li + li::before { content: "/"; margin-right: var(--space-12); color: var(--color-text-secondary); }

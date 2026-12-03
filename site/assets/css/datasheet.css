@@ -7,7 +7,7 @@
 .sheet-page { background: var(--color-bg); }
 .sheet { max-width: 760px; margin: var(--space-32) auto; padding: var(--space-32); background: var(--color-panel); border: 1px solid var(--color-rule-soft); border-radius: var(--radius-m); font-size: 0.8125rem; line-height: 1.45; color: var(--color-text); }
 .sheet__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-16); padding-bottom: var(--space-12); border-bottom: 2px solid var(--color-navy); }
-.sheet__head img { width: 148px; height: auto; }
+.sheet__head img { width: 160px; height: auto; }
 .sheet__kind { font-family: var(--font-heading); font-size: 0.9375rem; font-weight: 500; color: var(--color-navy); text-align: right; }
 .sheet__rev { font-size: 0.75rem; color: var(--color-text-secondary); text-align: right; }
 .sheet h1 { margin-top: var(--space-16); font-size: 1.75rem; line-height: 1.15; letter-spacing: -0.02em; }

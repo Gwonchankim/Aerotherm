@@ -10,7 +10,6 @@ const path = require('path');
 const { execFileSync } = require('child_process');
 
 const site = path.join(__dirname, '..', '..', 'site');
-const ORIGIN = 'https://gwonchankim.github.io/Aerotherm/';
 const EMAIL = 'contact@aerotherm.co.kr';
 
 const T = {
@@ -63,20 +62,16 @@ function sheet(lang) {
 <title>${t.title}</title>
 <meta name="description" content="${t.desc}">
 <meta name="theme-color" content="#FFFFFF">
-<link rel="canonical" href="${ORIGIN}${dir}datasheet.html">
-<link rel="alternate" hreflang="ko" href="${ORIGIN}ko/datasheet.html">
-<link rel="alternate" hreflang="en" href="${ORIGIN}datasheet.html">
-<link rel="alternate" hreflang="x-default" href="${ORIGIN}datasheet.html">
 <link rel="stylesheet" href="${A}fonts/pretendard/pretendard.css">
 <link rel="stylesheet" href="${A}css/styles.css">
 <link rel="stylesheet" href="${A}css/datasheet.css">
-<link rel="icon" href="${A}img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="${A}img/favicon.png" type="image/png">
 </head>
 <body class="sheet-page">
 <!-- Written by design-claude/source/datasheet.js from product.html. Do not edit by hand: change the product page and run the script. -->
 <main class="sheet">
   <header class="sheet__head">
-    <a href="index.html"><img src="${A}img/logo.svg" width="204" height="44" alt="AeroTherm"></a>
+    <a href="index.html"><img src="${A}img/logo.webp" width="581" height="144" alt="AeroTherm"></a>
     <div>
       <p class="sheet__kind">${t.kind}</p>
       <p class="sheet__rev">${t.rev}</p>
@@ -103,7 +98,7 @@ ${methods}
       <h2>${t.where}</h2>
       <p>${t.whereText}</p>
       <h2>${t.contact}</h2>
-      <p><a href="mailto:${EMAIL}">${EMAIL}</a><br>${ORIGIN.replace('https://', '')}</p>
+      <p><a href="mailto:${EMAIL}">${EMAIL}</a></p>
     </section>
   </div>
   <p class="sheet__foot">${t.foot}</p>
@@ -118,7 +113,7 @@ ${methods}
   const file = path.join(site, dir, 'datasheet.html');
   fs.writeFileSync(file, html.replace(/\n/g, '\r\n'));
   console.log('wrote', path.relative(site, file));
-  return { file, pdf: path.join(site, 'assets', 'docs', pdf), home: `${ORIGIN}${dir}index.html` };
+  return { file, pdf: path.join(site, 'assets', 'docs', pdf) };
 }
 
 // Every file:// address inside a PDF, also in its compressed streams. A page printed from disk turns its relative
@@ -149,12 +144,16 @@ if (process.argv.includes('--pdf')) {
   // A profile of its own, or a browser that is already open takes the request over and prints nothing.
   const profile = fs.mkdtempSync(path.join(require('os').tmpdir(), 'datasheet-print-'));
   const pause = ms => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
-  for (const { file, pdf, home } of sheets) {
+  for (const { file, pdf } of sheets) {
     fs.rmSync(pdf, { force: true });
-    // Printed from a copy beside the page whose logo links to the public home page: printed as it is, that relative
-    // link becomes a file:// address in the PDF, with the path of the folder this ran in.
+    // Printed from a copy beside the page whose logo is not a link: printed as it is, that relative link becomes a
+    // file:// address in the PDF, with the path of the folder this ran in. The PDF names no web address at all
+    // (the owner had the site's own address taken out everywhere in December 2026).
     const copy = file.replace(/\.html$/, '.print.html');
-    fs.writeFileSync(copy, fs.readFileSync(file, 'utf8').replace('<a href="index.html"><img', `<a href="${home}"><img`));
+    const page = fs.readFileSync(file, 'utf8');
+    const unlinked = page.replace(/<a href="index\.html">(<img [^>]*>)<\/a>/, '$1');
+    if (unlinked === page) throw new Error(`${file}: the logo link was not found`);
+    fs.writeFileSync(copy, unlinked);
     let size = -1;
     try {
       // msImplicitSignin off: Edge otherwise signs a new profile in with the Windows account and turns sync on.
