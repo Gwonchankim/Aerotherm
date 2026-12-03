@@ -64,11 +64,17 @@ if (location.protocol !== 'file:') {
     <div class="container">
       <h1 id="product-title">An insulation board that goes between battery cells</h1>
       <p class="lead">A nano-silica board made with aerogel, placed between neighboring battery cells.</p>
+      <div class="hero__actions page-hero__actions">
+        <a class="btn btn--primary" href="https://docs.google.com/forms/d/e/1FAIpQLSeGKNxUqhjmuk2pWLAJkYr2NK5TtNXbAftReMm5hgQ-tCoKkw/viewform" target="_blank" rel="noopener">Request a sample<span class="visually-hidden"> (opens a Google Form in a new tab)</span>
+          <svg class="btn__arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 10L10 4M5 4h5v5"/></svg>
+        </a>
+        <a class="btn btn--outline" href="resources.html#documents">View test documents</a>
+      </div>
     </div>
   </section>
 
   <section class="section" id="product" aria-labelledby="product-title">
-    <div class="container product__grid">
+    <div class="container product__grid product__grid--stack">
       <div class="product__intro">
         <p>It is designed to cut the heat that spreads to the next cell when one cell goes into thermal runaway. Radiant-heat blocking added to the fine-pored aerogel structure also cuts radiant heat at high temperatures.</p>
         <figure class="product__figure">
@@ -77,22 +83,30 @@ if (location.protocol !== 'file:') {
         </figure>
       </div>
 
-      <div class="spec">
+      <div class="spec spec--grades">
         <h3 id="spec-title">Product specification</h3>
         <table role="table" aria-labelledby="spec-title">
-          <thead role="rowgroup" class="visually-hidden">
-            <tr role="row"><th role="columnheader" scope="col">Property</th><th role="columnheader" scope="col">Value</th></tr>
+          <thead role="rowgroup">
+            <tr role="row"><th role="columnheader" scope="col">Property</th><th role="columnheader" scope="col">Test method</th><th role="columnheader" scope="col" class="spec__grade">1 mm</th><th role="columnheader" scope="col" class="spec__grade">2 mm</th><th role="columnheader" scope="col" class="spec__grade">3 mm</th></tr>
           </thead>
           <tbody role="rowgroup">
-            <tr role="row"><th role="rowheader" scope="row">Material grade</th><td role="cell"><span class="ph ph--temp" data-token="material_grade" title="Temporary value">AT-1000</span></td></tr>
-            <tr role="row"><th role="rowheader" scope="row">Thickness</th><td role="cell"><span class="ph ph--temp" data-token="thickness" title="Temporary value">1.0 to 5.0 mm</span></td></tr>
-            <tr role="row"><th role="rowheader" scope="row">Dimensions</th><td role="cell"><span class="ph ph--temp" data-token="dimensions" title="Temporary value">Up to 300 × 150 mm, cut to cell size</span></td></tr>
-            <tr role="row"><th role="rowheader" scope="row">Density</th><td role="cell"><span class="ph ph--temp" data-token="density" title="Temporary value">250 kg/m³</span></td></tr>
-            <tr role="row"><th role="rowheader" scope="row">Thermal conductivity</th><td role="cell"><span class="ph ph--temp" data-token="thermal_conductivity" title="Temporary value">0.020 W/m·K</span></td></tr>
-            <tr role="row" class="is-edge"><th role="rowheader" scope="row">Radiation-blocking performance</th><td role="cell"><span class="ph ph--temp" data-token="radiation_blocking" title="Temporary value">0.045 W/m·K at 800 °C (ASTM C177)</span></td></tr>
-            <tr role="row"><th role="rowheader" scope="row">Temperature range</th><td role="cell"><span class="ph ph--temp" data-token="temperature_range" title="Temporary value">−40 to 1,000 °C</span></td></tr>
+            <tr role="row"><th role="rowheader" scope="row">Material grade</th><td role="cell" class="spec__method"></td><td role="cell" class="spec__val" colspan="3"><span class="ph ph--temp" data-token="material_grade" title="Temporary value">AT-1000</span></td></tr>
+            <tr role="row"><th role="rowheader" scope="row">Thickness</th><td role="cell" class="spec__method"></td><td role="cell" class="spec__val" colspan="3"><span class="ph ph--temp" data-token="thickness" title="Temporary value">1.0 to 5.0 mm</span></td></tr>
+            <tr role="row"><th role="rowheader" scope="row">Dimensions</th><td role="cell" class="spec__method"></td><td role="cell" class="spec__val" colspan="3"><span class="ph ph--temp" data-token="dimensions" title="Temporary value">Up to 300 × 150 mm, cut to cell size</span></td></tr>
+            <tr role="row"><th role="rowheader" scope="row">Density</th><td role="cell" class="spec__method"><span class="ph ph--temp" data-token="spec_methods" title="Temporary value">ASTM C303</span></td><td role="cell" class="spec__val" colspan="3"><span class="ph ph--temp" data-token="density" title="Temporary value">250 kg/m³</span></td></tr>
+            <tr role="row"><th role="rowheader" scope="row">Thermal conductivity at 25 °C</th><td role="cell" class="spec__method"><span class="ph ph--temp" data-token="spec_methods" title="Temporary value">ASTM C518</span></td><td role="cell" class="spec__val" colspan="3"><span class="ph ph--temp" data-token="thermal_conductivity" title="Temporary value">0.020 W/m·K</span></td></tr>
+            <tr role="row"><th role="rowheader" scope="row">Thermal conductivity at 25 °C, pressed at 0.9 MPa</th><td role="cell" class="spec__method"><span class="ph ph--temp" data-token="spec_methods" title="Temporary value">ASTM D5470</span></td><td role="cell" class="spec__val" colspan="3"><span class="ph ph--temp" data-token="spec_conductivity_pressed" title="Temporary value">0.026 W/m·K</span></td></tr>
+            <tr role="row" class="is-edge"><th role="rowheader" scope="row">Radiation-blocking performance: thermal conductivity at 800 °C</th><td role="cell" class="spec__method"><span class="ph ph--temp" data-token="spec_methods" title="Temporary value">ASTM C177</span></td><td role="cell" class="spec__val" colspan="3"><span class="ph ph--temp" data-token="radiation_blocking" title="Temporary value">0.045 W/m·K</span></td></tr>
+            <tr role="row"><th role="rowheader" scope="row">Cold-face temperature after 10 minutes on a 600 °C hot plate</th><td role="cell" class="spec__method"><span class="ph ph--temp" data-token="spec_methods" title="Temporary value">In-house hot-plate test</span></td><td role="cell" class="spec__val" data-th="1 mm"><span class="ph ph--temp" data-token="spec_hotplate" title="Temporary value">245 °C</span></td><td role="cell" class="spec__val" data-th="2 mm"><span class="ph ph--temp" data-token="spec_hotplate" title="Temporary value">180 °C</span></td><td role="cell" class="spec__val" data-th="3 mm"><span class="ph ph--temp" data-token="spec_hotplate" title="Temporary value">140 °C</span></td></tr>
+            <tr role="row"><th role="rowheader" scope="row">Compression under 0.3 MPa</th><td role="cell" class="spec__method"><span class="ph ph--temp" data-token="spec_methods" title="Temporary value">ASTM C165</span></td><td role="cell" class="spec__val" colspan="3"><span class="ph ph--temp" data-token="spec_compression" title="Temporary value">15 % of thickness</span></td></tr>
+            <tr role="row"><th role="rowheader" scope="row">Compression under 1.0 MPa</th><td role="cell" class="spec__method"><span class="ph ph--temp" data-token="spec_methods" title="Temporary value">ASTM C165</span></td><td role="cell" class="spec__val" colspan="3"><span class="ph ph--temp" data-token="spec_compression" title="Temporary value">27 % of thickness</span></td></tr>
+            <tr role="row"><th role="rowheader" scope="row">Insulation resistance, 1,000 V DC for 60 s</th><td role="cell" class="spec__method"><span class="ph ph--temp" data-token="spec_methods" title="Temporary value">IEC 62631-3-1</span></td><td role="cell" class="spec__val" colspan="3"><span class="ph ph--temp" data-token="spec_insulation_resistance" title="Temporary value">≥ 500 MΩ</span></td></tr>
+            <tr role="row"><th role="rowheader" scope="row">Leakage current, 3,500 V DC for 60 s</th><td role="cell" class="spec__method"><span class="ph ph--temp" data-token="spec_methods" title="Temporary value">IEC 60243-1</span></td><td role="cell" class="spec__val" colspan="3"><span class="ph ph--temp" data-token="spec_leakage_current" title="Temporary value">≤ 1 mA</span></td></tr>
+            <tr role="row"><th role="rowheader" scope="row">Flammability</th><td role="cell" class="spec__method"><span class="ph ph--temp" data-token="spec_methods" title="Temporary value">UL 94</span></td><td role="cell" class="spec__val" colspan="3"><span class="ph ph--temp" data-token="spec_flammability" title="Temporary value">V-0 (test planned)</span></td></tr>
+            <tr role="row"><th role="rowheader" scope="row">Temperature range</th><td role="cell" class="spec__method"></td><td role="cell" class="spec__val" colspan="3"><span class="ph ph--temp" data-token="temperature_range" title="Temporary value">−40 to 1,000 °C</span></td></tr>
           </tbody>
         </table>
+        <p class="spec__note"><span class="ph ph--temp" data-token="spec_basis" title="Temporary value">Measured on the bare board, without film or adhesive.</span></p>
       </div>
     </div>
   </section>

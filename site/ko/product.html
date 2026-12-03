@@ -65,11 +65,17 @@ if (location.protocol !== 'file:') {
     <div class="container">
       <h1 id="product-title">배터리 셀 사이에 넣는 단열 보드</h1>
       <p class="lead">에어로겔로 만든 나노실리카 보드로, 이웃한 배터리 셀 사이에 들어갑니다.</p>
+      <div class="hero__actions page-hero__actions">
+        <a class="btn btn--primary" href="https://docs.google.com/forms/d/e/1FAIpQLSeGKNxUqhjmuk2pWLAJkYr2NK5TtNXbAftReMm5hgQ-tCoKkw/viewform" target="_blank" rel="noopener">샘플 요청<span class="visually-hidden"> (새 창에서 구글 폼 열기)</span>
+          <svg class="btn__arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 10L10 4M5 4h5v5"/></svg>
+        </a>
+        <a class="btn btn--outline" href="resources.html#documents">시험 자료 보기</a>
+      </div>
     </div>
   </section>
 
   <section class="section" id="product" aria-labelledby="product-title">
-    <div class="container product__grid">
+    <div class="container product__grid product__grid--stack">
       <div class="product__intro">
         <p>셀 하나가 열폭주에 들어갔을 때 옆 셀로 번지는 열을 줄이도록 설계했습니다. 에어로겔의 미세 기공 구조에 복사열 차단 기능을 더해, 고온의 복사열까지 줄입니다.</p>
         <figure class="product__figure">
@@ -78,22 +84,30 @@ if (location.protocol !== 'file:') {
         </figure>
       </div>
 
-      <div class="spec">
+      <div class="spec spec--grades">
         <h3 id="spec-title">제품 사양</h3>
         <table role="table" aria-labelledby="spec-title">
-          <thead role="rowgroup" class="visually-hidden">
-            <tr role="row"><th role="columnheader" scope="col">항목</th><th role="columnheader" scope="col">값</th></tr>
+          <thead role="rowgroup">
+            <tr role="row"><th role="columnheader" scope="col">항목</th><th role="columnheader" scope="col">시험 방법</th><th role="columnheader" scope="col" class="spec__grade">1 mm</th><th role="columnheader" scope="col" class="spec__grade">2 mm</th><th role="columnheader" scope="col" class="spec__grade">3 mm</th></tr>
           </thead>
           <tbody role="rowgroup">
-            <tr role="row"><th role="rowheader" scope="row">소재 등급</th><td role="cell"><span class="ph ph--temp" data-token="material_grade" title="임시 값">AT-1000</span></td></tr>
-            <tr role="row"><th role="rowheader" scope="row">두께</th><td role="cell"><span class="ph ph--temp" data-token="thickness" title="임시 값">1.0~5.0 mm</span></td></tr>
-            <tr role="row"><th role="rowheader" scope="row">치수</th><td role="cell"><span class="ph ph--temp" data-token="dimensions" title="임시 값">최대 300 × 150 mm, 셀 크기에 맞춰 재단</span></td></tr>
-            <tr role="row"><th role="rowheader" scope="row">밀도</th><td role="cell"><span class="ph ph--temp" data-token="density" title="임시 값">250 kg/m³</span></td></tr>
-            <tr role="row"><th role="rowheader" scope="row">열전도율</th><td role="cell"><span class="ph ph--temp" data-token="thermal_conductivity" title="임시 값">0.020 W/m·K</span></td></tr>
-            <tr role="row" class="is-edge"><th role="rowheader" scope="row">복사 차단 성능</th><td role="cell"><span class="ph ph--temp" data-token="radiation_blocking" title="임시 값">800 °C에서 0.045 W/m·K (ASTM C177)</span></td></tr>
-            <tr role="row"><th role="rowheader" scope="row">사용 온도 범위</th><td role="cell"><span class="ph ph--temp" data-token="temperature_range" title="임시 값">−40~1,000 °C</span></td></tr>
+            <tr role="row"><th role="rowheader" scope="row">소재 등급</th><td role="cell" class="spec__method"></td><td role="cell" class="spec__val" colspan="3"><span class="ph ph--temp" data-token="material_grade" title="임시 값">AT-1000</span></td></tr>
+            <tr role="row"><th role="rowheader" scope="row">두께</th><td role="cell" class="spec__method"></td><td role="cell" class="spec__val" colspan="3"><span class="ph ph--temp" data-token="thickness" title="임시 값">1.0~5.0 mm</span></td></tr>
+            <tr role="row"><th role="rowheader" scope="row">치수</th><td role="cell" class="spec__method"></td><td role="cell" class="spec__val" colspan="3"><span class="ph ph--temp" data-token="dimensions" title="임시 값">최대 300 × 150 mm, 셀 크기에 맞춰 재단</span></td></tr>
+            <tr role="row"><th role="rowheader" scope="row">밀도</th><td role="cell" class="spec__method"><span class="ph ph--temp" data-token="spec_methods" title="임시 값">ASTM C303</span></td><td role="cell" class="spec__val" colspan="3"><span class="ph ph--temp" data-token="density" title="임시 값">250 kg/m³</span></td></tr>
+            <tr role="row"><th role="rowheader" scope="row">25 °C 열전도율</th><td role="cell" class="spec__method"><span class="ph ph--temp" data-token="spec_methods" title="임시 값">ASTM C518</span></td><td role="cell" class="spec__val" colspan="3"><span class="ph ph--temp" data-token="thermal_conductivity" title="임시 값">0.020 W/m·K</span></td></tr>
+            <tr role="row"><th role="rowheader" scope="row">25 °C 열전도율, 0.9 MPa 가압</th><td role="cell" class="spec__method"><span class="ph ph--temp" data-token="spec_methods" title="임시 값">ASTM D5470</span></td><td role="cell" class="spec__val" colspan="3"><span class="ph ph--temp" data-token="spec_conductivity_pressed" title="임시 값">0.026 W/m·K</span></td></tr>
+            <tr role="row" class="is-edge"><th role="rowheader" scope="row">복사 차단 성능: 800 °C 열전도율</th><td role="cell" class="spec__method"><span class="ph ph--temp" data-token="spec_methods" title="임시 값">ASTM C177</span></td><td role="cell" class="spec__val" colspan="3"><span class="ph ph--temp" data-token="radiation_blocking" title="임시 값">0.045 W/m·K</span></td></tr>
+            <tr role="row"><th role="rowheader" scope="row">600 °C 열판에서 10분 뒤 이면 온도</th><td role="cell" class="spec__method"><span class="ph ph--temp" data-token="spec_methods" title="임시 값">자체 열판 시험</span></td><td role="cell" class="spec__val" data-th="1 mm"><span class="ph ph--temp" data-token="spec_hotplate" title="임시 값">245 °C</span></td><td role="cell" class="spec__val" data-th="2 mm"><span class="ph ph--temp" data-token="spec_hotplate" title="임시 값">180 °C</span></td><td role="cell" class="spec__val" data-th="3 mm"><span class="ph ph--temp" data-token="spec_hotplate" title="임시 값">140 °C</span></td></tr>
+            <tr role="row"><th role="rowheader" scope="row">0.3 MPa에서 압축률</th><td role="cell" class="spec__method"><span class="ph ph--temp" data-token="spec_methods" title="임시 값">ASTM C165</span></td><td role="cell" class="spec__val" colspan="3"><span class="ph ph--temp" data-token="spec_compression" title="임시 값">두께의 15 %</span></td></tr>
+            <tr role="row"><th role="rowheader" scope="row">1.0 MPa에서 압축률</th><td role="cell" class="spec__method"><span class="ph ph--temp" data-token="spec_methods" title="임시 값">ASTM C165</span></td><td role="cell" class="spec__val" colspan="3"><span class="ph ph--temp" data-token="spec_compression" title="임시 값">두께의 27 %</span></td></tr>
+            <tr role="row"><th role="rowheader" scope="row">절연 저항, 1,000 V DC 60초</th><td role="cell" class="spec__method"><span class="ph ph--temp" data-token="spec_methods" title="임시 값">IEC 62631-3-1</span></td><td role="cell" class="spec__val" colspan="3"><span class="ph ph--temp" data-token="spec_insulation_resistance" title="임시 값">≥ 500 MΩ</span></td></tr>
+            <tr role="row"><th role="rowheader" scope="row">누설 전류, 3,500 V DC 60초</th><td role="cell" class="spec__method"><span class="ph ph--temp" data-token="spec_methods" title="임시 값">IEC 60243-1</span></td><td role="cell" class="spec__val" colspan="3"><span class="ph ph--temp" data-token="spec_leakage_current" title="임시 값">≤ 1 mA</span></td></tr>
+            <tr role="row"><th role="rowheader" scope="row">난연 등급</th><td role="cell" class="spec__method"><span class="ph ph--temp" data-token="spec_methods" title="임시 값">UL 94</span></td><td role="cell" class="spec__val" colspan="3"><span class="ph ph--temp" data-token="spec_flammability" title="임시 값">V-0 (시험 예정)</span></td></tr>
+            <tr role="row"><th role="rowheader" scope="row">사용 온도 범위</th><td role="cell" class="spec__method"></td><td role="cell" class="spec__val" colspan="3"><span class="ph ph--temp" data-token="temperature_range" title="임시 값">−40~1,000 °C</span></td></tr>
           </tbody>
         </table>
+        <p class="spec__note"><span class="ph ph--temp" data-token="spec_basis" title="임시 값">필름이나 점착층이 없는 보드 자체를 측정한 값입니다.</span></p>
       </div>
     </div>
   </section>

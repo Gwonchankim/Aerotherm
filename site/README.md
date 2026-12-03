@@ -43,8 +43,16 @@ Every fact that AeroTherm has not yet supplied is filled with a **temporary valu
 | `thickness` | Product spec table | 1.0 to 5.0 mm | Board thickness or range |
 | `dimensions` | Product spec table | Up to 300 × 150 mm, cut to cell size | Board sizes offered |
 | `density` | Product spec table | 250 kg/m³ | Density |
-| `radiation_blocking` | Product spec table | 0.045 W/m·K at 800 °C (ASTM C177) | The measured figure and its test method |
+| `radiation_blocking` | Product spec table | 0.045 W/m·K at 800 °C | The measured figure |
 | `temperature_range` | Product spec table | −40 to 1,000 °C | Service temperature range |
+| `spec_methods` | Product spec table, "Test method" column | ASTM C303, C518, D5470, C177, C165; IEC 62631-3-1, IEC 60243-1; UL 94; in-house hot-plate test | The method actually used for each row |
+| `spec_conductivity_pressed` | Product spec table | 0.026 W/m·K at 25 °C under 0.9 MPa | Conductivity measured under cell-stack pressure |
+| `spec_hotplate` | Product spec table, the only row split by thickness | 245 / 180 / 140 °C for 1 / 2 / 3 mm after 10 minutes on a 600 °C hot plate | Measured cold-face temperatures; the 2 mm value must match `test_hotplate` |
+| `spec_compression` | Product spec table | 15 % at 0.3 MPa, 27 % at 1.0 MPa | Measured compression; must agree with the compression chart |
+| `spec_insulation_resistance` | Product spec table | ≥ 500 MΩ at 1,000 V DC for 60 s | Measured value and method |
+| `spec_leakage_current` | Product spec table | ≤ 1 mA at 3,500 V DC for 60 s | Measured value and method |
+| `spec_flammability` | Product spec table | V-0 (test planned) | The UL 94 result once tested; must agree with `certifications` |
+| `spec_basis` | Product spec table, note under the table | Measured on the bare board, without film or adhesive | What the specimens actually were |
 | `thermal_test_methods` | R&D, "Thermal evaluation" | ASTM C518, ASTM C177, 600 °C hot-plate test | Test methods actually used |
 | `patents` | R&D, "Patents" | One Korean application in preparation | Real patent or application details, or remove the item |
 | `certifications` | R&D, "Certifications" | Planned: UL 94 V-0, RoHS, REACH | Certifications held or really planned, or remove the item |
@@ -87,6 +95,8 @@ Not tokens, but still open:
 
 **Layout and components**
 
+- The product specification is a full-width table under the introduction: property, test method, and values for 1, 2 and 3 mm boards. A value that does not depend on thickness spans the three columns. Below 720 px each row stacks (property, method, values), and the thickness labels come from the cells' `data-th` attribute. The layout follows the specification tables of microporous battery sheets (Flamebor Battery Insulation, read in December 2026), which give a test standard for every row and add electrical insulation, conductivity under pressure and compression.
+- The product page's hero has two buttons, "Request a sample" (the Google Form, new tab) and "View test documents" (`resources.html#documents`). When the data sheet exists, point the second button at it.
 - Technology leads with the radiation panel. Both comparison figures (radiation and Knudsen) are two columns with their labels in HTML, so the text stays 13 to 14 px on a phone; the radiation columns are 3D loops, the Knudsen columns SVG.
 - The comparison's controls sit above the two videos. Below 820 px only one video shows at a time, with a switch ("No board" / "With AeroTherm") that keeps the same moment.
 - About shows three facts (founded, location, applications) instead of an icon row. The R&D lab render is removed until there are real sample or test photos.

@@ -494,6 +494,30 @@ sub { font-size: 0.72em; line-height: 0; }
   .product__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr); gap: var(--space-64); align-items: start; }
   .spec { margin-top: var(--space-48); padding: var(--space-32) var(--space-32) var(--space-24); }
 }
+/* Product page: the text and the still share the first row, and the specification table takes the full width below. */
+.spec--grades thead th { padding: 0 0 var(--space-12); border-top: 0; font-size: var(--fs-small); font-weight: 500; color: var(--color-text-secondary); }
+.spec--grades .spec__grade, .spec--grades .spec__val { text-align: center; font-variant-numeric: tabular-nums; }
+.spec--grades .spec__method { text-align: left; padding-right: var(--space-16); font-size: var(--fs-small); color: var(--color-text-secondary); }
+.spec__note { margin-top: 0; padding-top: var(--space-16); border-top: 1px solid var(--color-rule); }
+.page-hero__actions { margin-top: var(--space-32); }
+@media (max-width: 719.98px) {
+  .spec--grades thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .spec--grades tbody tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4) var(--space-12); padding: var(--space-12) 0; border-top: 1px solid var(--color-rule); }
+  .spec--grades tbody th, .spec--grades tbody td { display: block; padding: 0; border: 0; margin: 0; text-align: left; }
+  .spec--grades tbody th, .spec--grades tbody .spec__method, .spec--grades tbody td[colspan] { grid-column: 1 / -1; }
+  .spec--grades tbody .spec__method:empty { display: none; }
+  .spec--grades tbody .spec__val { margin-top: var(--space-4); text-align: left; }
+  .spec--grades tbody td[data-th]::before { content: attr(data-th); display: block; font-size: var(--fs-small); color: var(--color-text-secondary); }
+}
+@media (min-width: 900px) {
+  .product__grid--stack { grid-template-columns: minmax(0, 1fr); gap: var(--space-64); }
+  .product__grid--stack .product__intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr); gap: var(--space-64); align-items: center; }
+  .product__grid--stack .product__intro > p { max-width: 30em; font-size: var(--fs-lead-xl); }
+  .product__grid--stack .product__figure { margin-top: 0; max-width: none; }
+  .product__grid--stack .spec { margin-top: 0; }
+  .spec--grades tbody th { width: 40%; }
+  .spec--grades .spec__method { width: 22%; }
+}
 
 /* ---------- Test data: charts ---------- */
 .evidence__tag { margin-top: var(--space-16); white-space: normal; }
