@@ -10,7 +10,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const EMAIL = 'dk.min@aerotherm.co.kr';
+const EMAIL = 'contact@aerotherm.co.kr';
 const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSeGKNxUqhjmuk2pWLAJkYr2NK5TtNXbAftReMm5hgQ-tCoKkw/viewform';
 
 // [file name without .html, English menu label, Korean menu label]; index is the home page and is not in the menu.
@@ -108,7 +108,8 @@ if (require.main === module) {
         if (i < 0 || j < 0) throw new Error(`${file}: ${name} markers not found`);
         html = html.slice(0, i) + wrap(name, make(lang, page)) + html.slice(j + b.length);
       }
-      fs.writeFileSync(file, html);
+      // The blocks above are written with LF; a page that uses CRLF keeps CRLF on every line.
+      fs.writeFileSync(file, html.includes('\r\n') ? html.replace(/\r?\n/g, '\r\n') : html);
       console.log('wrote', path.relative(site, file));
     }
   }

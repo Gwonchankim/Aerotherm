@@ -10,8 +10,12 @@ Comparison: python3 scene.py compare-with|compare-without <out_dir> <width> <hei
             the same fixed camera and clock for both clips: the boards drop in first (the other clip keeps empty
             gaps), then with boards the heat stops at the middle cell, without them it reaches the neighbours and then
             the outer cells
+            pouch-compare-with|pouch-compare-without: the same two clips with pouch cells (the clips on the site).
+            Same clock, so the stage labels and the scrubber in main.js fit both. A frame whose scene state is the
+            same as an earlier frame's is copied, not rendered again (the still stretches are about half of a clip).
 
-Cell dimensions are plausible, not product data: 26.5 x 148 x 98 mm.
+Cell dimensions are plausible, not product data: 26.5 x 148 x 98 mm (prismatic), 11.5 x 200 x 95 mm (pouch, the
+cell of scene_apps.py: on its long edge, both tabs at the end that faces the camera).
 Board: matte white sheet, no film (the film in the product photos is packaging), 1.2 mm thick
 (the product owner gave 1-1.5 mm). Board width and height are set to sit just inside the cell face.
 """
@@ -42,6 +46,14 @@ ASSEMBLED_GAP = TB + 0.0004             # real stack: board plus a hair of clear
 DIAGRAM_GAP = 0.0068                    # opened a little so the boards read in the heat shot
 PAGE_BG = (246, 249, 251)
 KEY = (0.50, -0.58, 0.75)               # key from the front right, so the white boards' camera-facing faces turn soft grey
+
+POUCH = SHOT.startswith('pouch-')       # the comparison with pouch cells in place of prismatic ones
+POUCH_BLUE = (0.17, 0.27, 0.40, 1)      # blue-grey laminate, as in scene_apps.py, so the white boards read against it
+SEAL, TAB = 0.007, 0.018                # sealed flange beyond the body at each end, tab length beyond the flange
+if POUCH:
+    T, WD, HH = 0.0115, 0.200, 0.095
+    TB = 0.0010
+    BOARD_W, BOARD_H = WD + 0.006, HH + 0.002   # covers the whole cell face and stands a little proud of it, so its edge shows between the cells
 
 
 def render(p, out):
@@ -178,9 +190,18 @@ def render(p, out):
         m.node_tree.links.new(base, b.inputs['Base Color'])
         return m
 
+    def pouch_material(heat=0.0):
+        """Pouch laminate. With heat it scorches and glows like the wrap below; at heat 0 it is the plain laminate, so
+        nothing jumps on the frame where a cell starts to heat."""
+        if heat > 0: return hot_material(heat)
+        m, b = principled('pouch laminate', **{'Base Color': POUCH_BLUE, 'Metallic': 0.80, 'Roughness': 0.44})
+        g, _ = noise(m, coords(m), 180, 4.0)
+        bump(m, b, g, 0.14, 0.0004)
+        return m
+
     def hot_material(heat):
-        """Blue wrap that scorches and glows from the core outward as heat goes 0 -> 1."""
-        m, b = principled('cell in runaway', **{'Roughness': 0.45, 'Coat Weight': 0.2, 'Coat Roughness': 0.3})
+        """Blue wrap (or pouch laminate) that scorches and glows from the core outward as heat goes 0 -> 1."""
+        m, b = principled('cell in runaway', **({'Roughness': 0.44} if POUCH else {'Roughness': 0.45, 'Coat Weight': 0.2, 'Coat Roughness': 0.3}))
         co = coords(m)
         _, nc = noise(m, co, 22, 4.0, 0.55)
         warp = mapping(m, nc, (1, 1, 1), (-0.5, -0.5, -0.5))   # noise colour centred on zero
@@ -193,14 +214,22 @@ def render(p, out):
         g = remap(m, h, front, front + 0.9, 0.0, 1.0, False)                    # glowing region grows with heat
         scorch = remap(m, h, front + 0.0, front + 0.10)                          # the wrap turns dark red only where it glows
         mot, _ = noise(m, co, 160, 5.0, 0.6)                                    # uneven, blistered surface
-        base = mix(m, scorch, FILM_BLUE, (0.25, 0.02, 0.01, 1))                 # dark red, not brown: blue never passes through a muddy tone
+        base = mix(m, scorch, POUCH_BLUE if POUCH else FILM_BLUE, (0.25, 0.02, 0.01, 1))   # dark red, not brown: blue never passes through a muddy tone
         m.node_tree.links.new(base, b.inputs['Base Color'])
+        if POUCH:   # the laminate stops being a metal sheet where it is scorched
+            put(m, b.inputs['Metallic'], math(m, 'MULTIPLY', math(m, 'SUBTRACT', 1.0, scorch), 0.80))
         col = ramp(m, g, [(0.0, (0.75, 0.05, 0.012, 1)), (0.3, (0.90, 0.09, 0.015, 1)), (0.55, (1.0, 0.22, 0.03, 1)),
                           (0.8, (1.0, 0.42, 0.07, 1)), (1.0, (1.0, 0.62, 0.16, 1))])
         m.node_tree.links.new(col, b.inputs['Emission Color'])
         s = math(m, 'MULTIPLY', math(m, 'ADD', math(m, 'MULTIPLY', scorch, 0.3), math(m, 'POWER', g, 1.2)), 1.7 * heat)   # a red floor where heat has arrived
         s = math(m, 'MULTIPLY', s, remap(m, mot, 0.3, 0.7, 0.72, 1.12, False))
-        bump(m, b, mot, 0.25, 0.0004)
+        if POUCH:   # the laminate's own grain where it is still cool, blisters where it is scorched
+            lam, _ = noise(m, co, 180, 4.0)
+            bump(m, b, math(m, 'ADD', math(m, 'MULTIPLY', lam, math(m, 'SUBTRACT', 1.0, scorch)), math(m, 'MULTIPLY', mot, scorch)), 0.14, 0.0004)
+            nb = b.inputs['Normal'].links[0].from_node
+            put(m, nb.inputs['Strength'], math(m, 'ADD', 0.14, math(m, 'MULTIPLY', scorch, 0.11)))
+        else:
+            bump(m, b, mot, 0.25, 0.0004)
         put(m, b.inputs['Emission Strength'], s)
         return m
 
@@ -217,6 +246,8 @@ def render(p, out):
     grain, _ = noise(M_PLATE, coords(M_PLATE), 3000, 2.0, 0.5)
     bump(M_PLATE, pb, grain, 0.08, 0.00002)
     M_PLASTIC_K, _ = principled('plastic black', **{'Base Color': (0.025, 0.027, 0.03, 1), 'Roughness': 0.5})
+    M_TAB_AL = metal('tab aluminium', (0.80, 0.81, 0.83, 1), 0.28)
+    M_TAB_NI = metal('tab nickel-plated copper', (0.66, 0.64, 0.60, 1), 0.32)   # plated, so no bare copper sits next to the glow and reads as heat
 
     # ---------- geometry helpers ----------
     def finish(o, m, bevel, segments=4):
@@ -271,6 +302,19 @@ def render(p, out):
         cyl(f'cell{i}.portcap', 0.0013, 0.0007, (x, -flip * WD * 0.13, LID_Z + 0.0006), M_TERM, (1, 1, 1), 0.0002)
         return wrap
 
+    def pouch_cell(i, x, lam_mat, hot=False):
+        """A pouch cell on its long edge: soft-cornered body, the sealed flange round it, both tabs at the camera end."""
+        body = box(f'cell{i}.body', (T, WD, HH), (x, 0, HH / 2), lam_mat, 0.0045, 6)
+        if hot:   # the flange shares this material: measure the heat field from the body, not from the flange's own centre
+            for nd in lam_mat.node_tree.nodes:
+                if nd.bl_idname == 'ShaderNodeTexCoord': nd.object = body
+        box(f'cell{i}.flange', (0.0005, WD + 2 * SEAL, HH + 0.003), (x, 0, (HH + 0.003) / 2), lam_mat, 0.0002, 2)
+        for k, zf in enumerate((0.30, 0.70)):       # alternate cells are turned over for a series string
+            box(f'cell{i}.tab{k}', (0.0004, TAB, 0.024), (x, -(WD / 2 + SEAL + TAB / 2 - 0.001), HH * zf),
+                M_TAB_NI if (k + i) % 2 else M_TAB_AL, 0.00012, 2)
+            box(f'cell{i}.tabfilm{k}', (0.0008, 0.004, 0.028), (x, -(WD / 2 + SEAL - 0.0005), HH * zf), M_PLASTIC_K, 0.0002, 2)
+        return body
+
     def board(j, x, lift, mat, tilt=0.0):
         o = box(f'board{j}', (TB, BOARD_W, BOARD_H), (x, 0, BOARD_Z0 + BOARD_H / 2 + lift), mat, 0.00035, 3)
         o.rotation_euler = (tilt, 0, 0)       # in-plane lean only: the board never moves toward a cell face
@@ -285,11 +329,13 @@ def render(p, out):
     heats = p.get('heats') or [heat if i == hot_i else 0.0 for i in range(N)]   # per cell, 0 = cool
     boards_on = p.get('boards', True)
     wraps = []
+    M_POUCH = pouch_material() if POUCH else None
     for i in range(N):
-        wraps.append(cell(i, x0 + i * pitch, hot_material(heats[i]) if heats[i] > 0 else M_FILM, heats[i] > 0, heats[i]))
+        if POUCH: wraps.append(pouch_cell(i, x0 + i * pitch, pouch_material(heats[i]) if heats[i] > 0 else M_POUCH, heats[i] > 0))
+        else: wraps.append(cell(i, x0 + i * pitch, hot_material(heats[i]) if heats[i] > 0 else M_FILM, heats[i] > 0, heats[i]))
     lifts = p['lifts']
     tilts = p.get('tilts', [0.0] * (N - 1))
-    core_z = (FILM_TOP - 0.0002) / 2 - 0.004 - (BOARD_Z0 + BOARD_H / 2)   # hot core height in board coordinates
+    core_z = (HH if POUCH else FILM_TOP - 0.0002) / 2 - 0.004 - (BOARD_Z0 + BOARD_H / 2)   # hot core height in board coordinates
     warm_boards = []
     for j in range(N - 1 if boards_on else 0):
         bx = x0 + (j + 0.5) * pitch
@@ -299,18 +345,22 @@ def render(p, out):
         board(j, bx, lifts[j], board_material(side, hb, core_z) if side else board_material(), tilts[j])
 
     hot_cells = [i for i in range(N) if heats[i] > 0]
+    cool = None
     if boards_on and hot_cells:
         # Light linking: the glowing cells and the hot faces of their boards do not light the cool cells.
         # Physically some of that glow would glint off the neighbours' metal tops, but in a concept image an
         # orange glint on a neighbour reads as heat that got through, which is the opposite of the point.
         # Without boards nothing is held back: the glow reaching the neighbours is the point of that clip.
         hot_prefix = tuple(f'cell{i}.' for i in hot_cells)
+        # A pouch cell's tabs stand out in front of its neighbours' ends, so they are kept out of the glow as well:
+        # only the pouch itself turns orange.
+        glows = lambda o: o.name.startswith(hot_prefix) and not (POUCH and '.tab' in o.name)
         cool = bpy.data.collections.new('cells kept cool')
         for o in bpy.data.objects:
-            if o.name.startswith('cell') and not o.name.startswith(hot_prefix): cool.objects.link(o)
+            if o.name.startswith('cell') and not glows(o): cool.objects.link(o)
         for k_ in range(len(cool.collection_objects)): cool.collection_objects[k_].light_linking.link_state = 'EXCLUDE'
         for o in bpy.data.objects:
-            if o.name.startswith(hot_prefix) or o.name in warm_boards:
+            if glows(o) or o.name in warm_boards:
                 o.light_linking.receiver_collection = cool
                 o.visible_glossy = False   # and no glossy reflection of the glow on a neighbour's metal top either
 
@@ -343,6 +393,9 @@ def render(p, out):
     bpy.ops.mesh.primitive_plane_add(size=8, location=(0, 0, 0)); floor = bpy.context.object
     fm, _ = principled('floor', **{'Base Color': (0.9, 0.92, 0.94, 1), 'Roughness': 0.55})
     floor.data.materials.append(fm); floor.is_shadow_catcher = True
+    if POUCH and cool:   # nor does the glow light the floor: the neighbours' tabs mirror the floor in front of the hot cell
+        cool.objects.link(floor)
+        for k_ in range(len(cool.collection_objects)): cool.collection_objects[k_].light_linking.link_state = 'EXCLUDE'
 
     def area(name, loc, target, size, power, color=(1, 1, 1), size_y=None):
         bpy.ops.object.light_add(type='AREA', location=loc); l = bpy.context.object; l.name = name
@@ -421,6 +474,8 @@ CMP_DURATION = 9.25              # 8.6 s ends the outcome hold; the encode fades
 CMP_GAP = 0.009                  # a little wider than the hero's end state, so the boards read in the small cards
 CMP_DROP = 0.30
 CMP_CAM = dict(cam=(-0.26, -0.62, 0.58), target=(0.002, 0.0, 0.046), lens=100, exposure=0.1)
+POUCH_CMP_GAP = 0.008            # pouch cells are thin, so the gaps are kept wide enough to see the boards go in
+POUCH_CMP_CAM = dict(cam=(-0.33, -0.70, 0.58), target=(0.0, -0.012, 0.046), lens=104, exposure=0.1)   # high enough to see the board edges between the cells
 
 def compare_params(t, variant):
     """Same camera and clock for both clips. 0.4-2.6 s: with boards, the four boards drop in one by one (the other clip
@@ -432,23 +487,32 @@ def compare_params(t, variant):
         heats[1] = heats[3] = ss((t - 4.7) / 1.3)
         heats[0] = heats[4] = ss((t - 6.3) / 1.3)
     land = [ease_out((t - (0.4 + 0.28 * j)) / 1.5) for j in range(N - 1)]      # slower and closer, so 2-3 boards are in view together
+    if variant == 'without': land = [1.0] * (N - 1)                            # no boards in this clip: nothing moves before the heat
     lifts = [CMP_DROP * (1 - v) for v in land]
     tilts = [(1 if j % 2 else -1) * math.radians(10) * (1 - v) ** 2 for j, v in enumerate(land)]
-    e = CMP_CAM
-    return dict(gap=CMP_GAP, lifts=lifts, tilts=tilts, heat=max(heats), heats=heats, boards=(variant == 'with'),
+    e = POUCH_CMP_CAM if POUCH else CMP_CAM
+    return dict(gap=POUCH_CMP_GAP if POUCH else CMP_GAP, lifts=lifts, tilts=tilts, heat=max(heats), heats=heats, boards=(variant == 'with'),
                 module=False, key=KEY, cam=e['cam'], target=e['target'], lens=e['lens'], exposure=e['exposure'])
 
 if __name__ == '__main__':
-    if SHOT == 'anim' or SHOT in ('compare-with', 'compare-without'):
-        import os
-        clock = frame_params if SHOT == 'anim' else (lambda t: compare_params(t, SHOT.split('-', 1)[1]))
+    CMP = SHOT.endswith(('compare-with', 'compare-without'))
+    if SHOT == 'anim' or CMP:
+        import os, shutil
+        clock = frame_params if SHOT == 'anim' else (lambda t: compare_params(t, SHOT.rsplit('-', 1)[1]))
         fps = int(ARGS[5]); total = int(round((DURATION if SHOT == 'anim' else CMP_DURATION) * fps))
         first, last = (int(ARGS[6]), int(ARGS[7])) if len(ARGS) > 7 else (1, total)
         os.makedirs(OUT, exist_ok=True)
+        same = {}                          # scene state -> the frame rendered for it in this run
         for f in range(first, last + 1):
             path = os.path.join(OUT, 'f%04d.png' % f)
             if os.path.exists(path): continue
-            secs = render(clock((f - 1) / fps), path)
+            state = clock((f - 1) / fps)
+            if repr(state) in same:        # the render is deterministic, so a copy is the same picture
+                shutil.copyfile(same[repr(state)], path)
+                print('FRAME %d/%d copy of %s' % (f, total, os.path.basename(same[repr(state)])), flush=True)
+                continue
+            secs = render(state, path)
+            same[repr(state)] = path
             print('FRAME %d/%d %.1fs' % (f, total, secs), flush=True)
     else:
         print('RENDER_SECONDS %.1f  %s %dx%d %dspp' % (render(SHOTS[SHOT], OUT), SHOT, W, H, SPP))

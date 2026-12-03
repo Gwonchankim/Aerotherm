@@ -11,7 +11,7 @@ const { execFileSync } = require('child_process');
 
 const site = path.join(__dirname, '..', '..', 'site');
 const ORIGIN = 'https://gwonchankim.github.io/Aerotherm/';
-const EMAIL = 'dk.min@aerotherm.co.kr';
+const EMAIL = 'contact@aerotherm.co.kr';
 
 const T = {
   ko: {
@@ -118,7 +118,21 @@ ${methods}
   const file = path.join(site, dir, 'datasheet.html');
   fs.writeFileSync(file, html.replace(/\n/g, '\r\n'));
   console.log('wrote', path.relative(site, file));
-  return { file, pdf: path.join(site, 'assets', 'docs', pdf) };
+  return { file, pdf: path.join(site, 'assets', 'docs', pdf), home: `${ORIGIN}${dir}index.html` };
+}
+
+// Every file:// address inside a PDF, also in its compressed streams. A page printed from disk turns its relative
+// links into file:// addresses that carry the path of the folder it was printed from.
+function localLinks(pdf) {
+  const text = fs.readFileSync(pdf).toString('latin1');
+  const found = new Set(text.match(/file:\/\/\/[^)\s]*/g) || []);
+  for (const m of text.matchAll(/stream\r?\n([\s\S]*?)endstream/g)) {
+    try {
+      const plain = require('zlib').inflateSync(Buffer.from(m[1], 'latin1')).toString('latin1');
+      (plain.match(/file:\/\/\/[^)\s]*/g) || []).forEach(u => found.add(u));
+    } catch (e) { /* not a deflate stream */ }
+  }
+  return [...found];
 }
 
 function browser() {
@@ -135,20 +149,30 @@ if (process.argv.includes('--pdf')) {
   // A profile of its own, or a browser that is already open takes the request over and prints nothing.
   const profile = fs.mkdtempSync(path.join(require('os').tmpdir(), 'datasheet-print-'));
   const pause = ms => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
-  for (const { file, pdf } of sheets) {
+  for (const { file, pdf, home } of sheets) {
     fs.rmSync(pdf, { force: true });
-    // msImplicitSignin off: Edge otherwise signs a new profile in with the Windows account and turns sync on.
-    execFileSync(browser(), ['--headless=new', '--disable-gpu', '--no-pdf-header-footer', '--virtual-time-budget=5000',
-      '--no-first-run', '--disable-sync', '--disable-features=msImplicitSignin',
-      `--user-data-dir=${profile}`, `--print-to-pdf=${pdf}`, 'file:///' + file.replace(/\\/g, '/')], { stdio: 'ignore' });
-    // On Windows the launcher returns before the page is printed, so wait for the file and for its size to settle.
+    // Printed from a copy beside the page whose logo links to the public home page: printed as it is, that relative
+    // link becomes a file:// address in the PDF, with the path of the folder this ran in.
+    const copy = file.replace(/\.html$/, '.print.html');
+    fs.writeFileSync(copy, fs.readFileSync(file, 'utf8').replace('<a href="index.html"><img', `<a href="${home}"><img`));
     let size = -1;
-    for (let i = 0; i < 80; i += 1) {
-      const now = fs.existsSync(pdf) ? fs.statSync(pdf).size : 0;
-      if (now > 0 && now === size) break;
-      size = now; pause(500);
+    try {
+      // msImplicitSignin off: Edge otherwise signs a new profile in with the Windows account and turns sync on.
+      execFileSync(browser(), ['--headless=new', '--disable-gpu', '--no-pdf-header-footer', '--virtual-time-budget=5000',
+        '--no-first-run', '--disable-sync', '--disable-features=msImplicitSignin',
+        `--user-data-dir=${profile}`, `--print-to-pdf=${pdf}`, 'file:///' + copy.replace(/\\/g, '/')], { stdio: 'ignore' });
+      // On Windows the launcher returns before the page is printed, so wait for the file and for its size to settle.
+      for (let i = 0; i < 80; i += 1) {
+        const now = fs.existsSync(pdf) ? fs.statSync(pdf).size : 0;
+        if (now > 0 && now === size) break;
+        size = now; pause(500);
+      }
+    } finally {
+      fs.rmSync(copy, { force: true });
     }
     if (!size) throw new Error(`${pdf}: the browser printed nothing`);
+    const local = localLinks(pdf);
+    if (local.length) { fs.rmSync(pdf, { force: true }); throw new Error(`${pdf}: holds a local address (${local.length}); not kept`); }
     console.log('printed', path.relative(site, pdf), Math.round(size / 1024) + ' KB');
   }
   // The browser can hold the profile for a moment after printing; a leftover temp folder is harmless.

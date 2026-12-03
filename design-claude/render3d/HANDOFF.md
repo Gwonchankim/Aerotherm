@@ -145,3 +145,31 @@ photoreal pass and lay each one beside its 3D source. Reject any output where:
 - Checked on the decoded files: first and last frames within 2 levels of the background colour (navy for the
   hero, page colour for the application clips); the scrub copy's first frame matches `hero-dark-start.webp` and
   frame 169 of the loop matches `hero-dark-poster.webp` (mean difference about 2 levels).
+
+## Comparison with pouch cells (December 2026: the owner asked for pouch cells in the comparison)
+- `scene.py pouch-compare-with | pouch-compare-without` are the comparison clips on the site now. The files keep
+  their names (`compare-with`, `compare-without`, the two `-scrub` copies, the two posters), so the pages and
+  `main.js` did not change apart from the videos' descriptions. `compare-with | compare-without` still render the
+  prismatic clips as before. The hero and the prismatic scenario clip are unchanged.
+- The cell is the one of `scene_apps.py`: 11.5 x 200 x 95 mm, on its long edge, sealed flange, both tabs at the near
+  end. Here the tabs are aluminium and nickel-plated copper (bare copper next to the glow reads as heat), the gap is
+  8 mm, and the 1 mm board covers the whole face and stands 4 mm proud of the body (206 x 97 mm), so its edge shows
+  as a white strip between the cells. Five cells stand on the floor, no cooling plate.
+- Same clock as the prismatic clips (boards 0.4-2.74 s, middle cell from 3.0 s, neighbours from 4.7 s, outer cells
+  from 6.3 s, hold to 8.6 s), so the stage labels and the scrubber fit. Camera `POUCH_CMP_CAM`, higher than the
+  prismatic one so the board edges show.
+- Heat: the laminate takes the wrap's heat field and colours, and stops being metallic where it is scorched. At
+  heat 0 the hot material equals the plain laminate (same grain, no emission); the first hot frame differs from
+  the last cool one by 0.35 levels on average, which is the denoiser.
+- With boards, light linking as before, and two more things a pouch stack needs: the hot cell's own tabs and the
+  floor are kept out of the glow. The tabs stand in front of the neighbours' ends, and the neighbours' tabs mirror
+  the floor in front of the hot cell; an orange tab there reads as heat that got through. What is left on the
+  right neighbour's tabs is dark (they mirror the dark gap), not a glow.
+- A frame whose scene state equals an earlier frame's is copied, not rendered (the render is deterministic at a
+  fixed seed, so the copy is the same picture). The "without" clip has no boards, so its first 3 s are one frame.
+- 624x480, 20 samples, 222 frames each: 90 ("with") and 97 ("without") were rendered and the rest copied, about
+  9 s a frame alone and 17-20 s with both clips rendering at once. Encodes as before with the comparison's fades
+  (in 0-0.3 s, out 8.6-9.2 s): `compare-with` 134 KB MP4 / 98 KB WebM, `compare-without` 142 / 95 KB, the scrub
+  copies 816 and 769 KB (encoded from the frames, not from the MP4s), posters frame 150 and frame 200.
+- On the decoded files: first and last frames within 2 levels of the page colour. Sampled on the top of each cell,
+  with boards only the middle cell turns warm (3.75 s; its near end glows earlier); without, 3.71 / 5.42 / 7.0 s.
