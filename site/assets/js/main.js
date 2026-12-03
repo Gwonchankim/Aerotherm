@@ -11,15 +11,16 @@
   var LANG = /^ko\b/i.test(root.lang || '') ? 'ko' : 'en';
   var TEXT = {
     en: {
-      // [end of the stage in seconds of the comparison clips, title, what happens]
+      // [end of the stage in seconds of the comparison clips, title (may be empty), what happens,
+      //  the same without "left" and "right", for narrow screens that show one clip at a time]
       stages: [
-        [2.6, 'Boards go in', 'On the AeroTherm side a board goes between each pair of cells; the other side keeps empty gaps.'],
-        [3.0, 'Normal operation', 'All five cells are cool.'],
-        [3.5, 'Fault', 'The middle cell heats up.'],
-        [4.3, 'Venting', 'Heat and infrared rays leave the failing cell.'],
-        [4.7, 'Impact', 'Heat reaches the gaps on both sides.'],
-        [7.6, 'Spread or hold', 'Neighbors heat up, or stay cool behind the boards.'],
-        [8.6, 'Outcome', 'Full-module runaway, or the heat stays in one cell.'],
+        [2.6, '', 'The battery on the left has no AeroTherm™ between its cells; the one on the right has AeroTherm™ between them.',
+          'One battery has no AeroTherm™ between its cells; the other has AeroTherm™ between them.'],
+        [3.0, 'Normal operation', 'Under normal conditions both batteries work as they should.'],
+        [3.5, 'Fault', 'The middle cell goes into thermal runaway.'],
+        [4.7, 'Thermal propagation', 'Heat begins to propagate from the middle cell.'],
+        [7.6, 'Spread or hold', 'Without AeroTherm™ the heat passes on to the neighboring cells; with AeroTherm™ it does not.'],
+        [8.6, 'Outcome', 'Without AeroTherm™, thermal runaway reaches the whole module and a large fire follows; with AeroTherm™, the fire damage is kept to a minimum.'],
         [99, 'Reset', 'The sequence returns to the start.']
       ],
       stageMark: '.',
@@ -36,20 +37,20 @@
     },
     ko: {
       stages: [
-        [2.6, '보드 삽입', 'AeroTherm 쪽은 셀 사이마다 보드가 들어가고, 보드 없음 쪽은 틈이 비어 있습니다.'],
-        [3.0, '정상 작동', '다섯 개 셀이 모두 정상 온도입니다.'],
-        [3.5, '고장 발생', '가운데 셀이 가열됩니다.'],
-        [4.3, '벤팅', '고장 난 셀에서 열과 적외선이 방출됩니다.'],
-        [4.7, '도달', '열이 양쪽 셀 사이 틈에 도달합니다.'],
-        [7.6, '확산 또는 차단', '이웃 셀이 가열되거나, 보드 뒤에서 온도를 유지합니다.'],
-        [8.6, '결과', '모듈 전체가 열폭주에 이르거나, 열이 셀 하나에 머뭅니다.'],
+        [2.6, '', '왼쪽 배터리 셀 사이에는 AeroTherm™\u2060이 적용되지 않았고, 오른쪽 배터리 셀 사이에는 AeroTherm™\u2060이 적용되었습니다.',
+          '한쪽 배터리 셀 사이에는 AeroTherm™\u2060이 적용되지 않았고, 다른 쪽 배터리 셀 사이에는 AeroTherm™\u2060이 적용되었습니다.'],
+        [3.0, '정상 작동', '일반적인 상황에서는 두 배터리 모두 정상적으로 작동합니다.'],
+        [3.5, '고장 발생', '가운데 셀에서 열폭주가 발생합니다.'],
+        [4.7, '열전파', '가운데 셀로부터 열전파(Thermal Propagation)가 발생합니다.'],
+        [7.6, '확산 또는 차단', 'AeroTherm™\u2060이 적용되지 않는 배터리는 주위 셀로 열전이가 일어나지만 AeroTherm™\u2060이 적용된 배터리는 주위 셀로 열전이가 일어나지 않습니다.'],
+        [8.6, '결과', 'AeroTherm™\u2060이 적용되지 않는 배터리는 모듈 전체에 이른 열폭주로 인해 큰 화재가 발생하지만, AeroTherm™\u2060이 적용된 배터리는 화재 피해를 최소화하게 됩니다.'],
         [99, '처음으로', '처음 장면으로 돌아갑니다.']
       ],
       stageMark: ':',
       heroStages: [
-        [4.7, 'AeroTherm™이 셀 사이에 삽입됩니다.'],
+        [4.7, 'AeroTherm™\u2060이 셀 사이에 삽입됩니다.'],
         [5.9, '하나의 셀에서 열폭주 현상이 나타납니다.'],
-        [99, 'AeroTherm™의 단열효과로 인해 열전파가 일어나는 것을 막아줍니다.']
+        [99, 'AeroTherm™\u2060의 단열효과로 인해 열전파가 일어나는 것을 막아줍니다.']
       ],
       heroScrubLabel: '영상: 배터리 셀 다섯 개가 틈을 두고 서 있습니다. 페이지를 내리면 AeroTherm 보드 네 장이 위에서 하나씩 내려와 셀 사이에 끼워지고, 셀이 보드를 사이에 두고 모입니다. 이어서 가운데 셀이 열폭주로 주황색으로 달아오르고, 양옆 셀은 보드 뒤에서 파란색 그대로입니다.',
       heroPause: '영상 일시정지', heroPlay: '영상 재생',
@@ -71,6 +72,20 @@
    * ------------------------------------------------------------------ */
   var saveData = !!(navigator.connection && navigator.connection.saveData);
   var motionListeners = [];
+
+  /* "AeroTherm™" in a line this file writes on a light background becomes the word mark image, as in the pages'
+   * headings. Whatever follows it without a space (a Korean particle, a comma) stays on its line. The image has
+   * dark letters, so the lines on the navy hero keep the plain text. */
+  var SCRIPT = doc.currentScript || $('script[src*="assets/js/main.js"]');
+  var MARK = SCRIPT && SCRIPT.src
+    ? '<img class="wordmark" src="' + SCRIPT.src.replace(/js\/main\.js.*$/, 'img/aerotherm-tm.webp') + '" width="672" height="104" alt="AeroTherm™">'
+    : '';
+  function withMark(text) {
+    if (!MARK) return text;
+    return text.replace(/AeroTherm™\u2060?(\S*)/g, function (m, tail) {
+      return tail ? '<span class="nobr">' + MARK + tail + '</span>' : MARK;
+    });
+  }
 
   var STAGES = TEXT.stages;
   function stageAt(t) {
@@ -245,9 +260,33 @@
     var controls = $('.compare__controls', cmp);
     var scrub = $('[data-scrub]', cmp), stageOut = $('[data-stage]', cmp);
     var end = scrub ? parseFloat(scrub.max) : 8.6;   // the scrubber stops on the outcome, before the fade
-    var lastStage = null, raf = 0;
+    var lastStage = null, raf = 0, fitRaf = 0;
+    var narrow = window.matchMedia ? window.matchMedia('(max-width: 819.98px)') : null;   // one clip at a time: no left and right
 
     function each(fn) { videos.forEach(fn); }
+    function stageText(stage) { return narrow && narrow.matches && stage[3] ? stage[3] : stage[2]; }
+    function stageHtml(stage) { return (stage[1] ? '<b>' + stage[1] + TEXT.stageMark + '</b> ' : '') + withMark(stageText(stage)); }
+    function paint() {
+      if (!lastStage) return;
+      var text = stageText(lastStage).replace(/\u2060/g, '');
+      if (scrub) scrub.setAttribute('aria-valuetext', lastStage[1] ? lastStage[1] + ': ' + text : text);
+      if (stageOut) stageOut.innerHTML = stageHtml(lastStage);
+    }
+    // The stage line keeps the height of its longest text, so nothing around it moves as the stages change.
+    // The pinned scene reads the same height (--stage-h) to size the clips for the room that is left.
+    function reserveStage() {
+      if (!stageOut) return;
+      var h = 0;
+      stageOut.style.minHeight = '0';
+      STAGES.forEach(function (s) { stageOut.innerHTML = stageHtml(s); h = Math.max(h, stageOut.offsetHeight); });
+      stageOut.innerHTML = '';
+      stageOut.style.minHeight = h + 'px';
+      cmp.style.setProperty('--stage-h', h + 'px');
+      paint();
+    }
+    function refit() {
+      if (!fitRaf) fitRaf = window.requestAnimationFrame(function () { fitRaf = 0; reserveStage(); });
+    }
     function align() {
       var t = lead.currentTime;
       each(function (v) { if (v !== lead && Math.abs(v.currentTime - t) > 0.08) v.currentTime = t; });
@@ -259,21 +298,20 @@
         scrub.style.setProperty('--fill', (shown / end * 100).toFixed(2) + '%');
       }
       var stage = stageAt(t);
-      if (stage !== lastStage) {
-        lastStage = stage;
-        if (scrub) scrub.setAttribute('aria-valuetext', stage[1] + ': ' + stage[2]);
-        if (stageOut) stageOut.innerHTML = '<b>' + stage[1] + TEXT.stageMark + '</b> ' + stage[2];
-      }
+      if (stage !== lastStage) { lastStage = stage; paint(); }
     }
     function tick() {
       show(lead.currentTime);
       align();
       raf = lead.paused ? 0 : window.requestAnimationFrame(tick);
     }
+    window.addEventListener('resize', refit);
+    if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(refit);
     var scene = cmp.closest ? cmp.closest('[data-scene]') : null;
     if (scene && !reduced && !saveData && window.matchMedia && 'IntersectionObserver' in window &&
         window.matchMedia('(min-width: 900px) and (min-height: 620px)').matches) {
       initScene(scene, videos, show, end);
+      reserveStage();
       return;
     }
     var setLabel = function () {};
@@ -305,6 +343,7 @@
       });
     }
     show(0);
+    reserveStage();
   }
 
   /* Home page, wide screens, motion allowed: the comparison pins to the screen and the scroll position is the
@@ -425,6 +464,36 @@
     set();
   }
 
+  /* ------------------------------------------------------------------
+   * Applications, the five positions. From 1024 px the card shows one large still beside the list (styles.css,
+   * .scope--stage): the still of the position under the mouse, of the one clicked or tapped, or of the one that
+   * holds the keyboard focus. The items take the focus only at that width; below it every position shows its own
+   * still and nothing here does anything. Without JavaScript the first position's still stays.
+   * ------------------------------------------------------------------ */
+  function initScopeStage() {
+    var list = $('.scope--stage .scope__steps');
+    if (!list || !window.matchMedia) return;
+    var items = [].slice.call(list.children);
+    var wide = window.matchMedia('(min-width: 1024px)');
+    function select(item) {
+      if (!wide.matches) return;
+      items.forEach(function (li) { li.classList.toggle('is-active', li === item); });
+    }
+    items.forEach(function (li) {
+      li.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') select(li); });
+      li.addEventListener('click', function () { select(li); });
+      li.addEventListener('focus', function () { select(li); });
+    });
+    function sync() {
+      items.forEach(function (li) {
+        if (wide.matches) li.setAttribute('tabindex', '0'); else li.removeAttribute('tabindex');
+      });
+    }
+    sync();
+    if (wide.addEventListener) wide.addEventListener('change', sync);
+    else if (wide.addListener) wide.addListener(sync);
+  }
+
   /* Blocks that start below the first screen fade up once as they come into view. */
   function initReveal() {
     if (reduced || !('IntersectionObserver' in window)) return;
@@ -473,6 +542,7 @@
     initNav();
     initHeader();
     initVideos();
+    initScopeStage();
     initReveal();
   }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init);

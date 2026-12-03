@@ -33,6 +33,8 @@ const SHOTS = [
   { name: 'applications-ko-1440', page: 'ko/applications.html', w: 1440, h: 900 },
   { name: 'applications-en-1440', page: 'applications.html', w: 1440, h: 900 },
   { name: 'applications-ko-390', page: 'ko/applications.html', w: 390, h: 844 },
+  // The five positions with the third one chosen: the large picture has changed to the pack
+  { name: 'applications-ko-1440-stage', page: 'ko/applications.html', w: 1440, h: 900, scroll: 0, reduce: true, before: "(function () { var c = document.querySelector('.scope--stage'); scrollTo(0, c.getBoundingClientRect().top + scrollY - 110); c.querySelectorAll('.scope__steps > li')[2].click(); })()" },
   { name: 'resources-ko-1440', page: 'ko/resources.html', w: 1440, h: 900 },
   { name: 'company-ko-1440', page: 'ko/company.html', w: 1440, h: 900 },
   { name: 'datasheet-ko-900', page: 'ko/datasheet.html', w: 900, h: 1100 },

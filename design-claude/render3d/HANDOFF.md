@@ -176,3 +176,25 @@ photoreal pass and lay each one beside its 3D source. Reject any output where:
   copies 816 and 769 KB (encoded from the frames, not from the MP4s), posters frame 150 and frame 200.
 - On the decoded files: first and last frames within 2 levels of the page colour. Sampled on the top of each cell,
   with boards only the middle cell turns warm (3.75 s; its near end glows earlier); without, 3.71 / 5.42 / 7.0 s.
+
+## The five positions, as stills (December 2026: the owner asked for a showier first card on Applications)
+- `scene_scope.py cell | module | pack | rack | container | all`: five stills made as a set for the card "Five
+  places in a battery system". It imports `scene.py` and `scene_apps.py`, so the lights, the floor shadow and the
+  board material are theirs, and every still uses one camera direction (32 degrees round from the front, 24 degrees
+  up; only the distance and the lens change). In each, most boards are in place and one is on its way in.
+  - cell: `scene.py`'s prismatic cells, six of them (`S.N = 6`) with 12 mm gaps; three boards in, two coming down.
+  - module: three modules of twelve cells at 1:2.5 on a tray, with single terminals, busbars, a sensing harness,
+    ribbed end plates and straps. A 3 mm board stands in one gap and another hovers above the second gap. A trial
+    with that board only part-way down read as a tall board, so it is clear of the modules.
+  - pack: a navy tray with twelve modules at about 1:4 (3 x 4, cross members between the rows), white lining on
+    the floor and inside all four walls, and the cover turned up behind the tray, 100 degrees open and lifted
+    clear, so the lining on its inner face is the largest white area. At this size the modules have no lids,
+    terminals or bolts and are blue from above, or they would not stand out from the lining.
+  - rack: three racks of six drawer modules with a control unit on top; a sheet lies on each module and a panel
+    stands between the racks. One sheet and one panel are drawn part-way out to the front.
+  - container: `scene_apps.py`'s container with the last two wall panels still above their places.
+- The owner saw the module still on navy and on the page colour and chose the page colour.
+- 1920x1440 (4:3), 96 samples: 100 to 170 s a still. `post.py <raw>/<name>.png <light>/<name>.png` composites
+  each on the page colour; `design-claude/source/scope_renders.py <light>` writes
+  `site/assets/img/scope-<name>-3d-{360,720,1440}.webp` and stops if a still is not 4:3 or its corners are not the
+  page colour. Every subject stays inside 10 to 90 % of the frame, because `post.py` fades the outer 7 %.

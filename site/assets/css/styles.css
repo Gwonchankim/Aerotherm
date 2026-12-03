@@ -181,6 +181,7 @@ sub { font-size: 0.72em; line-height: 0; }
 /* The supplied "AeroTherm™" word mark set in a line of text (img/aerotherm-tm.webp). Its letters stand on the text's
    baseline: the image runs 2.9% of its height below them, where the round letters overshoot. */
 .wordmark { display: inline-block; width: auto; height: 0.85em; vertical-align: -0.025em; }
+.nobr { white-space: nowrap; }   /* the word mark and the comma after it stay on one line */
 .note { font-size: var(--fs-small); color: var(--color-text-secondary); }
 
 /* ---------- Buttons ---------- */
@@ -442,15 +443,12 @@ sub { font-size: 0.72em; line-height: 0; }
 }
 .compare__controls .btn { min-height: var(--control-h-s); min-width: 116px; justify-content: center; gap: var(--space-12); font-size: var(--fs-ui); }
 .compare__controls .btn svg { width: 16px; height: 16px; }
-.compare__stage { grid-column: 1 / -1; font-size: var(--fs-small); color: var(--color-text); min-height: 1.55em; }
+/* The stage line has a row of its own; the script gives it the height of its longest text (--stage-h on .compare). */
+.compare__stage { grid-column: 1 / -1; max-width: 62em; font-size: var(--fs-small); color: var(--color-text); min-height: 1.55em; text-wrap: pretty; }
 .compare__stage b { color: var(--color-navy); font-weight: 600; }
 .compare__still { display: none; margin-top: var(--space-24); }
 .reduced-motion .compare__still { display: block; }
 .compare__note { margin-top: var(--space-24); }
-@media (min-width: 820px) {
-  .compare__controls { grid-template-columns: auto minmax(0, 1fr) minmax(0, 22em); }
-  .compare__stage { grid-column: auto; }
-}
 
 /* Scrubber */
 .scrubber {
@@ -566,7 +564,7 @@ sub { font-size: 0.72em; line-height: 0; }
 
 /* ---------- Applications: the five positions ----------
    One card with the five places the board can go, from between the cells to the ESS container wall.
-   It is on the home page and on Applications. The figures are drawn by design-claude/source/application-figures.js. */
+   It is on the home page (crops of the application renders) and on Applications (a 3D still each, see below). */
 .scope { padding: var(--space-16); }
 .scope__title { padding: var(--space-8) var(--space-8) 0; font-size: var(--fs-card-title); line-height: 1.2; letter-spacing: 0; }
 .scope__steps { display: grid; gap: var(--space-12); }
@@ -576,7 +574,6 @@ sub { font-size: 0.72em; line-height: 0; }
   padding: var(--space-12); border: 1px solid var(--color-rule-soft); border-radius: var(--radius-s);
 }
 .scope__steps > li.is-core { border-color: var(--color-aerogel-edge); box-shadow: inset 0 3px 0 var(--color-blue); }
-.scope__fig svg { width: 100%; height: auto; }
 .scope__steps h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-12); font-size: var(--fs-item-title); line-height: 1.3; }
 .scope__steps p { margin-top: var(--space-4); font-size: var(--fs-small); color: var(--color-text-secondary); }
 @media (min-width: 640px) {
@@ -584,7 +581,6 @@ sub { font-size: 0.72em; line-height: 0; }
   .scope__title { padding: 0; }
   .scope__steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-16); }
   .scope__steps > li { grid-template-columns: minmax(0, 1fr); align-content: start; padding: var(--space-16); }
-  .scope__fig svg { max-width: 240px; margin-inline: auto; }
   .scope__steps p { margin-top: var(--space-8); }
 }
 /* Two columns: the core position takes the first row, and the four custom positions pair up under it. */
@@ -595,6 +591,47 @@ sub { font-size: 0.72em; line-height: 0; }
 @media (min-width: 1200px) {
   .scope__steps { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .scope__steps h3 { flex-direction: column; align-items: flex-start; gap: 2px; }
+}
+/* Applications: the same five positions with a 3D still each (design-claude/render3d/scene_scope.py), on the page
+   colour so the picture has no edge. Phones show a small still beside each text; from 640 px the still stands above
+   its text. From 1024 px one large still stands beside the list and shows the position that is selected: the first
+   one to begin with, then the one under the pointer, the one clicked, or the one holding the focus (main.js). */
+.scope--stage .scope__fig { overflow: hidden; border-radius: var(--radius-s); background: var(--color-bg); }
+.scope--stage .scope__fig img { border-radius: 0; }
+@media (max-width: 639.98px) {
+  .scope--stage .scope__steps > li { grid-template-columns: minmax(112px, 38%) minmax(0, 1fr); align-items: start; }
+}
+@media (min-width: 640px) and (max-width: 1023.98px) {
+  .scope--stage .scope__steps > li.is-core { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .scope--stage .scope__steps {
+    position: relative; grid-template-columns: minmax(0, 1fr); align-content: center; gap: var(--space-8);
+    min-height: 460px; padding-left: calc(58% + var(--space-24));
+  }
+  .scope--stage .scope__steps > li,
+  .scope--stage .scope__steps > li.is-core {
+    display: block; grid-column: auto; padding: var(--space-12) var(--space-16);
+    border-color: transparent; box-shadow: none; cursor: pointer;
+    transition: background-color 200ms var(--ease), border-color 200ms var(--ease);
+  }
+  .scope--stage .scope__steps > li:hover { background: var(--color-bg); }
+  .scope--stage .scope__steps > li.is-active {
+    background: var(--color-bg); border-color: var(--color-rule-soft); box-shadow: inset 3px 0 0 var(--color-blue);
+  }
+  .scope--stage .scope__steps h3 { flex-direction: row; align-items: baseline; gap: 0 var(--space-12); }
+  .scope--stage .scope__steps p { margin-top: var(--space-4); }
+  .scope--stage .scope__fig {
+    position: absolute; top: 0; bottom: 0; left: 0; width: 58%;
+    opacity: 0; visibility: hidden; transition: opacity 320ms var(--ease), visibility 0s linear 320ms;
+  }
+  .scope--stage .scope__fig img { width: 100%; height: 100%; object-fit: contain; }
+  .scope--stage .scope__steps > li.is-active .scope__fig { opacity: 1; visibility: visible; transition-delay: 0s; }
+}
+/* A narrower desktop: half and half, so the text column is not squeezed into a long list */
+@media (min-width: 1024px) and (max-width: 1199.98px) {
+  .scope--stage .scope__steps { padding-left: calc(50% + var(--space-24)); }
+  .scope--stage .scope__fig { width: 50%; }
 }
 
 /* ---------- Applications: what to tell us, and the two buttons ---------- */
@@ -626,8 +663,6 @@ sub { font-size: 0.72em; line-height: 0; }
 .app-card__body p { margin-top: var(--space-8); color: var(--color-text-secondary); }
 .app-card__body .icon { margin-top: -8px; }
 .applications .note { margin-top: var(--space-24); }
-/* Line figures (application-figures.js) share the 16:9 frame of the renders. */
-.app-card__img svg { width: 100%; height: auto; }
 .link { color: var(--color-blue-text); font-weight: 500; text-underline-offset: 3px; }
 /* A wide card: the picture on one side, what goes where on the other. */
 .app-card--wide { display: grid; gap: var(--space-8); }
@@ -932,7 +967,8 @@ html:lang(ko) .page-hero h1 { line-height: 1.24; }
 .scene.is-scroll .compare__controls .btn, .scene.is-scroll .scrubber { display: none; }
 .scene.is-scroll .card-grid {
   position: relative; order: 1; gap: var(--space-64);
-  width: 100%; max-width: calc((100vh - var(--header-h) - 340px) * 2.6 + 64px); margin-inline: auto;
+  /* What is left of the screen after the title, the labels and the stage line (as tall as its longest text) */
+  width: 100%; max-width: calc((100vh - var(--header-h) - 280px - var(--stage-h, 36px)) * 2.6 + 64px); margin-inline: auto;
 }
 /* The board between the two outcomes */
 .scene.is-scroll .card-grid::before {
