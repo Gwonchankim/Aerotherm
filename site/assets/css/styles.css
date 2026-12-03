@@ -178,9 +178,9 @@ sub { font-size: 0.72em; line-height: 0; }
 .section-head h2 { margin-top: var(--space-24); }
 .section-head .lead { margin-top: var(--space-16); }
 .lead { font-size: var(--fs-lead); line-height: 1.55; color: var(--color-text-secondary); max-width: 46em; }
-/* The supplied "Aerotherm™" word mark set in a line of text (img/aerotherm-tm.webp). Its letters stand on the text's
-   baseline: the image runs 1.6% of its height below them, where the round letters overshoot. */
-.wordmark { display: inline-block; width: auto; height: 0.84em; vertical-align: -0.014em; }
+/* The supplied "AeroTherm™" word mark set in a line of text (img/aerotherm-tm.webp). Its letters stand on the text's
+   baseline: the image runs 2.9% of its height below them, where the round letters overshoot. */
+.wordmark { display: inline-block; width: auto; height: 0.85em; vertical-align: -0.025em; }
 .note { font-size: var(--fs-small); color: var(--color-text-secondary); }
 
 /* ---------- Buttons ---------- */
