@@ -112,3 +112,36 @@ photoreal pass and lay each one beside its 3D source. Reject any output where:
 - The cells cast no shadow and no light into the gap, or a blue molecule beside the hot face reads dirty grey.
   `post.py --halo` keeps the glow off the hot pixels themselves; without it the hot molecules wash out to coral.
 - 480x368 (the panel column is only 152 px wide at 1440), 32 samples, 96 frames each; posters are frame 37.
+
+## Dark hero driven by scrolling, and the application clips (owner asked for both)
+- Rendered with Blender 5.3 on Windows from the command line; no add-on or connector was used:
+  `"C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b --factory-startup --python scene.py -- anim <dir> 1040 800 32 24`.
+  The scripts take their arguments after `--` (and still work under the `bpy` module, where they follow the script
+  name). `post.py` no longer needs numpy, only Pillow, takes folders, and `--bg RRGGBB` sets the background.
+- Hero: the same 216 frames as before (`frame_params`, unchanged), rendered again and composited on the navy
+  `102A43` (`post.py <raw> <dark> --bg 102A43`) for the home hero. The earlier `hero` clip, on the page colour, is
+  unchanged and now sits in the prismatic scenario card on Applications. Fades are added when encoding, to the
+  background colour: in 0-0.5 s, out 8.3-8.9 s.
+- `hero-dark-scrub.mp4` is frames 13-119 (0.5-4.9 s: cells alone, the four boards come down one by one, the cells
+  close up), H.264 with a keyframe every 3 frames and no B-frames, so a seek lands within a frame or two wherever
+  the scroll position asks. There is no WebM of it: one file keeps the seek behaviour the same in every browser.
+  The runaway is left out of the scrub: scrolling shows the board going in, and the looping clip and the comparison
+  further down show what it does. `hero-dark-start.webp` is frame 13, the still under the clip until it has loaded.
+- `scene_apps.py pouch-anim | container-anim` (and `pouch | container` for a still at a given moment): 624x480,
+  24 samples, 120 frames at 24 fps, the same lights, floor and board material as `scene.py`.
+  - pouch: eight pouch cells standing on edge on a cooling plate, tabs at the near end (aluminium and copper,
+    alternating from cell to cell). Seven 1 mm
+    sheets come down between them from 0.3 s, 0.28 s apart, 1.1 s each; the stack closes from 8.5 mm gaps to
+    4 mm over 3.2-4.0 s; the camera pushes in a little. The laminate is blue-grey, not silver, so the white
+    sheets read against it.
+  - container: a 20 ft container at 1:20, roof off, eight racks along the back wall. Walls are skin, panel and
+    liner; the near wall's skin is cut away over 70 % of its length and six panels come down against the liner
+    from 0.3 s, 0.42 s apart, 1.2 s each. Wall layers are several times thicker than to scale.
+  No heat is shown in either: they show where the board goes, not a test.
+- Render times on this machine (CPU, Cycles): hero about 16-25 s a frame, the application clips about 10 s.
+  Encodes as before (H.264 CRF 22, VP9 CRF 36 two-pass, bt709 tagged): `hero-dark` 610 KB MP4 / 358 KB WebM,
+  the scrub copy 869 KB, `app-pouch` 203 / 134 KB, `app-container` 144 / 87 KB. The application clips fade in over
+  0-0.4 s and out over 4.4-4.9 s, so the last two frames are plain page colour and the loop has no step.
+- Checked on the decoded files: first and last frames within 2 levels of the background colour (navy for the
+  hero, page colour for the application clips); the scrub copy's first frame matches `hero-dark-start.webp` and
+  frame 169 of the loop matches `hero-dark-poster.webp` (mean difference about 2 levels).

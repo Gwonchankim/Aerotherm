@@ -120,11 +120,17 @@ if (location.protocol !== 'file:') {
         <h2 id="custom-title">두께와 형상은 적용 위치에 맞춥니다</h2>
         <p class="lead">표준 보드를 바탕으로, 넣는 자리에 맞게 두께와 치수, 마감을 정합니다.</p>
       </div>
-      <div class="briefs briefs--4">
-        <div><h3>두께</h3><p><span class="ph ph--temp" data-token="thickness" title="임시 값">1.0~5.0 mm</span> 범위에서 적용 위치에 맞춰 정합니다. <span class="ph ph--temp" data-token="custom_shape" title="임시 값">각형 셀 사이에는 보드로, 파우치 셀 사이에는 얇은 시트로 공급합니다.</span></p></div>
-        <div><h3>치수와 형상</h3><p><span class="ph ph--temp" data-token="dimensions" title="임시 값">최대 300 × 150 mm이며, 셀 크기에 맞춰 재단합니다.</span> <span class="ph ph--temp" data-token="custom_shape" title="임시 값">단자와 벤트 자리의 따내기는 도면에 맞춥니다.</span></p></div>
-        <div><h3>표면 마감</h3><p><span class="ph ph--temp" data-token="custom_finish" title="임시 값">보드 그대로, 필름 봉지, 점착층 부착 중에서 조립 공정에 맞게 고릅니다.</span></p></div>
-        <div><h3>넓은 면적</h3><p><span class="ph ph--temp" data-token="wall_panel" title="임시 값">모듈 격벽, 팩 덮개, 컨테이너 벽체에는 보드를 이어 붙이거나 겹쳐 10~30 mm 두께의 패널로 구성합니다.</span></p></div>
+      <div class="custom__grid">
+        <figure class="custom__figure">
+          <img src="../assets/img/application-pouch-detail-render-1280.webp" srcset="../assets/img/application-pouch-detail-render-640.webp 640w, ../assets/img/application-pouch-detail-render-1280.webp 1280w" sizes="(min-width: 960px) min(520px, 38vw), calc(100vw - 48px)" width="1280" height="720" loading="lazy" decoding="async" alt="파우치 셀 가장자리를 가까이에서 본 렌더링: 파란색 셀 사이마다 얇고 흰 AeroTherm 시트가 끼워져 있고, 왼쪽에는 시트 한 장이 위로 올라와 있습니다. 오른쪽 끝 셀은 열폭주를 나타내는 주황색입니다.">
+          <figcaption class="fig-tag">파우치 셀 사이의 얇은 시트 (개념 렌더링)</figcaption>
+        </figure>
+        <div class="briefs">
+          <div><h3>두께</h3><p><span class="ph ph--temp" data-token="thickness" title="임시 값">1.0~5.0 mm</span> 범위에서 적용 위치에 맞춰 정합니다. <span class="ph ph--temp" data-token="custom_shape" title="임시 값">각형 셀 사이에는 보드로, 파우치 셀 사이에는 얇은 시트로 공급합니다.</span></p></div>
+          <div><h3>치수와 형상</h3><p><span class="ph ph--temp" data-token="dimensions" title="임시 값">최대 300 × 150 mm이며, 셀 크기에 맞춰 재단합니다.</span> <span class="ph ph--temp" data-token="custom_shape" title="임시 값">단자와 벤트 자리의 따내기는 도면에 맞춥니다.</span></p></div>
+          <div><h3>표면 마감</h3><p><span class="ph ph--temp" data-token="custom_finish" title="임시 값">보드 그대로, 필름 봉지, 점착층 부착 중에서 조립 공정에 맞게 고릅니다.</span></p></div>
+          <div><h3>넓은 면적</h3><p><span class="ph ph--temp" data-token="wall_panel" title="임시 값">모듈 격벽, 팩 덮개, 컨테이너 벽체에는 보드를 이어 붙이거나 겹쳐 10~30 mm 두께의 패널로 구성합니다.</span></p></div>
+        </div>
       </div>
       <a class="more" href="applications.html">적용 위치 보기<svg class="btn__arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
     </div>
@@ -187,27 +193,60 @@ if (location.protocol !== 'file:') {
     <div class="container">
       <div class="section-head">
         <h2 id="compare-title">마이크로포러스 단열 보드와 나란히 보기</h2>
-        <p class="lead">마이크로포러스 보드는 같은 나노 기공 실리카 계열로, 가장 가까운 소재군입니다. 오른쪽 열은 제조사 공개 데이터시트의 범위입니다.</p>
+        <p class="lead">마이크로포러스 보드는 같은 나노 기공 실리카 계열로, 가장 가까운 소재군입니다. 오른쪽 열은 제조사 세 곳이 공개한 값의 범위이며, 표 아래에 출처를 적었습니다.</p>
       </div>
       <div class="cmp">
         <table>
           <thead><tr><th scope="col">항목</th><th scope="col" class="is-ours">AeroTherm AT-1000</th><th scope="col">마이크로포러스 보드</th></tr></thead>
           <tbody>
-            <tr><th scope="row">상온 열전도율</th><td class="is-ours"><span class="ph ph--temp" data-token="compare" title="임시 값">0.020 W/m·K</span></td><td>0.021~0.024 W/m·K</td></tr>
-            <tr><th scope="row">800 °C 열전도율</th><td class="is-ours"><span class="ph ph--temp" data-token="compare" title="임시 값">0.045 W/m·K</span></td><td>0.038~0.050 W/m·K</td></tr>
-            <tr><th scope="row">밀도</th><td class="is-ours"><span class="ph ph--temp" data-token="compare" title="임시 값">250 kg/m³</span></td><td>350~450 kg/m³</td></tr>
-            <tr><th scope="row">최소 두께</th><td class="is-ours"><span class="ph ph--temp" data-token="compare" title="임시 값">1.0 mm</span></td><td>0.8 mm</td></tr>
-            <tr><th scope="row">난연 등급</th><td class="is-ours"><span class="ph ph--temp" data-token="compare" title="임시 값">UL 94 V-0 추진 예정</span></td><td>UL 94 V-0</td></tr>
+            <tr><th scope="row">상온 열전도율</th><td class="is-ours"><span class="ph ph--temp" data-token="compare" title="임시 값">0.020 W/m·K</span></td><td>0.020~0.025 W/m·K <sup>1, 2</sup></td></tr>
+            <tr><th scope="row">800 °C 열전도율</th><td class="is-ours"><span class="ph ph--temp" data-token="compare" title="임시 값">0.045 W/m·K</span></td><td>0.035~0.039 W/m·K <sup>2, 3</sup></td></tr>
+            <tr><th scope="row">밀도</th><td class="is-ours"><span class="ph ph--temp" data-token="compare" title="임시 값">250 kg/m³</span></td><td>350 kg/m³ <sup>1</sup></td></tr>
+            <tr><th scope="row">최소 두께</th><td class="is-ours"><span class="ph ph--temp" data-token="compare" title="임시 값">1.0 mm</span></td><td>0.8~1 mm <sup>1, 3</sup></td></tr>
+            <tr><th scope="row">난연 등급</th><td class="is-ours"><span class="ph ph--temp" data-token="compare" title="임시 값">UL 94 V-0 추진 예정</span></td><td>UL 94 V-0 <sup>1, 3</sup></td></tr>
           </tbody>
         </table>
       </div>
       <p class="note cmp__note">자료마다 시험 규격이 달라, 직접 비교하려면 두 소재를 같은 조건에서 측정해야 합니다.</p>
+      <div class="cmp__sources">
+        <p>출처 (2026년 12월 확인)</p>
+        <ol>
+          <li><a href="https://www.flamebor.com/Battery-insulation/battery-insulation" rel="noopener nofollow">Flamebor, 배터리 단열 시트(LBIS) 제품 페이지</a></li>
+          <li><a href="https://www.promat.com/en/industry/technologies/microporous-materials/" rel="noopener nofollow">Promat, 마이크로포러스 소재 기술 페이지</a></li>
+          <li><a href="https://unicorn-insulations.com/thermal-runaway-protection/" rel="noopener nofollow">Unicorn Insulations, 열폭주 방지 소재 페이지</a></li>
+        </ol>
+        <p>오른쪽 열의 값은 각 사가 공개한 표기 그대로이며, AeroTherm 값은 임시 값입니다.</p>
+      </div>
+      <a class="more" href="resources.html#faq">고온, 가루 날림, 압축에 관한 질문 보기<svg class="btn__arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="standards" aria-labelledby="standards-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="standards-title">관련 규격과 시험 현황</h2>
+        <p class="lead">소재 자체로 받는 시험과, 고객사가 팩·시스템 단위로 받는 시험을 나눠 적었습니다. 상태는 시험이 끝나는 대로 바꿉니다.</p>
+      </div>
+      <div class="cmp cmp--std">
+        <table role="table">
+          <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">규격</th><th scope="col" role="columnheader">다루는 내용</th><th scope="col" role="columnheader">대상</th><th scope="col" role="columnheader">상태</th></tr></thead>
+          <tbody role="rowgroup">
+            <tr role="row"><th scope="row" role="rowheader">UL 94</th><td role="cell">소재의 난연 등급(수직 연소 시험)</td><td role="cell">보드</td><td role="cell"><span class="ph ph--temp" data-token="standards_status" title="임시 값">계획</span></td></tr>
+            <tr role="row"><th scope="row" role="rowheader">ASTM C518 · C177</th><td role="cell">상온·고온 열전도율</td><td role="cell">보드</td><td role="cell"><span class="ph ph--temp" data-token="standards_status" title="임시 값">계획</span></td></tr>
+            <tr role="row"><th scope="row" role="rowheader">RoHS · REACH</th><td role="cell">유해 물질 제한</td><td role="cell">보드</td><td role="cell"><span class="ph ph--temp" data-token="standards_status" title="임시 값">계획</span></td></tr>
+            <tr role="row"><th scope="row" role="rowheader">UL 9540A</th><td role="cell">ESS의 열폭주 화재 전파 시험(셀·모듈·유닛·설치 단계)</td><td role="cell">고객사 시스템</td><td role="cell"><span class="ph ph--temp" data-token="standards_status" title="임시 값">시편·자료 지원</span></td></tr>
+            <tr role="row"><th scope="row" role="rowheader">IEC 62619</th><td role="cell">산업용·ESS 리튬 이차전지 안전(전파 시험 포함)</td><td role="cell">고객사 시스템</td><td role="cell"><span class="ph ph--temp" data-token="standards_status" title="임시 값">시편·자료 지원</span></td></tr>
+            <tr role="row"><th scope="row" role="rowheader">GB 38031 · UN GTR 20</th><td role="cell">EV 구동 배터리 안전(열확산 시험 포함)</td><td role="cell">고객사 팩</td><td role="cell"><span class="ph ph--temp" data-token="standards_status" title="임시 값">시편·자료 지원</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note cmp__note">UL 9540A, IEC 62619, GB 38031, UN GTR 20은 셀·팩·시스템 단위로 받는 시험이어서, 소재만으로 통과 여부를 말할 수 없습니다. 고객사 시험에 맞춘 시편과 자료를 제공합니다.</p>
     </div>
   </section>
 
   <nav class="next" aria-label="다음 페이지">
     <div class="container">
-      <a href="applications.html"><span>다음</span><strong>적용 분야와 보호 단계</strong><svg class="btn__arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
+      <a href="applications.html"><span>다음</span><strong>적용 분야: 셀 사이부터 컨테이너 벽체까지</strong><svg class="btn__arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
     </div>
   </nav>
 

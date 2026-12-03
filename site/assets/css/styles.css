@@ -804,15 +804,21 @@ h1, h2 { letter-spacing: -0.022em; }
 .section--flush { padding-top: 0; }
 
 /* Header: a translucent bar; its rule shows once the page has scrolled */
-.site-header { background: rgba(246, 249, 251, 0.86); -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px); }
+.site-header { background: rgba(246, 249, 251, 0.93); -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px); }
 .site-header__inner::after { left: 0; right: 0; opacity: 0; transition: opacity 200ms var(--ease); }
 .site-header.is-scrolled .site-header__inner::after, .no-js .site-header__inner::after { opacity: 1; }
 .site-nav a { font-size: var(--fs-ui); }
 .site-nav a[aria-current] { box-shadow: inset 0 -3px 0 var(--color-aerogel-edge); }
 .btn--header { min-height: 44px; min-width: 0; padding: 0 var(--space-16); }
 @media (min-width: 1024px) {
-  .site-nav ul { gap: var(--space-4) var(--space-32); }
+  .site-nav ul { flex-wrap: nowrap; gap: var(--space-4) var(--space-32); }
   .site-nav a { padding: var(--space-12) 0; }
+  .site-nav a, .btn--header { white-space: nowrap; }
+}
+/* From 1024 to 1199 px the five English links fit on one line only with tighter gaps */
+@media (min-width: 1024px) and (max-width: 1199.98px) {
+  .site-nav ul { column-gap: var(--space-16); }
+  .lang { margin-right: var(--space-8); }
 }
 @media (max-width: 1023.98px) {
   .js .site-nav { background: #fff; }
@@ -828,17 +834,38 @@ h1, h2 { letter-spacing: -0.022em; }
 .more .btn__arrow { transition: transform 200ms var(--ease); }
 .more:hover .btn__arrow { transform: translateX(4px); }
 
-/* ---------- Home hero: fills the first screen; the video runs toward the right edge ---------- */
-.hero--home { position: relative; padding-block: var(--space-32) var(--space-48); overflow: hidden; }
+/* ---------- Home hero: a navy first screen; the 3D clip runs toward the right edge ----------
+   By default the clip is a loop with a play/pause button. Where the script in <head> sets .scroll-hero on <html>
+   (a wide, tall screen with motion allowed), the hero pins under the header and scrolling moves the clip: the
+   boards come down between the cells. The clip's frames are composited on this navy; the mask fades the frame
+   edges, so a decoder that shows the navy a shade off leaves no visible rectangle. */
+.hero--home { padding-block: 0; background: var(--color-navy); color: var(--color-on-navy-2); }
+.hero__pin { position: relative; overflow: hidden; padding-block: var(--space-32) var(--space-48); }
 .hero--home .hero__inner { display: grid; gap: var(--space-32); }
-.hero--home h1 { font-size: var(--fs-display); line-height: 1.06; letter-spacing: -0.03em; max-width: 9em; }
+.hero--home h1 { font-size: var(--fs-display); line-height: 1.06; letter-spacing: -0.03em; max-width: 9em; color: var(--color-on-navy); }
 html:lang(ko) .hero--home h1 { line-height: 1.18; letter-spacing: -0.035em; max-width: 9.5em; }
-.hero--home .hero__lead { margin-top: var(--space-32); max-width: 24em; }
-.hero--home .hero__sub { max-width: 30em; }
+.hero--home .hero__lead { margin-top: var(--space-32); max-width: 24em; color: var(--color-on-navy); }
+.hero--home .hero__sub { max-width: 30em; color: var(--color-on-navy-2); }
+.hero--home .hero__sub strong { color: var(--color-on-navy); }
 .hero--home .hero__actions { margin-top: var(--space-32); }
-.hero__scroll { display: none; }
+.hero--home .btn--primary { background: #fff; border-color: #fff; color: var(--color-navy); }
+.hero--home .btn--primary:hover { background: #DCE8F0; border-color: #DCE8F0; }
+.hero--home .btn--outline { background: transparent; border-color: rgba(255, 255, 255, 0.55); color: #fff; }
+.hero--home .btn--outline:hover { background: rgba(255, 255, 255, 0.1); border-color: #fff; }
+.hero--home :focus-visible { outline-color: #fff; }
+.hero--home .prop, .hero--home .prop__video { background: none; }
+.hero--home .prop {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
+  mask-composite: intersect;
+}
+.hero--home .fig-tag { color: var(--color-on-navy-2); }
+.hero--home .icon-btn { border-color: rgba(255, 255, 255, 0.3); color: var(--color-on-navy-2); }
+.hero--home .icon-btn:hover { border-color: #fff; color: #fff; }
+.hero__stage, .hero__scroll { display: none; }
 @media (min-width: 960px) {
-  .hero--home { display: flex; align-items: center; min-height: calc(100vh - var(--header-h)); min-height: calc(100svh - var(--header-h)); padding-block: var(--space-48) var(--space-96); }
+  .hero__pin { display: flex; align-items: center; min-height: calc(100vh - var(--header-h)); min-height: calc(100svh - var(--header-h)); padding-block: var(--space-48) var(--space-96); }
   .hero--home .hero__inner { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0; align-items: center; }
   .hero--home .hero__text { position: relative; z-index: 1; max-width: none; }
   .hero--home h1 { width: max-content; }
@@ -847,9 +874,9 @@ html:lang(ko) .hero--home h1 { line-height: 1.18; letter-spacing: -0.035em; max-
   .hero__scroll {
     position: absolute; left: var(--margin); bottom: var(--space-32);
     display: inline-flex; align-items: center; gap: var(--space-8);
-    font-size: var(--fs-small); font-weight: 500; color: var(--color-text-secondary); text-decoration: none;
+    font-size: var(--fs-small); font-weight: 500; color: var(--color-on-navy-2); text-decoration: none;
   }
-  .hero__scroll:hover { color: var(--color-navy); }
+  .hero__scroll:hover { color: #fff; }
   .hero__scroll svg { width: 14px; height: 14px; }
 }
 @media (min-width: 1500px) {
@@ -857,6 +884,27 @@ html:lang(ko) .hero--home h1 { line-height: 1.18; letter-spacing: -0.035em; max-
 }
 @media (max-width: 959.98px) {
   .hero--home .hero__figure { margin-inline: calc(var(--margin) * -0.5); }
+}
+/* Pinned: the section is taller than the screen, and the pin stays under the header while it scrolls past.
+   The clip is hidden until its first frame is ready; until then the same frame shows as a still behind it. */
+.scroll-hero .hero--home { height: 250vh; }
+.scroll-hero .hero__pin {
+  position: sticky; top: var(--header-h); min-height: 0;
+  height: calc(100vh - var(--header-h)); height: calc(100svh - var(--header-h));
+  padding-block: var(--space-32) var(--space-64);
+}
+.scroll-hero .hero--home h1 { font-size: min(var(--fs-display), 8vh); }   /* the pin is one screen tall: on a short screen the headline gives way first */
+.scroll-hero .hero--home .hero__lead, .scroll-hero .hero--home .hero__actions { margin-top: var(--space-24); }
+.scroll-hero .hero--home .hero__figure { width: min(116%, calc((100vh - var(--header-h) - 190px) * 1.3)); }
+.scroll-hero .hero--home .prop { background: url("../img/hero-dark-start.webp") center / cover no-repeat; }
+.scroll-hero .hero--home .prop__video { opacity: 0; }
+.scroll-hero .hero--home .is-live .prop__video { opacity: 1; }
+.scroll-hero .hero__figure .icon-btn { display: none; }
+/* The step line always has a row of its own: sharing the tag's row when it was short made the figure jump */
+.scroll-hero .hero__stage { display: block; flex: 0 0 100%; font-size: var(--fs-small); color: var(--color-on-navy); }
+.scroll-hero .hero__figure figcaption::after {
+  content: ""; flex: 0 0 100%; height: 2px; margin-top: var(--space-4);
+  background: linear-gradient(90deg, #fff calc(var(--p, 0) * 100%), var(--color-on-navy-rule) 0);
 }
 
 /* ---------- Sub-page title block ---------- */
@@ -945,6 +993,58 @@ html:lang(ko) .page-hero h1 { line-height: 1.24; }
 .next strong { font-family: var(--font-heading); font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem); font-weight: 500; line-height: 1.2; letter-spacing: -0.015em; }
 .next .btn__arrow { width: 22px; height: 22px; margin-left: auto; align-self: center; transition: transform 200ms var(--ease); }
 .next a:hover .btn__arrow { transform: translateX(6px); }
+
+/* ---------- Renders on Applications, Home and Product ---------- */
+/* Applications, ESS: a second row of cards under the wide card. */
+.app-more { margin-top: var(--space-24); }
+/* Home: the five-position strip with small renders in place of the line figures. */
+.scope__fig img { width: 100%; height: auto; border-radius: 4px; }
+@media (max-width: 639.98px) { .scope--photo .scope__steps > li { grid-template-columns: 112px minmax(0, 1fr); } }
+/* Product, custom options: a close-up beside the four ruled blocks. */
+.custom__grid { display: grid; gap: var(--space-32) var(--gutter); }
+.custom__figure img { width: 100%; height: auto; border-radius: var(--radius-m); }
+.custom__figure figcaption { margin-top: var(--space-12); }
+.custom__grid .briefs { margin-top: 0; }
+@media (min-width: 960px) { .custom__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; } }
+
+/* ---------- Applications: scenario cards (hypothetical cases, each labelled as a scenario) ---------- */
+@media (min-width: 1100px) { .card-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-24) var(--gutter); } }
+.scenario__clip { margin-bottom: var(--space-24); }
+.scenario__clip .prop { border-radius: var(--radius-s); }
+.scenario__clip figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-8) var(--space-16); margin-top: var(--space-8); }
+.scenario h3 { margin-top: var(--space-8); }
+.scenario dl { margin-top: var(--space-24); }
+.scenario dl > div { display: grid; gap: var(--space-4); padding-block: var(--space-16); border-top: 1px solid var(--color-rule); }
+.scenario dl > div:last-child { padding-bottom: 0; }
+.scenario dt { font-size: var(--fs-small); font-weight: 500; color: var(--color-navy); }
+.scenario dd { margin: 0; color: var(--color-text-secondary); }
+
+/* ---------- Product: sources under the comparison table, and the standards table ---------- */
+.cmp sup { margin-left: 2px; font-size: 0.6875em; color: var(--color-text-secondary); }
+.cmp__sources { margin-top: var(--space-16); font-size: var(--fs-small); color: var(--color-text-secondary); }
+.cmp__sources ol { margin: var(--space-4) 0; padding-left: 1.4em; list-style: decimal; }
+.cmp__sources a { color: var(--color-blue-text); text-underline-offset: 3px; }
+.cmp--std table { min-width: 720px; }
+.cmp--std tbody th { font-weight: 500; color: var(--color-navy); white-space: nowrap; }
+.cmp--std td { color: var(--color-text); }
+.cmp--std td:nth-child(n+3) { white-space: nowrap; }
+/* Below 720 px each standard is a block: its name and status on one line, then what it covers and what is tested.
+   Before this the table scrolled sideways and the status column started off screen. The table's parts carry ARIA
+   roles in the markup, because a browser may drop table semantics once the rows are grids. */
+@media (max-width: 719.98px) {
+  .cmp--std table { min-width: 0; }
+  .cmp--std thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .cmp--std tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-4) var(--space-16); padding: var(--space-16); border-top: 1px solid var(--color-rule); }
+  .cmp--std tbody tr:first-child { border-top: 0; }
+  .cmp--std tbody th, .cmp--std td { display: block; padding: 0; border: 0; white-space: normal; }
+  .cmp--std td:nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
+  .cmp--std td:nth-child(3) { grid-column: 1 / -1; grid-row: 3; font-size: var(--fs-small); color: var(--color-text-secondary); }
+  .cmp--std td:nth-child(4) { grid-column: 2; grid-row: 1; text-align: right; }
+}
+
+/* ---------- Company: support blocks, three across; Resources: two links in one document row ---------- */
+@media (min-width: 1100px) { .briefs--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.doclist__links { display: flex; flex-wrap: wrap; gap: var(--space-8) var(--space-32); }
 
 /* ---------- Contact: a larger close ---------- */
 .contact h2 { font-size: var(--fs-h1); }

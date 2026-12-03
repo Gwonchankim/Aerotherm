@@ -119,11 +119,17 @@ if (location.protocol !== 'file:') {
         <h2 id="custom-title">Thickness and shape follow where the board goes</h2>
         <p class="lead">Starting from the standard board, thickness, size and finish are set for the position.</p>
       </div>
-      <div class="briefs briefs--4">
-        <div><h3>Thickness</h3><p><span class="ph ph--temp" data-token="thickness" title="Temporary value">1.0 to 5.0 mm</span>, chosen for the position. <span class="ph ph--temp" data-token="custom_shape" title="Temporary value">Supplied as a board for prismatic cells and as a thin sheet for pouch cells.</span></p></div>
-        <div><h3>Size and shape</h3><p><span class="ph ph--temp" data-token="dimensions" title="Temporary value">Up to 300 × 150 mm, cut to cell size.</span> <span class="ph ph--temp" data-token="custom_shape" title="Temporary value">Cut-outs for terminals and vents follow the drawing.</span></p></div>
-        <div><h3>Surface finish</h3><p><span class="ph ph--temp" data-token="custom_finish" title="Temporary value">Bare board, film-encapsulated, or with an adhesive layer, to suit the assembly process.</span></p></div>
-        <div><h3>Large areas</h3><p><span class="ph ph--temp" data-token="wall_panel" title="Temporary value">For module barriers, pack lids and container walls, boards are joined or layered into panels 10 to 30 mm thick.</span></p></div>
+      <div class="custom__grid">
+        <figure class="custom__figure">
+          <img src="assets/img/application-pouch-detail-render-1280.webp" srcset="assets/img/application-pouch-detail-render-640.webp 640w, assets/img/application-pouch-detail-render-1280.webp 1280w" sizes="(min-width: 960px) min(520px, 38vw), calc(100vw - 48px)" width="1280" height="720" loading="lazy" decoding="async" alt="Close-up render of the edges of pouch cells: a thin white AeroTherm sheet sits between each pair of blue cells, and one sheet stands proud on the left. The cell at the far right is orange, marking thermal runaway.">
+          <figcaption class="fig-tag">Thin sheets between pouch cells (concept render)</figcaption>
+        </figure>
+        <div class="briefs">
+          <div><h3>Thickness</h3><p><span class="ph ph--temp" data-token="thickness" title="Temporary value">1.0 to 5.0 mm</span>, chosen for the position. <span class="ph ph--temp" data-token="custom_shape" title="Temporary value">Supplied as a board for prismatic cells and as a thin sheet for pouch cells.</span></p></div>
+          <div><h3>Size and shape</h3><p><span class="ph ph--temp" data-token="dimensions" title="Temporary value">Up to 300 × 150 mm, cut to cell size.</span> <span class="ph ph--temp" data-token="custom_shape" title="Temporary value">Cut-outs for terminals and vents follow the drawing.</span></p></div>
+          <div><h3>Surface finish</h3><p><span class="ph ph--temp" data-token="custom_finish" title="Temporary value">Bare board, film-encapsulated, or with an adhesive layer, to suit the assembly process.</span></p></div>
+          <div><h3>Large areas</h3><p><span class="ph ph--temp" data-token="wall_panel" title="Temporary value">For module barriers, pack lids and container walls, boards are joined or layered into panels 10 to 30 mm thick.</span></p></div>
+        </div>
       </div>
       <a class="more" href="applications.html">See where it goes<svg class="btn__arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
     </div>
@@ -186,27 +192,60 @@ if (location.protocol !== 'file:') {
     <div class="container">
       <div class="section-head">
         <h2 id="compare-title">Next to microporous insulation boards</h2>
-        <p class="lead">Microporous boards are the closest material class: both are nano-porous silica. The right-hand column is the range in published supplier data sheets.</p>
+        <p class="lead">Microporous boards are the closest material class: both are nano-porous silica. The right-hand column is the range of values three suppliers publish; the sources are listed under the table.</p>
       </div>
       <div class="cmp">
         <table>
           <thead><tr><th scope="col">Property</th><th scope="col" class="is-ours">AeroTherm AT-1000</th><th scope="col">Microporous boards</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Thermal conductivity at room temperature</th><td class="is-ours"><span class="ph ph--temp" data-token="compare" title="Temporary value">0.020 W/m·K</span></td><td>0.021 to 0.024 W/m·K</td></tr>
-            <tr><th scope="row">Thermal conductivity at 800 °C</th><td class="is-ours"><span class="ph ph--temp" data-token="compare" title="Temporary value">0.045 W/m·K</span></td><td>0.038 to 0.050 W/m·K</td></tr>
-            <tr><th scope="row">Density</th><td class="is-ours"><span class="ph ph--temp" data-token="compare" title="Temporary value">250 kg/m³</span></td><td>350 to 450 kg/m³</td></tr>
-            <tr><th scope="row">Thinnest board</th><td class="is-ours"><span class="ph ph--temp" data-token="compare" title="Temporary value">1.0 mm</span></td><td>0.8 mm</td></tr>
-            <tr><th scope="row">Flammability</th><td class="is-ours"><span class="ph ph--temp" data-token="compare" title="Temporary value">UL 94 V-0 planned</span></td><td>UL 94 V-0</td></tr>
+            <tr><th scope="row">Thermal conductivity at room temperature</th><td class="is-ours"><span class="ph ph--temp" data-token="compare" title="Temporary value">0.020 W/m·K</span></td><td>0.020 to 0.025 W/m·K <sup>1, 2</sup></td></tr>
+            <tr><th scope="row">Thermal conductivity at 800 °C</th><td class="is-ours"><span class="ph ph--temp" data-token="compare" title="Temporary value">0.045 W/m·K</span></td><td>0.035 to 0.039 W/m·K <sup>2, 3</sup></td></tr>
+            <tr><th scope="row">Density</th><td class="is-ours"><span class="ph ph--temp" data-token="compare" title="Temporary value">250 kg/m³</span></td><td>350 kg/m³ <sup>1</sup></td></tr>
+            <tr><th scope="row">Thinnest board</th><td class="is-ours"><span class="ph ph--temp" data-token="compare" title="Temporary value">1.0 mm</span></td><td>0.8 to 1 mm <sup>1, 3</sup></td></tr>
+            <tr><th scope="row">Flammability</th><td class="is-ours"><span class="ph ph--temp" data-token="compare" title="Temporary value">UL 94 V-0 planned</span></td><td>UL 94 V-0 <sup>1, 3</sup></td></tr>
           </tbody>
         </table>
       </div>
       <p class="note cmp__note">The test standards differ between sources, so a direct comparison needs both materials measured under the same conditions.</p>
+      <div class="cmp__sources">
+        <p>Sources (checked December 2026)</p>
+        <ol>
+          <li><a href="https://www.flamebor.com/Battery-insulation/battery-insulation" rel="noopener nofollow">Flamebor, battery insulation sheet (LBIS), product page</a></li>
+          <li><a href="https://www.promat.com/en/industry/technologies/microporous-materials/" rel="noopener nofollow">Promat, microporous materials, technology page</a></li>
+          <li><a href="https://unicorn-insulations.com/thermal-runaway-protection/" rel="noopener nofollow">Unicorn Insulations, thermal runaway protection page</a></li>
+        </ol>
+        <p>The values in the right-hand column are as each supplier publishes them; the AeroTherm values are temporary.</p>
+      </div>
+      <a class="more" href="resources.html#faq">Questions on high temperature, dust and compression<svg class="btn__arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="standards" aria-labelledby="standards-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="standards-title">Related standards and test status</h2>
+        <p class="lead">Tests on the material itself are listed apart from the pack- and system-level tests our customers run. The status changes as each test is finished.</p>
+      </div>
+      <div class="cmp cmp--std">
+        <table role="table">
+          <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Standard</th><th scope="col" role="columnheader">What it covers</th><th scope="col" role="columnheader">Applies to</th><th scope="col" role="columnheader">Status</th></tr></thead>
+          <tbody role="rowgroup">
+            <tr role="row"><th scope="row" role="rowheader">UL 94</th><td role="cell">Flammability class of the material (vertical burning test)</td><td role="cell">Board</td><td role="cell"><span class="ph ph--temp" data-token="standards_status" title="Temporary value">Planned</span></td></tr>
+            <tr role="row"><th scope="row" role="rowheader">ASTM C518 · C177</th><td role="cell">Thermal conductivity at room and high temperature</td><td role="cell">Board</td><td role="cell"><span class="ph ph--temp" data-token="standards_status" title="Temporary value">Planned</span></td></tr>
+            <tr role="row"><th scope="row" role="rowheader">RoHS · REACH</th><td role="cell">Restricted substances</td><td role="cell">Board</td><td role="cell"><span class="ph ph--temp" data-token="standards_status" title="Temporary value">Planned</span></td></tr>
+            <tr role="row"><th scope="row" role="rowheader">UL 9540A</th><td role="cell">Thermal runaway fire propagation in energy storage systems (cell, module, unit and installation levels)</td><td role="cell">Customer’s system</td><td role="cell"><span class="ph ph--temp" data-token="standards_status" title="Temporary value">Samples and data supplied</span></td></tr>
+            <tr role="row"><th scope="row" role="rowheader">IEC 62619</th><td role="cell">Safety of industrial and ESS lithium batteries, including a propagation test</td><td role="cell">Customer’s system</td><td role="cell"><span class="ph ph--temp" data-token="standards_status" title="Temporary value">Samples and data supplied</span></td></tr>
+            <tr role="row"><th scope="row" role="rowheader">GB 38031 · UN GTR No. 20</th><td role="cell">Safety of EV traction batteries, including a thermal propagation test</td><td role="cell">Customer’s pack</td><td role="cell"><span class="ph ph--temp" data-token="standards_status" title="Temporary value">Samples and data supplied</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note cmp__note">UL 9540A, IEC 62619, GB 38031 and UN GTR No. 20 are tests on a cell, pack or system, so a material alone cannot be said to pass them. We supply samples and data to fit the customer’s test.</p>
     </div>
   </section>
 
   <nav class="next" aria-label="Next page">
     <div class="container">
-      <a href="applications.html"><span>Next</span><strong>Applications and protection levels</strong><svg class="btn__arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
+      <a href="applications.html"><span>Next</span><strong>Applications: from between the cells to the container wall</strong><svg class="btn__arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
     </div>
   </nav>
 

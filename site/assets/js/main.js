@@ -1,4 +1,4 @@
-/* AeroTherm site behavior: how-it-works videos, the scroll-driven comparison on the home page, mobile menu, header rule, entrances, landing on #links. */
+/* AeroTherm site behavior: how-it-works videos, the scroll-driven hero and comparison on the home page, mobile menu, header rule, entrances, landing on #links. */
 (function () {
   'use strict';
 
@@ -23,6 +23,14 @@
         [99, 'Reset', 'The sequence returns to the start.']
       ],
       stageMark: '.',
+      // [end of the stage in seconds of the hero's scroll-driven clip, what the line under it says]
+      heroStages: [
+        [0.12, 'Scroll, and the boards come down between the cells'],
+        [2.75, 'Four AeroTherm boards come down between the cells, one by one'],
+        [4.2, 'The cells close up with a board between each pair'],
+        [99, 'One board between every pair of cells']
+      ],
+      heroScrubLabel: 'Video: five battery cells stand with gaps between them. As the page scrolls, four AeroTherm boards come down one by one into the gaps, and the cells close up around them.',
       heroPause: 'Pause video', heroPlay: 'Play video',
       pause: 'Pause', play: 'Play',
       menuOpen: 'Open menu', menuClose: 'Close menu'
@@ -39,6 +47,13 @@
         [99, '처음으로', '처음 장면으로 돌아갑니다.']
       ],
       stageMark: ':',
+      heroStages: [
+        [0.12, '스크롤하면 보드가 셀 사이로 내려옵니다'],
+        [2.75, 'AeroTherm 보드 네 장이 셀 사이로 하나씩 내려옵니다'],
+        [4.2, '셀이 보드를 사이에 두고 모입니다'],
+        [99, '셀 사이마다 보드가 한 장씩 들어갔습니다']
+      ],
+      heroScrubLabel: '영상: 배터리 셀 다섯 개가 틈을 두고 서 있습니다. 페이지를 내리면 AeroTherm 보드 네 장이 위에서 하나씩 내려와 셀 사이에 끼워지고, 셀이 보드를 사이에 두고 모입니다.',
       heroPause: '영상 일시정지', heroPlay: '영상 재생',
       pause: '일시정지', play: '재생',
       menuOpen: '메뉴 열기', menuClose: '메뉴 닫기'
@@ -117,11 +132,98 @@
     return function (on) { if (label) label.textContent = on ? labels[0] : labels[1]; };
   }
 
-  // Hero: one looping video with its own play/pause button.
+  // Hero: pinned and driven by scrolling where the script in <head> set .scroll-hero and the pinned layout fits
+  // the screen; otherwise one looping video with its own play/pause button.
   function initHeroVideo() {
     var fig = $('[data-hero-video]'), video = fig && $('video', fig);
     if (!video) return;
-    // The clip opens on the bare page colour and fades the cells in over its first half second, so a fresh start
+    if (root.classList.contains('scroll-hero')) {
+      var hero = fig.closest ? fig.closest('.hero') : null, pin = hero && $('.hero__pin', hero);
+      if (pin && video.getAttribute('data-scrub-src') && heroFits(pin)) { initHeroScroll(hero, pin, fig, video); return; }
+      root.classList.remove('scroll-hero');
+    }
+    initHeroLoop(fig, video);
+  }
+
+  // The pinned hero is one screen tall and clips what does not fit, so it is used only where its content fits.
+  function heroFits(pin) {
+    var inner = $('.hero__inner', pin), cs = window.getComputedStyle(pin);
+    return !!inner && inner.offsetHeight <= pin.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) + 1;
+  }
+
+  /* Hero on a wide, tall screen with motion allowed: the scroll position is the clock of a clip that shows only
+   * the boards coming down and the cells closing up (a keyframe every third frame, so seeking is quick). The clip
+   * replaces the loop's sources, and stays hidden until its first frame is ready; the same frame is the still
+   * behind it. If the window is resized so the pinned layout no longer fits, or reduced motion is turned on,
+   * the hero goes back to the loop. */
+  function initHeroScroll(hero, pin, fig, video) {
+    var sources = $$('source', video), poster = video.getAttribute('poster'), label = video.getAttribute('aria-label');
+    var stageOut = $('[data-hero-stage]', fig), lastStage = null;
+    var fitQuery = window.matchMedia('(min-width: 960px) and (min-height: 680px)');
+    var live = true, visible = false, raf = 0, cur = 0;
+    sources.forEach(function (s) { video.removeChild(s); });
+    video.removeAttribute('poster');
+    video.setAttribute('aria-label', TEXT.heroScrubLabel);
+    video.loop = false;
+    video.src = video.getAttribute('data-scrub-src');
+    video.setAttribute('preload', 'auto');
+    video.load();
+    video.pause();
+
+    function end() { return video.duration > 0.2 ? video.duration - 0.05 : 0; }
+    function target() {
+      var r = hero.getBoundingClientRect(), span = r.height - pin.offsetHeight;
+      var p = span > 0 ? (pin.getBoundingClientRect().top - r.top) / span : 0;
+      return Math.max(0, Math.min(1, (p - 0.02) / 0.88)) * end();   // a short rest on the bare cells, a hold on the closed module
+    }
+    function frame() {
+      raf = 0;
+      if (!live) return;
+      var t = target(), total = end(), busy = false;
+      cur += (t - cur) * 0.2;
+      if (Math.abs(t - cur) < 0.004) cur = t;
+      hero.style.setProperty('--p', total ? (cur / total).toFixed(4) : '0');
+      if (video.readyState >= 1) {
+        if (video.seeking) busy = true;
+        else if (Math.abs(video.currentTime - cur) > 0.02) { video.currentTime = cur; busy = true; }
+      }
+      var stage = TEXT.heroStages[0];
+      for (var i = 0; i < TEXT.heroStages.length; i++) { stage = TEXT.heroStages[i]; if (cur < stage[0]) break; }
+      if (stageOut && stage !== lastStage) { lastStage = stage; stageOut.textContent = stage[1]; }
+      if (visible && (busy || cur !== t)) kick();
+    }
+    function kick() { if (live && !raf) raf = window.requestAnimationFrame(frame); }
+    function leave() {
+      if (!live) return;
+      live = false;
+      root.classList.remove('scroll-hero');
+      fig.classList.remove('is-live');
+      hero.style.removeProperty('--p');
+      if (stageOut) stageOut.textContent = '';
+      video.removeAttribute('src');
+      sources.forEach(function (s) { video.appendChild(s); });
+      if (poster) video.setAttribute('poster', poster);
+      if (label) video.setAttribute('aria-label', label);
+      video.loop = true;
+      video.setAttribute('preload', 'none');
+      video.load();
+      initHeroLoop(fig, video);
+    }
+    video.addEventListener('loadedmetadata', kick);
+    video.addEventListener('loadeddata', function () { if (live) fig.classList.add('is-live'); kick(); });
+    video.addEventListener('seeked', kick);
+    watchVisible(hero, function (on) { visible = on; if (on) kick(); });
+    window.addEventListener('scroll', function () { if (visible) kick(); }, { passive: true });
+    window.addEventListener('resize', function () {
+      if (!live) return;
+      if (!fitQuery.matches || !heroFits(pin)) leave(); else kick();
+    });
+    motionListeners.push(function () { if (reduced) leave(); });
+    kick();
+  }
+
+  function initHeroLoop(fig, video) {
+    // The clip opens on the bare navy and fades the cells in over its first half second, so a fresh start
     // would swap the poster for an empty frame. Each time the clip is loaded it starts at 0.5 s; the loops after
     // that play in full.
     video.addEventListener('loadedmetadata', function () {
@@ -257,10 +359,25 @@
     });
   }
 
+  // Scenario cards on Applications: one loop each, with its own play/pause button.
+  function initClipVideos() {
+    $$('[data-clip]').forEach(function (fig) {
+      var video = $('video', fig);
+      if (!video) return;
+      var setLabel = function () {};
+      var player = makePlayer({ videos: [video], el: fig, onState: function (on) {
+        fig.classList.toggle('is-paused', !on); setLabel(on);
+      } });
+      setLabel = bindButton($('[data-toggle]', fig), player, [TEXT.heroPause, TEXT.heroPlay]);
+      setLabel(player.wanted);
+    });
+  }
+
   function initVideos() {
     initHeroVideo();
     initCompareVideos();
     initPanelVideos();
+    initClipVideos();
     if (motionQuery) {
       var onMotionChange = function (e) {
         reduced = e.matches;

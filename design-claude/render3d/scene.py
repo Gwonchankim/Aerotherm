@@ -18,7 +18,8 @@ Board: matte white sheet, no film (the film in the product photos is packaging),
 import bpy, math, sys, time
 from mathutils import Vector
 
-ARGS = sys.argv[1:]
+# With the bpy module the arguments follow the script name; under `blender -b --python scene.py -- ...` they follow `--`.
+ARGS = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
 SHOT, OUT, W, H, SPP = ARGS[0], ARGS[1], int(ARGS[2]), int(ARGS[3]), int(ARGS[4])
 
 
