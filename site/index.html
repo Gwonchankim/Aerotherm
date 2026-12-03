@@ -110,15 +110,15 @@ if (location.protocol !== 'file:') {
               <svg class="i-play" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true" focusable="false"><path d="M2.5 1.2v9.6a.6.6 0 0 0 .9.5l8-4.8a.6.6 0 0 0 0-1l-8-4.8a.6.6 0 0 0-.9.5z"/></svg>
               <span data-toggle-label>Pause</span><span class="visually-hidden"> both videos</span>
             </button>
-            <input class="scrubber" type="range" min="0" max="6.3" step="0.05" value="0" aria-label="Position in the event, both videos" data-scrub>
+            <input class="scrubber" type="range" min="0" max="8.6" step="0.05" value="0" aria-label="Position in the event, both videos" data-scrub>
             <p class="compare__stage" data-stage aria-hidden="true"></p>
           </div>
           <div class="card-grid card-grid--2">
             <article class="card compare__card" data-side="without">
               <h3>No board</h3>
               <div class="prop" data-variant="without">
-                <video class="prop__video" width="640" height="492" muted loop playsinline preload="none" poster="assets/img/compare-without-poster.webp" aria-label="How it works, without a board: five battery cells stand with empty gaps between them. The middle cell goes into thermal runaway, the heat spreads to its neighbors and then to the outer cells, and all five cells end up glowing hot.">
-                  <source src="assets/video/compare-without-scrub.mp4" type="video/mp4">
+                <video class="prop__video" width="624" height="480" muted loop playsinline preload="none" poster="assets/img/compare-without-poster.webp" aria-label="How it works, without a board: five battery cells stand with empty gaps between them. The middle cell goes into thermal runaway, the heat spreads to its neighbors and then to the outer cells, and all five cells end up glowing hot.">
+                  <source src="assets/video/compare-without.mp4" type="video/mp4">
                 </video>
               </div>
               <p>Without a board, heat spreads from cell to cell</p>
@@ -126,8 +126,8 @@ if (location.protocol !== 'file:') {
             <article class="card compare__card" data-side="with">
               <h3>With AeroTherm</h3>
               <div class="prop" data-variant="with">
-                <video class="prop__video" width="640" height="492" muted loop playsinline preload="none" poster="assets/img/compare-with-poster.webp" aria-label="How it works, with AeroTherm: the same five cells with an AeroTherm board between each pair. The middle cell goes into thermal runaway, but the heat stops at the boards on both sides and the neighboring cells stay blue.">
-                  <source src="assets/video/compare-with-scrub.mp4" type="video/mp4">
+                <video class="prop__video" width="624" height="480" muted loop playsinline preload="none" poster="assets/img/compare-with-poster.webp" aria-label="How it works, with AeroTherm: four AeroTherm boards drop one by one into the gaps between the same five cells. The middle cell goes into thermal runaway, but the heat stops at the boards on both sides and the neighboring cells stay blue.">
+                  <source src="assets/video/compare-with.mp4" type="video/mp4">
                 </video>
               </div>
               <p>The board is designed to cut the heat passed to neighboring cells</p>
@@ -172,7 +172,7 @@ if (location.protocol !== 'file:') {
           <div class="principle__fig rad-compare">
             <figure class="rad-compare__col">
               <h4>Without radiant-heat blocking</h4>
-              <video class="rad-video" width="640" height="440" muted loop playsinline preload="none" poster="assets/img/radiation-without-poster.webp" aria-label="Video: infrared waves from the hot cell on the left pass straight through a board without radiant-heat blocking and reach the neighboring cell on the right. Rising convection shimmer stops at the board.">
+              <video class="rad-video" width="640" height="448" muted loop playsinline preload="none" poster="assets/img/radiation-without-poster.webp" aria-label="Video: infrared waves from the hot cell on the left pass straight through a board without radiant-heat blocking and reach the neighboring cell on the right. Rising convection shimmer stops at the board.">
                 <source src="assets/video/radiation-without.webm" type="video/webm">
                 <source src="assets/video/radiation-without.mp4" type="video/mp4">
               </video>
@@ -180,7 +180,7 @@ if (location.protocol !== 'file:') {
             </figure>
             <figure class="rad-compare__col">
               <h4>With radiant-heat blocking</h4>
-              <video class="rad-video" width="640" height="440" muted loop playsinline preload="none" poster="assets/img/radiation-with-poster.webp" aria-label="Video: the same infrared waves enter a board with radiant-heat blocking. Particles in the board scatter them, sending some back toward the source and absorbing the rest, so only a faint trace reaches the neighboring cell. Rising convection shimmer stops at the board.">
+              <video class="rad-video" width="640" height="448" muted loop playsinline preload="none" poster="assets/img/radiation-with-poster.webp" aria-label="Video: the same infrared waves enter a board with radiant-heat blocking. Particles in the board scatter them, sending some back toward the source and absorbing the rest, so only a faint trace reaches the neighboring cell. Rising convection shimmer stops at the board.">
                 <source src="assets/video/radiation-with.webm" type="video/webm">
                 <source src="assets/video/radiation-with.mp4" type="video/mp4">
               </video>

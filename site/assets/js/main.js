@@ -13,12 +13,13 @@
     en: {
       // [end of the stage in seconds of the comparison clips, title, what happens]
       stages: [
-        [0.8, 'Normal operation', 'All five cells are cool.'],
-        [1.3, 'Fault', 'The middle cell heats up.'],
-        [2.1, 'Venting', 'Heat and infrared rays leave the failing cell.'],
-        [2.5, 'Impact', 'Heat reaches the gaps on both sides.'],
-        [5.4, 'Spread or hold', 'Neighbors heat up, or stay cool behind the boards.'],
-        [6.3, 'Outcome', 'Full-module runaway, or the heat stays in one cell.'],
+        [2.6, 'Boards go in', 'On the AeroTherm side a board goes between each pair of cells; the other side keeps empty gaps.'],
+        [3.0, 'Normal operation', 'All five cells are cool.'],
+        [3.5, 'Fault', 'The middle cell heats up.'],
+        [4.3, 'Venting', 'Heat and infrared rays leave the failing cell.'],
+        [4.7, 'Impact', 'Heat reaches the gaps on both sides.'],
+        [7.6, 'Spread or hold', 'Neighbors heat up, or stay cool behind the boards.'],
+        [8.6, 'Outcome', 'Full-module runaway, or the heat stays in one cell.'],
         [99, 'Reset', 'The sequence returns to the start.']
       ],
       stageMark: '.',
@@ -28,12 +29,13 @@
     },
     ko: {
       stages: [
-        [0.8, '정상 작동', '다섯 개 셀이 모두 정상 온도입니다.'],
-        [1.3, '고장 발생', '가운데 셀이 가열됩니다.'],
-        [2.1, '벤팅', '고장 난 셀에서 열과 적외선이 방출됩니다.'],
-        [2.5, '도달', '열이 양쪽 셀 사이 틈에 도달합니다.'],
-        [5.4, '확산 또는 차단', '이웃 셀이 가열되거나, 보드 뒤에서 온도를 유지합니다.'],
-        [6.3, '결과', '모듈 전체가 열폭주에 이르거나, 열이 셀 하나에 머뭅니다.'],
+        [2.6, '보드 삽입', 'AeroTherm 쪽은 셀 사이마다 보드가 들어가고, 보드 없음 쪽은 틈이 비어 있습니다.'],
+        [3.0, '정상 작동', '다섯 개 셀이 모두 정상 온도입니다.'],
+        [3.5, '고장 발생', '가운데 셀이 가열됩니다.'],
+        [4.3, '벤팅', '고장 난 셀에서 열과 적외선이 방출됩니다.'],
+        [4.7, '도달', '열이 양쪽 셀 사이 틈에 도달합니다.'],
+        [7.6, '확산 또는 차단', '이웃 셀이 가열되거나, 보드 뒤에서 온도를 유지합니다.'],
+        [8.6, '결과', '모듈 전체가 열폭주에 이르거나, 열이 셀 하나에 머뭅니다.'],
         [99, '처음으로', '처음 장면으로 돌아갑니다.']
       ],
       stageMark: ':',
@@ -135,7 +137,7 @@
     var lead = $('[data-variant="with"] video', cmp) || videos[0];
     var controls = $('.compare__controls', cmp);
     var scrub = $('[data-scrub]', cmp), stageOut = $('[data-stage]', cmp);
-    var end = scrub ? parseFloat(scrub.max) : 6.3;   // the scrubber stops on the outcome, before the fade
+    var end = scrub ? parseFloat(scrub.max) : 8.6;   // the scrubber stops on the outcome, before the fade
     var lastStage = null, raf = 0;
 
     function each(fn) { videos.forEach(fn); }
@@ -234,17 +236,19 @@
     window.addEventListener('resize', function () { if (visible) kick(); });
   }
 
-  // Radiation panel: two short seamless loops with no shared clock, one play/pause button for both.
+  // Radiation and Knudsen panels: two short seamless loops each, with no shared clock, one play/pause button per panel.
   function initPanelVideos() {
-    var panel = $('.rad-compare'), videos = panel ? $$('.rad-video', panel) : [];
-    if (!videos.length) return;
-    var btn = $('[data-rad-toggle]', panel);
-    var setLabel = function () {};
-    var player = makePlayer({ videos: videos, el: panel, onState: function (on) {
-      if (btn) btn.classList.toggle('is-paused', !on); setLabel(on);
-    } });
-    setLabel = bindButton(btn, player, [TEXT.heroPause, TEXT.heroPlay]);
-    setLabel(player.wanted);
+    $$('.rad-compare').forEach(function (panel) {
+      var videos = $$('.rad-video', panel);
+      if (!videos.length) return;
+      var btn = $('[data-rad-toggle]', panel);
+      var setLabel = function () {};
+      var player = makePlayer({ videos: videos, el: panel, onState: function (on) {
+        if (btn) btn.classList.toggle('is-paused', !on); setLabel(on);
+      } });
+      setLabel = bindButton(btn, player, [TEXT.heroPause, TEXT.heroPlay]);
+      setLabel(player.wanted);
+    });
   }
 
   function initVideos() {

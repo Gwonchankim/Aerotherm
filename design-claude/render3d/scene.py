@@ -7,8 +7,9 @@ Stills:     python3 scene.py <shot> <out.png> <width> <height> <samples>
 Animation:  python3 scene.py anim <out_dir> <width> <height> <samples> <fps> [first_frame last_frame]
             writes <out_dir>/f0001.png ... (transparent PNGs; run post.py on each, then encode)
 Comparison: python3 scene.py compare-with|compare-without <out_dir> <width> <height> <samples> <fps> [first last]
-            the same fixed camera and clock for both clips: with boards the heat stops at the middle cell,
-            without them it reaches the neighbours and then the outer cells
+            the same fixed camera and clock for both clips: the boards drop in first (the other clip keeps empty
+            gaps), then with boards the heat stops at the middle cell, without them it reaches the neighbours and then
+            the outer cells
 
 Cell dimensions are plausible, not product data: 26.5 x 148 x 98 mm.
 Board: matte white sheet, no film (the film in the product photos is packaging), 1.2 mm thick
@@ -415,16 +416,25 @@ def frame_params(t):
                 lens=lerp(a['lens'], b['lens'], u), exposure=lerp(a['exposure'], b['exposure'], u))
 
 # ---------- comparison: same camera and clock, with and without boards ----------
-CMP_DURATION = 7.0               # 2.1-6.3 s holds the outcome; the encode fades 6.3-6.9 s to the page colour
+CMP_DURATION = 9.25              # 8.6 s ends the outcome hold; the encode fades 8.6-9.2 s to the page colour
+CMP_GAP = 0.009                  # a little wider than the hero's end state, so the boards read in the small cards
+CMP_DROP = 0.30
+CMP_CAM = dict(cam=(-0.26, -0.62, 0.58), target=(0.002, 0.0, 0.046), lens=100, exposure=0.1)
 
 def compare_params(t, variant):
+    """Same camera and clock for both clips. 0.4-2.6 s: with boards, the four boards drop in one by one (the other clip
+    keeps its gaps empty); 3.0-4.3 s: the middle cell runs away; without boards the neighbours follow 4.7-6.0 s and the
+    outer cells 6.3-7.6 s; the outcome holds to 8.6 s."""
     heats = [0.0] * N
-    heats[N // 2] = ss((t - 0.8) / 1.3)                            # 0.8-2.1 s: the middle cell runs away
-    if variant == 'without':                                       # no boards: the neighbours follow, then the outer cells
-        heats[1] = heats[3] = ss((t - 2.5) / 1.3)
-        heats[0] = heats[4] = ss((t - 4.1) / 1.3)
-    e = ANIM_END
-    return dict(gap=DIAGRAM_GAP, lifts=[0.0] * (N - 1), heat=max(heats), heats=heats, boards=(variant == 'with'),
+    heats[N // 2] = ss((t - 3.0) / 1.3)
+    if variant == 'without':
+        heats[1] = heats[3] = ss((t - 4.7) / 1.3)
+        heats[0] = heats[4] = ss((t - 6.3) / 1.3)
+    land = [ease_out((t - (0.4 + 0.28 * j)) / 1.5) for j in range(N - 1)]      # slower and closer, so 2-3 boards are in view together
+    lifts = [CMP_DROP * (1 - v) for v in land]
+    tilts = [(1 if j % 2 else -1) * math.radians(10) * (1 - v) ** 2 for j, v in enumerate(land)]
+    e = CMP_CAM
+    return dict(gap=CMP_GAP, lifts=lifts, tilts=tilts, heat=max(heats), heats=heats, boards=(variant == 'with'),
                 module=False, key=KEY, cam=e['cam'], target=e['target'], lens=e['lens'], exposure=e['exposure'])
 
 if __name__ == '__main__':
