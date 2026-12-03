@@ -1,4 +1,4 @@
-/* AeroTherm homepage behavior: how-it-works videos, mobile menu, section highlight, landing on #links. */
+/* AeroTherm site behavior: how-it-works videos, the scroll-driven comparison on the home page, mobile menu, header rule, entrances, landing on #links. */
 (function () {
   'use strict';
 
@@ -161,6 +161,12 @@
       align();
       raf = lead.paused ? 0 : window.requestAnimationFrame(tick);
     }
+    var scene = cmp.closest ? cmp.closest('[data-scene]') : null;
+    if (scene && !reduced && !saveData && window.matchMedia && 'IntersectionObserver' in window &&
+        window.matchMedia('(min-width: 900px) and (min-height: 620px)').matches) {
+      initScene(scene, videos, show, end);
+      return;
+    }
     var setLabel = function () {};
     var player = makePlayer({ videos: videos, el: cmp, afterPlay: align, onState: function (on) {
       if (controls) controls.classList.toggle('is-paused', !on); setLabel(on);
@@ -190,6 +196,42 @@
       });
     }
     show(0);
+  }
+
+  /* Home page, wide screens, motion allowed: the comparison pins to the screen and the scroll position is the
+   * clock. Both clips are paused and moved to the same moment, eased toward the scroll target so it reads as
+   * film, not as steps. The clips used here have a keyframe every third frame, so seeking is quick. */
+  function initScene(scene, videos, show, end) {
+    scene.classList.add('is-scroll');
+    var visible = false, armed = false, raf = 0, cur = 0;
+    videos.forEach(function (v) { v.loop = false; v.pause(); });
+    function target() {
+      var r = scene.getBoundingClientRect(), span = r.height - window.innerHeight;
+      var p = span > 0 ? -r.top / span : 0;
+      return Math.max(0, Math.min(1, (p - 0.04) / 0.88)) * end;   // a short rest at the start, a hold on the outcome
+    }
+    function frame() {
+      raf = 0;
+      var t = target(), busy = false;
+      cur += (t - cur) * 0.2;
+      if (Math.abs(t - cur) < 0.004) cur = t;
+      scene.style.setProperty('--p', (cur / end).toFixed(4));
+      videos.forEach(function (v) {
+        if (v.readyState < 1) return;
+        if (v.seeking) { busy = true; return; }
+        if (Math.abs(v.currentTime - cur) > 0.02) { v.currentTime = cur; busy = true; }
+      });
+      show(cur);
+      if (visible && (busy || cur !== t)) kick();
+    }
+    function kick() { if (!raf) raf = window.requestAnimationFrame(frame); }
+    watchVisible(scene, function (on) {
+      visible = on;
+      if (on && !armed) { armed = true; videos.forEach(function (v) { loadVideo(v); v.addEventListener('loadedmetadata', kick); }); }
+      if (on) kick();
+    });
+    window.addEventListener('scroll', function () { if (visible) kick(); }, { passive: true });
+    window.addEventListener('resize', function () { if (visible) kick(); });
   }
 
   // Radiation panel: two short seamless loops with no shared clock, one play/pause button for both.
@@ -241,30 +283,39 @@
       if (toggle.getAttribute('aria-expanded') === 'true' && !e.target.closest('.site-header')) setOpen(false);
     });
     if (window.matchMedia) {
-      var wide = window.matchMedia('(min-width: 1200px)');
+      var wide = window.matchMedia('(min-width: 1024px)');
       var onWide = function (e) { if (e.matches) setOpen(false); };
       if (wide.addEventListener) wide.addEventListener('change', onWide);
       else if (wide.addListener) wide.addListener(onWide);
     }
   }
 
-  /* Marks the nav link of the section currently in view. */
-  function initSectionHighlight() {
-    if (!('IntersectionObserver' in window)) return;
-    var links = {};
-    $$('#site-nav a[href^="#"]').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        Object.keys(links).forEach(function (id) {
-          if (id === entry.target.id) links[id].setAttribute('aria-current', 'true');
-          else links[id].removeAttribute('aria-current');
-        });
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    Object.keys(links).forEach(function (id) { var s = doc.getElementById(id); if (s) io.observe(s); });
+  /* The header's bottom rule appears once the page has scrolled. */
+  function initHeader() {
+    var header = $('.site-header');
+    if (!header) return;
+    var set = function () { header.classList.toggle('is-scrolled', window.pageYOffset > 8); };
+    window.addEventListener('scroll', set, { passive: true });
+    set();
   }
 
+  /* Blocks that start below the first screen fade up once as they come into view. */
+  function initReveal() {
+    if (reduced || !('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting && entry.boundingClientRect.top > 0) return;
+        entry.target.classList.add('is-in');
+        io.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    $$('.section-head, .card, .spec, .cmp, .figures__grid > div, .briefs > div, .doclist li, .facts > div, .rd-item, .faq details')
+      .forEach(function (el) {
+        if (el.closest('.scene') || el.getBoundingClientRect().top < window.innerHeight) return;
+        el.classList.add('reveal');
+        io.observe(el);
+      });
+  }
 
   /* ------------------------------------------------------------------
    * Opening a link such as #technology: the browser scrolls before the web fonts
@@ -294,8 +345,9 @@
   function init() {
     settleHashTarget();
     initNav();
-    initSectionHighlight();
+    initHeader();
     initVideos();
+    initReveal();
   }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init);
   else init();

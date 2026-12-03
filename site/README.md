@@ -1,23 +1,38 @@
 # AeroTherm homepage
 
-A static single page in two languages: `index.html` (English) and `ko/index.html` (Korean), sharing `assets/` (CSS, JavaScript, fonts, images). No framework and no build step. Open either file from disk or serve the folder from any static server. Pushing changes under `site/` to the default branch publishes them to GitHub Pages (`.github/workflows/pages.yml`).
+A static site in two languages: six pages in English (`*.html`) and the same six in Korean (`ko/*.html`), sharing `assets/` (CSS, JavaScript, fonts, images). No framework and no build step. Open any file from disk or serve the folder from any static server. Pushing changes under `site/` to the default branch publishes them to GitHub Pages (`.github/workflows/pages.yml`).
 
 ```text
 site/
-├── index.html                English page
-├── ko/index.html             Korean page (same structure, translated text)
+├── index.html                home: full-height hero, the scroll-driven comparison scene, key figures, short technology and applications previews
+├── technology.html           the three ways the board limits heat
+├── product.html              specification, test data (#evidence), comparison with microporous boards (#compare)
+├── applications.html         cell, module and pack levels; EV and ESS
+├── resources.html            test documents (#documents), FAQ (#faq), news (#news)
+├── company.html              about (#about), R&D (#rd)
+├── ko/                       the same six pages in Korean
 ├── assets/
 │   ├── css/styles.css        design tokens (custom properties) and all styles
-│   ├── js/main.js            video playback and controls, menu, landing on #links, EN/KO interface text
+│   ├── js/main.js            video playback and controls, the home scroll scene, menu, header, fade-in, EN/KO interface text
 │   ├── fonts/                Manrope and Inter (WOFF2), Pretendard for Hangul, with their OFL licenses
 │   ├── img/                  logo and favicon (SVG), WebP illustrations, the product still, the video posters
 │   └── video/                hero and comparison videos (WebM and MP4), rendered in design-claude/render3d
 └── review/                   screenshots of the built pages
 ```
 
+Every page ends with the same contact section (`#contact`), so the header button "Contact us" works on all of them.
+
+### Header and footer
+
+The header and footer of all twelve pages come from one file, `design-claude/source/site-chrome.js`. To change the menu, the contact address or the footer, edit that file and run `node design-claude/source/site-chrome.js` from the repository root. It rewrites the blocks between the `<!-- chrome:header:… -->` and `<!-- chrome:footer:… -->` markers in each page. Do not edit those blocks by hand; the next run overwrites them.
+
+### The scroll scene on the home page
+
+On screens at least 900 px wide and 620 px tall, the "One fault, two outcomes" section stays in place while the visitor scrolls, and the scroll position plays both comparison videos together. It uses `assets/video/compare-with-scrub.mp4` and `compare-without-scrub.mp4`, copies encoded with a keyframe every 3 frames so they can be stepped smoothly (`ffmpeg -i IN -c:v libx264 -preset slow -crf 23 -g 3 -bf 0 -pix_fmt yuv420p -movflags +faststart OUT`). If the comparison videos are rendered again, make these two copies again. On smaller screens, with reduced motion, or with data saving on, the section is the ordinary player with its own controls.
+
 ## Temporary values that need real AeroTherm data
 
-Every fact that AeroTherm has not yet supplied is filled with a **temporary value**, made up so the layout can be judged with realistic content. None of them is a measurement or a confirmed fact. Each one is wrapped in `<span class="ph ph--temp" data-token="…">` and shows a dotted underline on the page; search `index.html` and `ko/index.html` for `ph--temp` to find them all. Replace each with the real value and remove the `ph ph--temp` classes, or remove the item, before the page is published as fact.
+Every fact that AeroTherm has not yet supplied is filled with a **temporary value**, made up so the layout can be judged with realistic content. None of them is a measurement or a confirmed fact. Each one is wrapped in `<span class="ph ph--temp" data-token="…">` and shows a dotted underline on the page; search the HTML files for `ph--temp` to find them all (`grep -rn "ph--temp" site --include=*.html`). The four large numbers in the navy band on the home page (token `figure`) repeat values from the product page and must change with them. Replace each with the real value and remove the `ph ph--temp` classes, or remove the item, before the page is published as fact.
 
 | Token (`data-token`) | Where | Temporary value | What is needed |
 | --- | --- | --- | --- |
@@ -47,7 +62,7 @@ These sections were added for the redesign and are filled with temporary values 
 | `compare` | Comparison table, AeroTherm column | Measured AeroTherm values |
 | `faq` | FAQ, the answers on sizes and on testing | Confirmed sizes and tests |
 
-- **The chart lines are temporary too.** The AeroTherm series and the "board without radiant-heat blocking" series are made up; only the still-air line is real (textbook values at atmospheric pressure). The data sits at the top of `design-claude/source/evidence-charts.js`. Put the measured points there and run `node design-claude/source/evidence-charts.js` from the repository root: it redraws the three charts and their value tables in both pages, between the `<!-- chart:… -->` markers.
+- **The chart lines are temporary too.** The AeroTherm series and the "board without radiant-heat blocking" series are made up; only the still-air line is real (textbook values at atmospheric pressure). The data sits at the top of `design-claude/source/evidence-charts.js`. Put the measured points there and run `node design-claude/source/evidence-charts.js` from the repository root: it redraws the three charts and their value tables in `product.html` and `ko/product.html`, between the `<!-- chart:… -->` markers.
 - **The microporous column of the comparison table is real**, taken from published supplier data sheets read in December 2026: 0.021 to 0.024 W/m·K at room temperature, 0.038 to 0.050 W/m·K at 800 °C, 350 to 450 kg/m³, boards from 0.8 mm, UL 94 V-0 (Unicorn Insulations TT 1000 classic LB data sheet v3; Promat microporous materials page). Check them again before publishing. With the temporary AeroTherm values the table shows AeroTherm ahead on room-temperature conductivity and density only; whether the table belongs on the page depends on the real measurements.
 - The three protection levels in Applications (between cells, between modules, pack enclosure) are a general description, not data.
 

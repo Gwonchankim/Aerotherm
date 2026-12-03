@@ -28,107 +28,142 @@ if (location.protocol !== 'file:') {
 <link rel="stylesheet" href="assets/css/styles.css">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 </head>
-<body id="top">
-<a class="skip-link" href="#main">Skip to main content</a>
+<body id="top" class="page page--home">
+<!-- chrome:header:start -->
+<a class="skip-link" href="#main">Skip to content</a>
 
 <header class="site-header">
   <div class="container site-header__inner">
-    <a class="logo" href="#top" aria-label="AeroTherm, back to top"><img src="assets/img/logo.svg" width="204" height="44" alt="AeroTherm"></a>
+    <a class="logo" href="index.html" aria-label="AeroTherm, home"><img src="assets/img/logo.svg" width="204" height="44" alt="AeroTherm"></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
       <span class="nav-toggle__bars" aria-hidden="true"></span>
       <span class="visually-hidden">Open menu</span>
     </button>
-    <nav class="site-nav" id="site-nav" aria-label="Primary">
+    <nav class="site-nav" id="site-nav" aria-label="Main menu">
       <ul>
-        <li><a href="#about">About</a></li>
-        <li><a href="#technology">Technology</a></li>
-        <li><a href="#product">Product</a></li>
-        <li><a href="#evidence">Test data</a></li>
-        <li><a href="#applications">Applications</a></li>
-        <li><a href="#rd">R&amp;D</a></li>
-        <li><a href="#news">News</a></li>
-        <li><a href="#faq">FAQ</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="technology.html">Technology</a></li>
+        <li><a href="product.html">Product</a></li>
+        <li><a href="applications.html">Applications</a></li>
+        <li><a href="resources.html">Resources</a></li>
+        <li><a href="company.html">Company</a></li>
       </ul>
     </nav>
     <div class="lang" role="group" aria-label="Language">
-      <a href="ko/index.html" lang="ko" hreflang="ko" aria-label="한국어 (Korean)">KO</a>
+      <a href="ko/index.html" lang="ko" hreflang="ko" aria-label="한국어">KO</a>
       <span aria-hidden="true">/</span>
-      <a href="index.html" hreflang="en" aria-current="true" aria-label="English, current language">EN</a>
+      <a href="index.html" lang="en" hreflang="en" aria-current="true" aria-label="English, current language">EN</a>
     </div>
     <a class="btn btn--primary btn--header" href="#contact">Contact us</a>
   </div>
 </header>
+<!-- chrome:header:end -->
 
 <main id="main">
 
   <!-- ============ Hero ============ -->
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="container">
-      <h1 id="hero-title">Thermal runaway should stop at one cell</h1>
-      <div class="hero__grid">
-        <div class="hero__text">
-          <p class="hero__lead">A nano-silica aerogel board that goes between the cells of EV and ESS batteries.</p>
-          <p class="hero__sub">It also <strong>cuts radiant heat</strong>, which rises sharply at high temperatures, and is designed to keep thermal runaway in one cell from spreading to its neighbors.</p>
-          <div class="hero__actions">
-            <a class="btn btn--primary" href="#technology">Explore our technology</a>
-            <a class="btn btn--outline" href="https://docs.google.com/forms/d/e/1FAIpQLSeGKNxUqhjmuk2pWLAJkYr2NK5TtNXbAftReMm5hgQ-tCoKkw/viewform" target="_blank" rel="noopener">Request a sample<span class="visually-hidden"> (opens a Google Form in a new tab)</span>
-              <svg class="btn__arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 10L10 4M5 4h5v5"/></svg>
-            </a>
-          </div>
+  <section class="hero hero--home" aria-labelledby="hero-title">
+    <div class="container hero__inner">
+      <div class="hero__text">
+        <h1 id="hero-title">Thermal runaway should stop at one cell</h1>
+        <p class="hero__lead">A nano-silica aerogel board that goes between the cells of EV and ESS batteries.</p>
+        <p class="hero__sub">It also <strong>cuts radiant heat</strong>, which rises sharply at high temperatures, and is designed to keep thermal runaway in one cell from spreading to its neighbors.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="technology.html">Explore our technology</a>
+          <a class="btn btn--outline" href="https://docs.google.com/forms/d/e/1FAIpQLSeGKNxUqhjmuk2pWLAJkYr2NK5TtNXbAftReMm5hgQ-tCoKkw/viewform" target="_blank" rel="noopener">Request a sample<span class="visually-hidden"> (opens a Google Form in a new tab)</span>
+            <svg class="btn__arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 10L10 4M5 4h5v5"/></svg>
+          </a>
         </div>
-        <figure class="hero__figure" data-hero-video>
-          <div class="prop" data-variant="with">
-            <video class="prop__video" width="1040" height="800" muted loop playsinline preload="none" poster="assets/img/hero-poster.webp" aria-label="Video: four AeroTherm boards drop one by one into the gaps between five battery cells, and the cells close up on them. The middle cell goes into thermal runaway and glows hot, but the heat stops at the boards on both sides and the neighboring cells stay blue.">
-              <source src="assets/video/hero.webm" type="video/webm">
-              <source src="assets/video/hero.mp4" type="video/mp4">
-            </video>
+      </div>
+      <figure class="hero__figure" data-hero-video>
+        <div class="prop" data-variant="with">
+          <video class="prop__video" width="1040" height="800" muted loop playsinline preload="none" poster="assets/img/hero-poster.webp" aria-label="Video: four AeroTherm boards drop one by one into the gaps between five battery cells, and the cells close up on them. The middle cell goes into thermal runaway and glows hot, but the heat stops at the boards on both sides and the neighboring cells stay blue.">
+            <source src="assets/video/hero.webm" type="video/webm">
+            <source src="assets/video/hero.mp4" type="video/mp4">
+          </video>
+        </div>
+        <figcaption>
+          <span class="fig-tag">How it works (illustration)</span>
+          <button class="icon-btn" type="button" data-toggle>
+            <svg class="i-pause" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true" focusable="false"><rect x="1.5" y="1" width="3" height="10" rx="1"/><rect x="7.5" y="1" width="3" height="10" rx="1"/></svg>
+            <svg class="i-play" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true" focusable="false"><path d="M2.5 1.2v9.6a.6.6 0 0 0 .9.5l8-4.8a.6.6 0 0 0 0-1l-8-4.8a.6.6 0 0 0-.9.5z"/></svg>
+            <span data-toggle-label>Pause video</span>
+          </button>
+        </figcaption>
+      </figure>
+    </div>
+    <a class="hero__scroll" href="#scene">Scroll to see how it works<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 2v10M3 8l4 4 4-4"/></svg></a>
+  </section>
+
+  <!-- ============ One fault, two outcomes (pinned and driven by scrolling on wide screens) ============ -->
+  <section class="scene" id="scene" data-scene aria-labelledby="scene-title">
+    <div class="scene__pin">
+      <div class="container">
+        <div class="compare" id="comparison" data-compare>
+          <div class="compare__head">
+            <h2 id="scene-title">One fault, two outcomes</h2>
+            <p class="fig-tag">How it works: an illustration, not test data</p>
           </div>
-          <figcaption>
-            <span class="fig-tag">How it works (illustration)</span>
-            <button class="icon-btn" type="button" data-toggle>
+          <div class="compare__switch" role="group" aria-label="Choose view"><button type="button" data-show="without" aria-pressed="false">No board</button><button type="button" data-show="with" aria-pressed="true">With AeroTherm</button></div>
+          <div class="compare__controls" role="group" aria-label="Video controls">
+            <button class="btn btn--outline" type="button" data-toggle>
               <svg class="i-pause" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true" focusable="false"><rect x="1.5" y="1" width="3" height="10" rx="1"/><rect x="7.5" y="1" width="3" height="10" rx="1"/></svg>
               <svg class="i-play" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true" focusable="false"><path d="M2.5 1.2v9.6a.6.6 0 0 0 .9.5l8-4.8a.6.6 0 0 0 0-1l-8-4.8a.6.6 0 0 0-.9.5z"/></svg>
-              <span data-toggle-label>Pause video</span>
+              <span data-toggle-label>Pause</span><span class="visually-hidden"> both videos</span>
             </button>
-          </figcaption>
-        </figure>
+            <input class="scrubber" type="range" min="0" max="6.3" step="0.05" value="0" aria-label="Position in the event, both videos" data-scrub>
+            <p class="compare__stage" data-stage aria-hidden="true"></p>
+          </div>
+          <div class="card-grid card-grid--2">
+            <article class="card compare__card" data-side="without">
+              <h3>No board</h3>
+              <div class="prop" data-variant="without">
+                <video class="prop__video" width="640" height="492" muted loop playsinline preload="none" poster="assets/img/compare-without-poster.webp" aria-label="How it works, without a board: five battery cells stand with empty gaps between them. The middle cell goes into thermal runaway, the heat spreads to its neighbors and then to the outer cells, and all five cells end up glowing hot.">
+                  <source src="assets/video/compare-without-scrub.mp4" type="video/mp4">
+                </video>
+              </div>
+              <p>Without a board, heat spreads from cell to cell</p>
+            </article>
+            <article class="card compare__card" data-side="with">
+              <h3>With AeroTherm</h3>
+              <div class="prop" data-variant="with">
+                <video class="prop__video" width="640" height="492" muted loop playsinline preload="none" poster="assets/img/compare-with-poster.webp" aria-label="How it works, with AeroTherm: the same five cells with an AeroTherm board between each pair. The middle cell goes into thermal runaway, but the heat stops at the boards on both sides and the neighboring cells stay blue.">
+                  <source src="assets/video/compare-with-scrub.mp4" type="video/mp4">
+                </video>
+              </div>
+              <p>The board is designed to cut the heat passed to neighboring cells</p>
+            </article>
+          </div>
+          <p class="compare__still note">Reduced motion is on, so the videos start as still frames. Press Play to watch them.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ About ============ -->
-  <section class="section" id="about" aria-labelledby="about-title">
+  <!-- ============ Key figures ============ -->
+  <section class="figures" aria-labelledby="figures-title">
     <div class="container">
-      <div class="about__grid">
-        <div>
-          <h2 id="about-title">We make materials that stop heat between battery cells</h2>
-        </div>
-        <div class="about__body">
-          <p>AeroTherm is a materials company that researches and develops nano-silica boards made with aerogel.</p>
-          <p>Our first product is an insulation board that goes between the cells of EV and ESS batteries, designed so that when one cell goes into thermal runaway, its heat does not spread to the cells beside it. Stopping propagation between cells also slows its spread to the module and ESS container level.</p>
-        </div>
+      <div class="figures__head">
+        <h2 id="figures-title">AT-1000 in numbers</h2>
+        <p class="tag">Temporary data, to be replaced with measured values</p>
       </div>
-
-      <dl class="facts">
-        <div><dt>Founded</dt><dd><time datetime="2026-10">October 2026</time></dd></div>
-        <div><dt>Location</dt><dd>Pyeongtaek, Gyeonggi-do, Korea</dd></div>
-        <div><dt>Applications</dt><dd>EV battery packs, ESS</dd></div>
+      <dl class="figures__grid">
+        <div><dt>Thermal conductivity at room temperature, 25 °C</dt><dd><span class="ph ph--temp" data-token="figure" title="Temporary value"><b>0.020</b> <span>W/m·K</span></span></dd></div>
+        <div><dt>Thermal conductivity at 800 °C</dt><dd><span class="ph ph--temp" data-token="figure" title="Temporary value"><b>0.045</b> <span>W/m·K</span></span></dd></div>
+        <div><dt>Cold face after 10 minutes on a 600 °C hot plate, 2 mm board</dt><dd><span class="ph ph--temp" data-token="figure" title="Temporary value"><b>180</b> <span>°C</span></span></dd></div>
+        <div><dt>Density</dt><dd><span class="ph ph--temp" data-token="figure" title="Temporary value"><b>250</b> <span>kg/m³</span></span></dd></div>
       </dl>
+      <a class="more" href="product.html#evidence">See all test data<svg class="btn__arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
     </div>
   </section>
 
-  <!-- ============ Technology ============ -->
-  <section class="section section--tint" id="technology" aria-labelledby="technology-title">
+  <!-- ============ Technology in brief ============ -->
+  <section class="section" id="technology" aria-labelledby="technology-title">
     <div class="container">
       <div class="section-head">
         <h2 id="technology-title">An aerogel board that also cuts radiant heat between cells</h2>
         <p class="lead">Heat moves by conduction, convection and radiation. The fine pores of the AeroTherm board cut conduction and convection through the air, and its radiant-heat blocking cuts the radiant heat that rises at thermal-runaway temperatures.</p>
       </div>
-
-      <div class="card-grid principles">
-
-        <!-- 1. Radiation (core function) -->
+      <div class="principles principles--brief">
         <article class="card principle principle--edge">
           <div class="card__head">
             <h3>Blocking radiant heat</h3>
@@ -161,284 +196,21 @@ if (location.protocol !== 'file:') {
           </div>
           <p>Radiant heat rises sharply with temperature (with the fourth power of absolute temperature). With radiant-heat blocking, particles in the board scatter and absorb infrared, so radiant heat cannot pass straight through.</p>
         </article>
-
-        <!-- 2. Knudsen -->
-        <article class="card principle">
-          <h3>Fine pores and the Knudsen effect</h3>
-          <div class="principle__fig rad-compare">
-            <figure class="rad-compare__col">
-              <h4>Open air</h4>
-              <svg class="fig-knudsen" viewBox="16 54 418 318" role="img" aria-label="Diagram: open air. Molecules collide with each other after travelling about 70 nanometres on average, the mean free path.">
-                <rect x="20" y="58" width="410" height="310" rx="20" fill="#F1F5F8" stroke="#CFDDE6" stroke-width="2"/>
-                <path d="M80 330h290" fill="none" stroke="#405363" stroke-width="3" stroke-dasharray="10 8"/>
-                <path d="M80 316v28M370 316v28" fill="none" stroke="#405363" stroke-width="3"/>
-                <circle class="mol" r="8" style="--ax:80px;--ay:120px;--bx:250px;--by:280px;--cx:370px;--cy:110px"/>
-                <circle class="mol" r="8" style="--ax:380px;--ay:290px;--bx:120px;--by:250px;--cx:220px;--cy:100px"/>
-                <circle class="mol" r="8" style="--ax:150px;--ay:180px;--bx:340px;--by:200px;--cx:260px;--cy:290px"/>
-                <circle class="mol" r="8" style="--ax:300px;--ay:100px;--bx:90px;--by:300px;--cx:390px;--cy:230px"/>
-                <circle class="mol" r="8" style="--ax:220px;--ay:240px;--bx:390px;--by:150px;--cx:100px;--cy:110px"/>
-                <circle class="mol" r="8" style="--ax:60px;--ay:270px;--bx:200px;--by:130px;--cx:330px;--cy:290px"/>
-                <circle class="mol" r="8" style="--ax:400px;--ay:120px;--bx:170px;--by:300px;--cx:60px;--cy:160px"/>
-              </svg>
-              <p>Molecules hit each other · mean free path ≈ 70&nbsp;nm</p>
-            </figure>
-            <figure class="rad-compare__col">
-              <h4>Nanopores</h4>
-              <svg class="fig-knudsen" viewBox="446 54 418 318" role="img" aria-label="Diagram: pores smaller than 70 nanometres. Each molecule hits the pore walls instead of other molecules.">
-                <rect x="450" y="58" width="410" height="310" rx="20" fill="#E0E9EF" stroke="#CFDDE6" stroke-width="2"/>
-                <g fill="#F6F9FB" stroke="#6F8FA4" stroke-width="3.5">
-                  <ellipse cx="565" cy="140" rx="70" ry="54"/><ellipse cx="755" cy="140" rx="70" ry="54"/>
-                  <ellipse cx="565" cy="268" rx="70" ry="54"/><ellipse cx="755" cy="268" rx="70" ry="54"/>
-                </g>
-                <circle class="mol" r="7" style="--ax:530px;--ay:132px;--bx:602px;--by:150px;--cx:570px;--cy:108px"/>
-                <circle class="mol" r="7" style="--ax:792px;--ay:140px;--bx:720px;--by:118px;--cx:752px;--cy:165px"/>
-                <circle class="mol" r="7" style="--ax:600px;--ay:252px;--bx:532px;--by:268px;--cx:560px;--cy:228px"/>
-                <circle class="mol" r="7" style="--ax:720px;--ay:240px;--bx:788px;--by:262px;--cx:748px;--cy:286px"/>
-              </svg>
-              <p>Molecules hit the walls · pores &lt; 70&nbsp;nm</p>
-            </figure>
-          </div>
-          <p>The pores in the board are smaller than the mean free path of air molecules (about 70&nbsp;nm at room temperature and atmospheric pressure). Molecules hit the pore walls instead of each other, which sharply cuts heat conduction through the gas, and the pores are too small for convection to develop.</p>
-        </article>
-
-        <!-- 3. Solid conduction -->
-        <article class="card principle">
-          <h3>Low solid conduction</h3>
-          <figure class="principle__fig">
-            <svg class="fig-solid" viewBox="60 70 850 380" role="img" aria-label="Diagram: a sparse network of thin silica branches. Warm pulses enter on the left and fade as they travel along the long, narrow paths, leaving the far side cool.">
-              <g fill="none" stroke-linecap="round">
-                <path stroke="#D3E1EA" stroke-width="11" d="M97 268L228 174 399 252 249 362zM399 252L464 101 737 120 872 250 773 366 508 415zM399 252l215-13L737 120M614 239l159 127"/>
-                <path stroke="#7FA8BF" stroke-width="2" d="M97 268L228 174 399 252 249 362zM399 252L464 101 737 120 872 250 773 366 508 415zM399 252l215-13L737 120M614 239l159 127"/>
-              </g>
-              <g>
-                <circle class="pulse" r="5.5" style="--x0:97px;--y0:268px;--x1:228px;--y1:174px;--a:1;--d:0s"/>
-                <circle class="pulse" r="5.5" style="--x0:97px;--y0:268px;--x1:249px;--y1:362px;--a:1;--d:-1.2s"/>
-                <circle class="pulse" r="5.5" style="--x0:228px;--y0:174px;--x1:399px;--y1:252px;--a:.8;--d:-.5s"/>
-                <circle class="pulse" r="5.5" style="--x0:249px;--y0:362px;--x1:399px;--y1:252px;--a:.8;--d:-1.7s"/>
-                <circle class="pulse" r="5.5" style="--x0:399px;--y0:252px;--x1:464px;--y1:101px;--a:.55;--d:-1s"/>
-                <circle class="pulse" r="5.5" style="--x0:399px;--y0:252px;--x1:614px;--y1:239px;--a:.55;--d:-.2s"/>
-                <circle class="pulse" r="5.5" style="--x0:399px;--y0:252px;--x1:508px;--y1:415px;--a:.55;--d:-1.5s"/>
-                <circle class="pulse" r="5.5" style="--x0:464px;--y0:101px;--x1:737px;--y1:120px;--a:.32;--d:-.6s"/>
-                <circle class="pulse" r="5.5" style="--x0:614px;--y0:239px;--x1:737px;--y1:120px;--a:.32;--d:-1.9s"/>
-                <circle class="pulse" r="5.5" style="--x0:614px;--y0:239px;--x1:773px;--y1:366px;--a:.32;--d:-1.1s"/>
-                <circle class="pulse" r="5.5" style="--x0:508px;--y0:415px;--x1:773px;--y1:366px;--a:.32;--d:-.3s"/>
-                <circle class="pulse" r="5.5" style="--x0:737px;--y0:120px;--x1:872px;--y1:250px;--a:.15;--d:-1.4s"/>
-                <circle class="pulse" r="5.5" style="--x0:773px;--y0:366px;--x1:872px;--y1:250px;--a:.15;--d:-.8s"/>
-              </g>
-              <g fill="#D6E6EF" stroke="#7FA8BF" stroke-width="2">
-                <circle cx="97" cy="268" r="13"/><circle cx="228" cy="174" r="13"/><circle cx="249" cy="362" r="13"/>
-                <circle cx="399" cy="252" r="13"/><circle cx="464" cy="101" r="13"/><circle cx="508" cy="415" r="13"/>
-                <circle cx="614" cy="239" r="13"/><circle cx="737" cy="120" r="13"/><circle cx="872" cy="250" r="13"/>
-                <circle cx="773" cy="366" r="13"/>
-              </g>
-            </svg>
-            <figcaption>Long, narrow paths through silica</figcaption>
-          </figure>
-          <p>Silica (SiO<sub>2</sub>) conducts heat poorly, and its thin skeleton is linked like a net, so heat moving through the solid has to follow long, narrow paths.</p>
-        </article>
-
-        <!-- 4. Conductivity -->
-        <article class="card principle">
-          <h3>Thermal conductivity at room temperature</h3>
-          <div class="kappa">
-            <p class="kappa__title" id="kappa-title">Thermal conductivity, W/m·K</p>
-            <div class="kappa__rows" role="img" aria-labelledby="kappa-title" aria-describedby="kappa-desc">
-              <div class="kappa__row">
-                <span class="kappa__label">Still air <span class="kappa__value">about 0.026</span></span>
-                <span class="kappa__bar"><span class="is-air"></span></span>
-              </div>
-              <div class="kappa__row">
-                <span class="kappa__label">Nano-silica boards <span class="kappa__value">about 0.011–0.023</span></span>
-                <span class="kappa__bar"><span class="is-range"></span><span class="is-low"></span></span>
-              </div>
-            </div>
-            <p class="visually-hidden" id="kappa-desc">Bar chart drawn to scale: still air, about 0.026 at room temperature, is the full bar. Nano-silica insulation boards reach about 0.011 to 0.023, a shorter bar.</p>
-          </div>
-          <p>At room temperature, nano-silica insulation boards conduct less heat than still air. The range above is typical of this material class (source: <span class="ph ph--temp" data-token="conductivity_source" title="Temporary value">published supplier data sheets for nano-silica insulation boards</span>).</p>
-          <p class="note">AeroTherm measured value: <span class="ph ph--temp" data-token="thermal_conductivity" title="Temporary value">0.020 W/m·K</span> (test conditions: <span class="ph ph--temp" data-token="test_conditions" title="Temporary value">25 °C, heat flow meter, ASTM C518</span>)</p>
-          <p class="note">These are room-temperature values. Performance under thermal runaway is checked separately, in cell-to-cell propagation tests.</p>
-        </article>
       </div>
-
-      <!-- What the board between cells does -->
-      <div class="compare" id="comparison" data-compare>
-        <div class="compare__head">
-          <h3>What the board between cells does</h3>
-          <p class="fig-tag">How it works: an illustration, not test data</p>
-        </div>
-        <div class="compare__switch" role="group" aria-label="Choose view"><button type="button" data-show="without" aria-pressed="false">No board</button><button type="button" data-show="with" aria-pressed="true">With AeroTherm</button></div>
-        <div class="compare__controls" role="group" aria-label="Video controls">
-          <button class="btn btn--outline" type="button" data-toggle>
-            <svg class="i-pause" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true" focusable="false"><rect x="1.5" y="1" width="3" height="10" rx="1"/><rect x="7.5" y="1" width="3" height="10" rx="1"/></svg>
-            <svg class="i-play" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true" focusable="false"><path d="M2.5 1.2v9.6a.6.6 0 0 0 .9.5l8-4.8a.6.6 0 0 0 0-1l-8-4.8a.6.6 0 0 0-.9.5z"/></svg>
-            <span data-toggle-label>Pause</span><span class="visually-hidden"> both videos</span>
-          </button>
-          <input class="scrubber" type="range" min="0" max="6.3" step="0.05" value="0" aria-label="Position in the event, both videos" data-scrub>
-          <p class="compare__stage" data-stage aria-hidden="true"></p>
-        </div>
-        <div class="card-grid card-grid--2">
-          <article class="card compare__card" data-side="without">
-            <h4>No board</h4>
-            <div class="prop" data-variant="without">
-              <video class="prop__video" width="640" height="492" muted loop playsinline preload="none" poster="assets/img/compare-without-poster.webp" aria-label="How it works, without a board: five battery cells stand with empty gaps between them. The middle cell goes into thermal runaway, the heat spreads to its neighbors and then to the outer cells, and all five cells end up glowing hot.">
-                <source src="assets/video/compare-without.webm" type="video/webm">
-                <source src="assets/video/compare-without.mp4" type="video/mp4">
-              </video>
-            </div>
-            <p>Without a board, heat spreads from cell to cell</p>
-          </article>
-          <article class="card compare__card" data-side="with">
-            <h4>With AeroTherm</h4>
-            <div class="prop" data-variant="with">
-              <video class="prop__video" width="640" height="492" muted loop playsinline preload="none" poster="assets/img/compare-with-poster.webp" aria-label="How it works, with AeroTherm: the same five cells with an AeroTherm board between each pair. The middle cell goes into thermal runaway, but the heat stops at the boards on both sides and the neighboring cells stay blue.">
-                <source src="assets/video/compare-with.webm" type="video/webm">
-                <source src="assets/video/compare-with.mp4" type="video/mp4">
-              </video>
-            </div>
-            <p>The board is designed to cut the heat passed to neighboring cells</p>
-          </article>
-        </div>
-        <p class="compare__still note">Reduced motion is on, so the videos start as still frames. Press Play to watch them.</p>
+      <div class="briefs">
+        <div><h3>Fine pores and the Knudsen effect</h3><p>The pores in the board are smaller than the mean free path of air molecules (about 70&nbsp;nm at room temperature and atmospheric pressure). Molecules hit the pore walls instead of each other, which sharply cuts heat conduction through the gas, and the pores are too small for convection to develop.</p></div>
+        <div><h3>Low solid conduction</h3><p>Silica (SiO<sub>2</sub>) conducts heat poorly, and its thin skeleton is linked like a net, so heat moving through the solid has to follow long, narrow paths.</p></div>
       </div>
+      <a class="more" href="technology.html">More on the technology<svg class="btn__arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
     </div>
   </section>
 
-  <!-- ============ Product ============ -->
-  <section class="section" id="product" aria-labelledby="product-title">
-    <div class="container product__grid">
-      <div class="product__intro">
-        <h2 id="product-title">An insulation board that goes between battery cells</h2>
-        <p class="lead">A nano-silica board made with aerogel, placed between neighboring battery cells.</p>
-        <p>It is designed to cut the heat that spreads to the next cell when one cell goes into thermal runaway. Radiant-heat blocking added to the fine-pored aerogel structure also cuts radiant heat at high temperatures.</p>
-        <figure class="product__figure">
-          <img src="assets/img/product-insert-960.webp" srcset="assets/img/product-insert-640.webp 640w, assets/img/product-insert-960.webp 960w" sizes="(min-width: 960px) 480px, calc(100vw - 48px)" width="960" height="720" loading="lazy" decoding="async" alt="Four thin white AeroTherm boards being lowered, one after another, into the gaps between five blue battery cells.">
-          <figcaption class="fig-tag">How it works (illustration)</figcaption>
-        </figure>
-      </div>
-
-      <div class="spec">
-        <h3 id="spec-title">Product specification</h3>
-        <table role="table" aria-labelledby="spec-title">
-          <thead role="rowgroup" class="visually-hidden">
-            <tr role="row"><th role="columnheader" scope="col">Property</th><th role="columnheader" scope="col">Value</th></tr>
-          </thead>
-          <tbody role="rowgroup">
-            <tr role="row"><th role="rowheader" scope="row">Material grade</th><td role="cell"><span class="ph ph--temp" data-token="material_grade" title="Temporary value">AT-1000</span></td></tr>
-            <tr role="row"><th role="rowheader" scope="row">Thickness</th><td role="cell"><span class="ph ph--temp" data-token="thickness" title="Temporary value">1.0 to 5.0 mm</span></td></tr>
-            <tr role="row"><th role="rowheader" scope="row">Dimensions</th><td role="cell"><span class="ph ph--temp" data-token="dimensions" title="Temporary value">Up to 300 × 150 mm, cut to cell size</span></td></tr>
-            <tr role="row"><th role="rowheader" scope="row">Density</th><td role="cell"><span class="ph ph--temp" data-token="density" title="Temporary value">250 kg/m³</span></td></tr>
-            <tr role="row"><th role="rowheader" scope="row">Thermal conductivity</th><td role="cell"><span class="ph ph--temp" data-token="thermal_conductivity" title="Temporary value">0.020 W/m·K</span></td></tr>
-            <tr role="row" class="is-edge"><th role="rowheader" scope="row">Radiation-blocking performance</th><td role="cell"><span class="ph ph--temp" data-token="radiation_blocking" title="Temporary value">0.045 W/m·K at 800 °C (ASTM C177)</span></td></tr>
-            <tr role="row"><th role="rowheader" scope="row">Temperature range</th><td role="cell"><span class="ph ph--temp" data-token="temperature_range" title="Temporary value">−40 to 1,000 °C</span></td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ Test data ============ -->
-  <section class="section section--tint evidence" id="evidence" aria-labelledby="evidence-title">
-    <div class="container">
-      <div class="section-head">
-        <h2 id="evidence-title">Hot-plate, conductivity and compression results</h2>
-        <p class="lead">Each result is shown with its specimen and test conditions.</p>
-        <p class="tag evidence__tag">Temporary data, to be replaced with measured values</p>
-      </div>
-      <div class="card-grid card-grid--2">
-        <article class="card chart">
-          <h3 id="chart-hotplate-title">Cold-face temperature on a 600 °C hot plate</h3>
-          <p class="kappa__figure"><span class="ph ph--temp" data-token="test_hotplate" title="Temporary value">180 °C</span><small>cold face after 10 minutes, 2 mm board</small></p>
-          <!-- chart:hotplate:start -->
-<ul class="chart__legend"><li><span class="chart__key" style="--key:#438CCB"></span>AeroTherm board</li><li><span class="chart__key" style="--key:#D95F1B"></span>Board without radiant-heat blocking</li></ul>
-<svg class="chart__svg" viewBox="0 0 400 266" role="img" aria-labelledby="chart-hotplate-title" aria-describedby="chart-hotplate-note"><text x="0" y="12">°C</text><path d="M46 222.0H386" stroke="#CFDDE6" stroke-width="1"/><text x="38" y="226.0" text-anchor="end">0</text><path d="M46 173.5H386" stroke="#DFE8EE" stroke-width="1"/><text x="38" y="177.5" text-anchor="end">100</text><path d="M46 125.0H386" stroke="#DFE8EE" stroke-width="1"/><text x="38" y="129.0" text-anchor="end">200</text><path d="M46 76.5H386" stroke="#DFE8EE" stroke-width="1"/><text x="38" y="80.5" text-anchor="end">300</text><path d="M46 28.0H386" stroke="#DFE8EE" stroke-width="1"/><text x="38" y="32.0" text-anchor="end">400</text><text x="46.0" y="240" text-anchor="middle">0</text><text x="114.0" y="240" text-anchor="middle">2</text><text x="182.0" y="240" text-anchor="middle">4</text><text x="250.0" y="240" text-anchor="middle">6</text><text x="318.0" y="240" text-anchor="middle">8</text><text x="386.0" y="240" text-anchor="middle">10</text><text x="216.0" y="260" text-anchor="middle">Time on the 600 °C hot plate, minutes</text><path d="M46.0 209.9L80.0 151.2L114.0 117.2L148.0 97.8L182.0 86.7L216.0 80.4L250.0 76.5L284.0 74.6L318.0 73.1L352.0 72.6L386.0 72.1" fill="none" stroke="#D95F1B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M46.0 209.9L80.0 182.2L114.0 164.3L148.0 153.1L182.0 145.9L216.0 141.5L250.0 138.6L284.0 137.1L318.0 135.7L352.0 135.2L386.0 134.7" fill="none" stroke="#438CCB" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="46.0" cy="209.9" r="4" fill="#D95F1B" stroke="#fff" stroke-width="2"/><circle cx="46.0" cy="209.9" r="11" fill="transparent"><title>Board without radiant-heat blocking: 0 min, 25 °C</title></circle><circle cx="114.0" cy="117.2" r="4" fill="#D95F1B" stroke="#fff" stroke-width="2"/><circle cx="114.0" cy="117.2" r="11" fill="transparent"><title>Board without radiant-heat blocking: 2 min, 216 °C</title></circle><circle cx="182.0" cy="86.7" r="4" fill="#D95F1B" stroke="#fff" stroke-width="2"/><circle cx="182.0" cy="86.7" r="11" fill="transparent"><title>Board without radiant-heat blocking: 4 min, 279 °C</title></circle><circle cx="250.0" cy="76.5" r="4" fill="#D95F1B" stroke="#fff" stroke-width="2"/><circle cx="250.0" cy="76.5" r="11" fill="transparent"><title>Board without radiant-heat blocking: 6 min, 300 °C</title></circle><circle cx="318.0" cy="73.1" r="4" fill="#D95F1B" stroke="#fff" stroke-width="2"/><circle cx="318.0" cy="73.1" r="11" fill="transparent"><title>Board without radiant-heat blocking: 8 min, 307 °C</title></circle><circle cx="386.0" cy="72.1" r="4" fill="#D95F1B" stroke="#fff" stroke-width="2"/><circle cx="386.0" cy="72.1" r="11" fill="transparent"><title>Board without radiant-heat blocking: 10 min, 309 °C</title></circle><circle cx="46.0" cy="209.9" r="4" fill="#438CCB" stroke="#fff" stroke-width="2"/><circle cx="46.0" cy="209.9" r="11" fill="transparent"><title>AeroTherm board: 0 min, 25 °C</title></circle><circle cx="114.0" cy="164.3" r="4" fill="#438CCB" stroke="#fff" stroke-width="2"/><circle cx="114.0" cy="164.3" r="11" fill="transparent"><title>AeroTherm board: 2 min, 119 °C</title></circle><circle cx="182.0" cy="145.9" r="4" fill="#438CCB" stroke="#fff" stroke-width="2"/><circle cx="182.0" cy="145.9" r="11" fill="transparent"><title>AeroTherm board: 4 min, 157 °C</title></circle><circle cx="250.0" cy="138.6" r="4" fill="#438CCB" stroke="#fff" stroke-width="2"/><circle cx="250.0" cy="138.6" r="11" fill="transparent"><title>AeroTherm board: 6 min, 172 °C</title></circle><circle cx="318.0" cy="135.7" r="4" fill="#438CCB" stroke="#fff" stroke-width="2"/><circle cx="318.0" cy="135.7" r="11" fill="transparent"><title>AeroTherm board: 8 min, 178 °C</title></circle><circle cx="386.0" cy="134.7" r="4" fill="#438CCB" stroke="#fff" stroke-width="2"/><circle cx="386.0" cy="134.7" r="11" fill="transparent"><title>AeroTherm board: 10 min, 180 °C</title></circle></svg>
-<details class="chart__details"><summary>Show the values as a table</summary><table class="chart__table"><thead><tr><th scope="col">Time on the 600 °C hot plate, minutes</th><th scope="col">AeroTherm board, °C</th><th scope="col">Board without radiant-heat blocking, °C</th></tr></thead><tbody><tr><th scope="row">0</th><td>25</td><td>25</td></tr><tr><th scope="row">2</th><td>119</td><td>216</td></tr><tr><th scope="row">4</th><td>157</td><td>279</td></tr><tr><th scope="row">6</th><td>172</td><td>300</td></tr><tr><th scope="row">8</th><td>178</td><td>307</td></tr><tr><th scope="row">10</th><td>180</td><td>309</td></tr></tbody></table></details>
-<!-- chart:hotplate:end -->
-          <p class="note" id="chart-hotplate-note"><span class="ph ph--temp" data-token="test_hotplate_conditions" title="Temporary value">Specimen 100 × 100 × 2 mm, hot plate held at 600 °C, thermocouple on the far face. The comparison board has the same thickness and no radiant-heat blocking.</span></p>
-        </article>
-        <article class="card chart">
-          <h3 id="chart-conductivity-title">Thermal conductivity up to 800 °C</h3>
-          <p class="kappa__figure"><span class="ph ph--temp" data-token="test_conductivity" title="Temporary value">0.045 W/m·K</span><small>at a mean temperature of 800 °C</small></p>
-          <!-- chart:conductivity:start -->
-<ul class="chart__legend"><li><span class="chart__key" style="--key:#438CCB"></span>AeroTherm board</li><li><span class="chart__key" style="--key:#D95F1B"></span>Board without radiant-heat blocking</li><li><span class="chart__key is-dashed" style="--key:#7894A6"></span>Still air</li></ul>
-<svg class="chart__svg" viewBox="0 0 400 266" role="img" aria-labelledby="chart-conductivity-title" aria-describedby="chart-conductivity-note"><text x="0" y="12">W/m·K</text><path d="M46 222.0H386" stroke="#CFDDE6" stroke-width="1"/><text x="38" y="226.0" text-anchor="end">0</text><path d="M46 173.5H386" stroke="#DFE8EE" stroke-width="1"/><text x="38" y="177.5" text-anchor="end">0.02</text><path d="M46 125.0H386" stroke="#DFE8EE" stroke-width="1"/><text x="38" y="129.0" text-anchor="end">0.04</text><path d="M46 76.5H386" stroke="#DFE8EE" stroke-width="1"/><text x="38" y="80.5" text-anchor="end">0.06</text><path d="M46 28.0H386" stroke="#DFE8EE" stroke-width="1"/><text x="38" y="32.0" text-anchor="end">0.08</text><text x="46.0" y="240" text-anchor="middle">0</text><text x="131.0" y="240" text-anchor="middle">200</text><text x="216.0" y="240" text-anchor="middle">400</text><text x="301.0" y="240" text-anchor="middle">600</text><text x="386.0" y="240" text-anchor="middle">800</text><text x="216.0" y="260" text-anchor="middle">Mean temperature, °C</text><path d="M56.6 159.0L131.0 127.4L216.0 95.9L301.0 71.7L386.0 49.8" fill="none" stroke="#7894A6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/><path d="M56.6 171.1L131.0 156.5L216.0 132.3L301.0 100.8L386.0 61.9" fill="none" stroke="#D95F1B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M56.6 173.5L131.0 163.8L216.0 149.3L301.0 132.3L386.0 112.9" fill="none" stroke="#438CCB" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="56.6" cy="159.0" r="11" fill="transparent"><title>Still air: 25 °C, 0.026 W/m·K</title></circle><circle cx="131.0" cy="127.4" r="11" fill="transparent"><title>Still air: 200 °C, 0.039 W/m·K</title></circle><circle cx="216.0" cy="95.9" r="11" fill="transparent"><title>Still air: 400 °C, 0.052 W/m·K</title></circle><circle cx="301.0" cy="71.7" r="11" fill="transparent"><title>Still air: 600 °C, 0.062 W/m·K</title></circle><circle cx="386.0" cy="49.8" r="11" fill="transparent"><title>Still air: 800 °C, 0.071 W/m·K</title></circle><circle cx="56.6" cy="171.1" r="4" fill="#D95F1B" stroke="#fff" stroke-width="2"/><circle cx="56.6" cy="171.1" r="11" fill="transparent"><title>Board without radiant-heat blocking: 25 °C, 0.021 W/m·K</title></circle><circle cx="131.0" cy="156.5" r="4" fill="#D95F1B" stroke="#fff" stroke-width="2"/><circle cx="131.0" cy="156.5" r="11" fill="transparent"><title>Board without radiant-heat blocking: 200 °C, 0.027 W/m·K</title></circle><circle cx="216.0" cy="132.3" r="4" fill="#D95F1B" stroke="#fff" stroke-width="2"/><circle cx="216.0" cy="132.3" r="11" fill="transparent"><title>Board without radiant-heat blocking: 400 °C, 0.037 W/m·K</title></circle><circle cx="301.0" cy="100.8" r="4" fill="#D95F1B" stroke="#fff" stroke-width="2"/><circle cx="301.0" cy="100.8" r="11" fill="transparent"><title>Board without radiant-heat blocking: 600 °C, 0.050 W/m·K</title></circle><circle cx="386.0" cy="61.9" r="4" fill="#D95F1B" stroke="#fff" stroke-width="2"/><circle cx="386.0" cy="61.9" r="11" fill="transparent"><title>Board without radiant-heat blocking: 800 °C, 0.066 W/m·K</title></circle><circle cx="56.6" cy="173.5" r="4" fill="#438CCB" stroke="#fff" stroke-width="2"/><circle cx="56.6" cy="173.5" r="11" fill="transparent"><title>AeroTherm board: 25 °C, 0.020 W/m·K</title></circle><circle cx="131.0" cy="163.8" r="4" fill="#438CCB" stroke="#fff" stroke-width="2"/><circle cx="131.0" cy="163.8" r="11" fill="transparent"><title>AeroTherm board: 200 °C, 0.024 W/m·K</title></circle><circle cx="216.0" cy="149.3" r="4" fill="#438CCB" stroke="#fff" stroke-width="2"/><circle cx="216.0" cy="149.3" r="11" fill="transparent"><title>AeroTherm board: 400 °C, 0.030 W/m·K</title></circle><circle cx="301.0" cy="132.3" r="4" fill="#438CCB" stroke="#fff" stroke-width="2"/><circle cx="301.0" cy="132.3" r="11" fill="transparent"><title>AeroTherm board: 600 °C, 0.037 W/m·K</title></circle><circle cx="386.0" cy="112.9" r="4" fill="#438CCB" stroke="#fff" stroke-width="2"/><circle cx="386.0" cy="112.9" r="11" fill="transparent"><title>AeroTherm board: 800 °C, 0.045 W/m·K</title></circle></svg>
-<details class="chart__details"><summary>Show the values as a table</summary><table class="chart__table"><thead><tr><th scope="col">Mean temperature, °C</th><th scope="col">AeroTherm board, W/m·K</th><th scope="col">Board without radiant-heat blocking, W/m·K</th><th scope="col">Still air, W/m·K</th></tr></thead><tbody><tr><th scope="row">25</th><td>0.020</td><td>0.021</td><td>0.026</td></tr><tr><th scope="row">200</th><td>0.024</td><td>0.027</td><td>0.039</td></tr><tr><th scope="row">400</th><td>0.030</td><td>0.037</td><td>0.052</td></tr><tr><th scope="row">600</th><td>0.037</td><td>0.050</td><td>0.062</td></tr><tr><th scope="row">800</th><td>0.045</td><td>0.066</td><td>0.071</td></tr></tbody></table></details>
-<!-- chart:conductivity:end -->
-          <p class="note" id="chart-conductivity-note"><span class="ph ph--temp" data-token="test_conductivity_conditions" title="Temporary value">Guarded hot plate, ASTM C177. Still air is the reference value at atmospheric pressure.</span></p>
-        </article>
-        <article class="card chart">
-          <h3 id="chart-compression-title">Compressive stress against compression</h3>
-          <p class="kappa__figure"><span class="ph ph--temp" data-token="test_compression" title="Temporary value">0.55 MPa</span><small>at 20% compression, 2 mm board</small></p>
-          <!-- chart:compression:start -->
-
-<svg class="chart__svg" viewBox="0 0 400 266" role="img" aria-labelledby="chart-compression-title" aria-describedby="chart-compression-note"><text x="0" y="12">MPa</text><path d="M46 222.0H386" stroke="#CFDDE6" stroke-width="1"/><text x="38" y="226.0" text-anchor="end">0</text><path d="M46 173.5H386" stroke="#DFE8EE" stroke-width="1"/><text x="38" y="177.5" text-anchor="end">0.5</text><path d="M46 125.0H386" stroke="#DFE8EE" stroke-width="1"/><text x="38" y="129.0" text-anchor="end">1</text><path d="M46 76.5H386" stroke="#DFE8EE" stroke-width="1"/><text x="38" y="80.5" text-anchor="end">1.5</text><path d="M46 28.0H386" stroke="#DFE8EE" stroke-width="1"/><text x="38" y="32.0" text-anchor="end">2</text><text x="46.0" y="240" text-anchor="middle">0</text><text x="131.0" y="240" text-anchor="middle">10</text><text x="216.0" y="240" text-anchor="middle">20</text><text x="301.0" y="240" text-anchor="middle">30</text><text x="386.0" y="240" text-anchor="middle">40</text><text x="216.0" y="260" text-anchor="middle">Compression, % of thickness</text><path d="M46.0 222.0L88.5 217.2L131.0 207.4L173.5 191.0L216.0 168.7L258.5 139.6L301.0 100.8L343.5 52.3" fill="none" stroke="#438CCB" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="46.0" cy="222.0" r="4" fill="#438CCB" stroke="#fff" stroke-width="2"/><circle cx="46.0" cy="222.0" r="11" fill="transparent"><title>AeroTherm board: 0 %, 0.00 MPa</title></circle><circle cx="88.5" cy="217.2" r="4" fill="#438CCB" stroke="#fff" stroke-width="2"/><circle cx="88.5" cy="217.2" r="11" fill="transparent"><title>AeroTherm board: 5 %, 0.05 MPa</title></circle><circle cx="131.0" cy="207.4" r="4" fill="#438CCB" stroke="#fff" stroke-width="2"/><circle cx="131.0" cy="207.4" r="11" fill="transparent"><title>AeroTherm board: 10 %, 0.15 MPa</title></circle><circle cx="173.5" cy="191.0" r="4" fill="#438CCB" stroke="#fff" stroke-width="2"/><circle cx="173.5" cy="191.0" r="11" fill="transparent"><title>AeroTherm board: 15 %, 0.32 MPa</title></circle><circle cx="216.0" cy="168.7" r="4" fill="#438CCB" stroke="#fff" stroke-width="2"/><circle cx="216.0" cy="168.7" r="11" fill="transparent"><title>AeroTherm board: 20 %, 0.55 MPa</title></circle><circle cx="258.5" cy="139.6" r="4" fill="#438CCB" stroke="#fff" stroke-width="2"/><circle cx="258.5" cy="139.6" r="11" fill="transparent"><title>AeroTherm board: 25 %, 0.85 MPa</title></circle><circle cx="301.0" cy="100.8" r="4" fill="#438CCB" stroke="#fff" stroke-width="2"/><circle cx="301.0" cy="100.8" r="11" fill="transparent"><title>AeroTherm board: 30 %, 1.25 MPa</title></circle><circle cx="343.5" cy="52.3" r="4" fill="#438CCB" stroke="#fff" stroke-width="2"/><circle cx="343.5" cy="52.3" r="11" fill="transparent"><title>AeroTherm board: 35 %, 1.75 MPa</title></circle></svg>
-<details class="chart__details"><summary>Show the values as a table</summary><table class="chart__table"><thead><tr><th scope="col">Compression, % of thickness</th><th scope="col">AeroTherm board, MPa</th></tr></thead><tbody><tr><th scope="row">0</th><td>0.00</td></tr><tr><th scope="row">5</th><td>0.05</td></tr><tr><th scope="row">10</th><td>0.15</td></tr><tr><th scope="row">15</th><td>0.32</td></tr><tr><th scope="row">20</th><td>0.55</td></tr><tr><th scope="row">25</th><td>0.85</td></tr><tr><th scope="row">30</th><td>1.25</td></tr><tr><th scope="row">35</th><td>1.75</td></tr></tbody></table></details>
-<!-- chart:compression:end -->
-          <p class="note" id="chart-compression-note"><span class="ph ph--temp" data-token="test_compression_conditions" title="Temporary value">Specimen 60 × 60 × 2 mm, 2 mm/min. Thickness recovery after 1,000 cycles to 20%: 95%.</span></p>
-        </article>
-        <article class="card methods">
-          <h3>How the tests are run</h3>
-          <dl>
-            <div><dt>Specimens</dt><dd><span class="ph ph--temp" data-token="test_methods" title="Temporary value">AT-1000, 2 mm, three per test</span></dd></div>
-            <div><dt>Room-temperature conductivity</dt><dd><span class="ph ph--temp" data-token="test_methods" title="Temporary value">Heat flow meter, ASTM C518</span></dd></div>
-            <div><dt>High-temperature conductivity</dt><dd><span class="ph ph--temp" data-token="test_methods" title="Temporary value">Guarded hot plate, ASTM C177</span></dd></div>
-            <div><dt>Hot-plate test</dt><dd><span class="ph ph--temp" data-token="test_methods" title="Temporary value">600 °C, 10 minutes, cold-face thermocouple</span></dd></div>
-            <div><dt>Compression</dt><dd><span class="ph ph--temp" data-token="test_methods" title="Temporary value">2 mm/min, up to 35%</span></dd></div>
-            <div><dt>Next</dt><dd><span class="ph ph--temp" data-token="test_methods" title="Temporary value">Cell-to-cell propagation test with prismatic cells</span></dd></div>
-          </dl>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ Comparison ============ -->
-  <section class="section" id="compare" aria-labelledby="compare-title">
-    <div class="container">
-      <div class="section-head">
-        <h2 id="compare-title">Next to microporous insulation boards</h2>
-        <p class="lead">Microporous boards are the closest material class: both are nano-porous silica. The right-hand column is the range in published supplier data sheets.</p>
-      </div>
-      <div class="cmp">
-        <table>
-          <thead><tr><th scope="col">Property</th><th scope="col" class="is-ours">AeroTherm AT-1000</th><th scope="col">Microporous boards</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Thermal conductivity at room temperature</th><td class="is-ours"><span class="ph ph--temp" data-token="compare" title="Temporary value">0.020 W/m·K</span></td><td>0.021 to 0.024 W/m·K</td></tr>
-            <tr><th scope="row">Thermal conductivity at 800 °C</th><td class="is-ours"><span class="ph ph--temp" data-token="compare" title="Temporary value">0.045 W/m·K</span></td><td>0.038 to 0.050 W/m·K</td></tr>
-            <tr><th scope="row">Density</th><td class="is-ours"><span class="ph ph--temp" data-token="compare" title="Temporary value">250 kg/m³</span></td><td>350 to 450 kg/m³</td></tr>
-            <tr><th scope="row">Thinnest board</th><td class="is-ours"><span class="ph ph--temp" data-token="compare" title="Temporary value">1.0 mm</span></td><td>0.8 mm</td></tr>
-            <tr><th scope="row">Flammability</th><td class="is-ours"><span class="ph ph--temp" data-token="compare" title="Temporary value">UL 94 V-0 planned</span></td><td>UL 94 V-0</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="note cmp__note">The test standards differ between sources, so a direct comparison needs both materials measured under the same conditions.</p>
-    </div>
-  </section>
-
-  <!-- ============ Applications ============ -->
+  <!-- ============ Applications in brief ============ -->
   <section class="section section--tint applications" id="applications" aria-labelledby="applications-title">
     <div class="container">
       <div class="section-head">
         <h2 id="applications-title">For EV battery packs and ESS</h2>
         <p class="lead">It goes between the cells of battery systems that stack cells into modules.</p>
-      </div>
-      <div class="card levels">
-        <h3>Three levels of protection in a battery system</h3>
-        <ol>
-          <li class="is-ours">
-            <svg viewBox="0 0 200 110" aria-hidden="true" focusable="false"><rect x="18" y="26" width="24" height="66" rx="2" fill="#438CCB" stroke="#102A43" stroke-width="1.5"/><path d="M23 26v-5h4v5M33 26v-5h4v5" fill="none" stroke="#102A43" stroke-width="1.5"/><rect x="44.5" y="24" width="6" height="68" fill="#CCEAF4" stroke="#83B9CD" stroke-width="1.5"/><rect x="53" y="26" width="24" height="66" rx="2" fill="#438CCB" stroke="#102A43" stroke-width="1.5"/><path d="M58 26v-5h4v5M68 26v-5h4v5" fill="none" stroke="#102A43" stroke-width="1.5"/><rect x="79.5" y="24" width="6" height="68" fill="#CCEAF4" stroke="#83B9CD" stroke-width="1.5"/><rect x="88" y="26" width="24" height="66" rx="2" fill="#438CCB" stroke="#102A43" stroke-width="1.5"/><path d="M93 26v-5h4v5M103 26v-5h4v5" fill="none" stroke="#102A43" stroke-width="1.5"/><rect x="114.5" y="24" width="6" height="68" fill="#CCEAF4" stroke="#83B9CD" stroke-width="1.5"/><rect x="123" y="26" width="24" height="66" rx="2" fill="#438CCB" stroke="#102A43" stroke-width="1.5"/><path d="M128 26v-5h4v5M138 26v-5h4v5" fill="none" stroke="#102A43" stroke-width="1.5"/><rect x="149.5" y="24" width="6" height="68" fill="#CCEAF4" stroke="#83B9CD" stroke-width="1.5"/><rect x="158" y="26" width="24" height="66" rx="2" fill="#438CCB" stroke="#102A43" stroke-width="1.5"/><path d="M163 26v-5h4v5M173 26v-5h4v5" fill="none" stroke="#102A43" stroke-width="1.5"/></svg>
-            <h4>Between cells <span class="tag">AeroTherm board</span></h4>
-            <p>Keeps the heat of a failing cell from reaching the next cell. This is the first barrier, and where the AeroTherm board sits.</p>
-          </li>
-          <li>
-            <svg viewBox="0 0 200 110" aria-hidden="true" focusable="false"><rect x="12" y="24" width="52" height="68" rx="3" fill="#E8EFF4" stroke="#102A43" stroke-width="1.5"/><rect x="18" y="34" width="8" height="48" rx="2" fill="#438CCB" stroke="#102A43" stroke-width="1.5"/><rect x="28.5" y="34" width="8" height="48" rx="2" fill="#438CCB" stroke="#102A43" stroke-width="1.5"/><rect x="39" y="34" width="8" height="48" rx="2" fill="#438CCB" stroke="#102A43" stroke-width="1.5"/><rect x="49.5" y="34" width="8" height="48" rx="2" fill="#438CCB" stroke="#102A43" stroke-width="1.5"/><rect x="66" y="22" width="6" height="72" fill="#CAD7E0" stroke="#102A43" stroke-width="1.5"/><rect x="74" y="24" width="52" height="68" rx="3" fill="#E8EFF4" stroke="#102A43" stroke-width="1.5"/><rect x="80" y="34" width="8" height="48" rx="2" fill="#438CCB" stroke="#102A43" stroke-width="1.5"/><rect x="90.5" y="34" width="8" height="48" rx="2" fill="#438CCB" stroke="#102A43" stroke-width="1.5"/><rect x="101" y="34" width="8" height="48" rx="2" fill="#438CCB" stroke="#102A43" stroke-width="1.5"/><rect x="111.5" y="34" width="8" height="48" rx="2" fill="#438CCB" stroke="#102A43" stroke-width="1.5"/><rect x="128" y="22" width="6" height="72" fill="#CAD7E0" stroke="#102A43" stroke-width="1.5"/><rect x="136" y="24" width="52" height="68" rx="3" fill="#E8EFF4" stroke="#102A43" stroke-width="1.5"/><rect x="142" y="34" width="8" height="48" rx="2" fill="#438CCB" stroke="#102A43" stroke-width="1.5"/><rect x="152.5" y="34" width="8" height="48" rx="2" fill="#438CCB" stroke="#102A43" stroke-width="1.5"/><rect x="163" y="34" width="8" height="48" rx="2" fill="#438CCB" stroke="#102A43" stroke-width="1.5"/><rect x="173.5" y="34" width="8" height="48" rx="2" fill="#438CCB" stroke="#102A43" stroke-width="1.5"/></svg>
-            <h4>Between modules</h4>
-            <p>Slows heat that got past the cells from reaching the next module.</p>
-          </li>
-          <li>
-            <svg viewBox="0 0 200 110" aria-hidden="true" focusable="false"><rect x="12" y="20" width="176" height="76" rx="6" fill="#CAD7E0" stroke="#102A43" stroke-width="1.5"/><rect x="19" y="27" width="162" height="62" rx="3" fill="#F6F9FB" stroke="#102A43" stroke-width="1.5"/><rect x="25" y="33" width="33" height="23" rx="2" fill="#E8EFF4" stroke="#102A43" stroke-width="1.5"/><rect x="29" y="37" width="5" height="15" fill="#438CCB"/><rect x="35.6" y="37" width="5" height="15" fill="#438CCB"/><rect x="42.2" y="37" width="5" height="15" fill="#438CCB"/><rect x="48.8" y="37" width="5" height="15" fill="#438CCB"/><rect x="64" y="33" width="33" height="23" rx="2" fill="#E8EFF4" stroke="#102A43" stroke-width="1.5"/><rect x="68" y="37" width="5" height="15" fill="#438CCB"/><rect x="74.6" y="37" width="5" height="15" fill="#438CCB"/><rect x="81.2" y="37" width="5" height="15" fill="#438CCB"/><rect x="87.8" y="37" width="5" height="15" fill="#438CCB"/><rect x="103" y="33" width="33" height="23" rx="2" fill="#E8EFF4" stroke="#102A43" stroke-width="1.5"/><rect x="107" y="37" width="5" height="15" fill="#438CCB"/><rect x="113.6" y="37" width="5" height="15" fill="#438CCB"/><rect x="120.2" y="37" width="5" height="15" fill="#438CCB"/><rect x="126.8" y="37" width="5" height="15" fill="#438CCB"/><rect x="142" y="33" width="33" height="23" rx="2" fill="#E8EFF4" stroke="#102A43" stroke-width="1.5"/><rect x="146" y="37" width="5" height="15" fill="#438CCB"/><rect x="152.6" y="37" width="5" height="15" fill="#438CCB"/><rect x="159.2" y="37" width="5" height="15" fill="#438CCB"/><rect x="165.8" y="37" width="5" height="15" fill="#438CCB"/><rect x="25" y="60" width="33" height="23" rx="2" fill="#E8EFF4" stroke="#102A43" stroke-width="1.5"/><rect x="29" y="64" width="5" height="15" fill="#438CCB"/><rect x="35.6" y="64" width="5" height="15" fill="#438CCB"/><rect x="42.2" y="64" width="5" height="15" fill="#438CCB"/><rect x="48.8" y="64" width="5" height="15" fill="#438CCB"/><rect x="64" y="60" width="33" height="23" rx="2" fill="#E8EFF4" stroke="#102A43" stroke-width="1.5"/><rect x="68" y="64" width="5" height="15" fill="#438CCB"/><rect x="74.6" y="64" width="5" height="15" fill="#438CCB"/><rect x="81.2" y="64" width="5" height="15" fill="#438CCB"/><rect x="87.8" y="64" width="5" height="15" fill="#438CCB"/><rect x="103" y="60" width="33" height="23" rx="2" fill="#E8EFF4" stroke="#102A43" stroke-width="1.5"/><rect x="107" y="64" width="5" height="15" fill="#438CCB"/><rect x="113.6" y="64" width="5" height="15" fill="#438CCB"/><rect x="120.2" y="64" width="5" height="15" fill="#438CCB"/><rect x="126.8" y="64" width="5" height="15" fill="#438CCB"/><rect x="142" y="60" width="33" height="23" rx="2" fill="#E8EFF4" stroke="#102A43" stroke-width="1.5"/><rect x="146" y="64" width="5" height="15" fill="#438CCB"/><rect x="152.6" y="64" width="5" height="15" fill="#438CCB"/><rect x="159.2" y="64" width="5" height="15" fill="#438CCB"/><rect x="165.8" y="64" width="5" height="15" fill="#438CCB"/></svg>
-            <h4>Pack enclosure</h4>
-            <p>Slows heat and flame leaving the pack, to give people time to get away.</p>
-          </li>
-        </ol>
       </div>
       <div class="card-grid card-grid--2">
         <article class="card app-card">
@@ -477,146 +249,11 @@ if (location.protocol !== 'file:') {
         </article>
       </div>
       <p class="note">Pale blue panels: AeroTherm boards between the cells · Orange cell: the cell in thermal runaway</p>
+      <a class="more" href="applications.html">Applications and protection levels<svg class="btn__arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
     </div>
   </section>
 
-  <!-- ============ R&D and quality ============ -->
-  <section class="section rd" id="rd" aria-labelledby="rd-title">
-    <div class="container">
-      <div class="rd__grid rd__grid--text">
-        <div>
-          <h2 id="rd-title">We study nanopore structure and high-temperature heat transfer</h2>
-          <p class="lead">We study the pore structure of nano-silica aerogel and the heat that passes between cells under battery-fault conditions, with a focus on formulations that cut radiant heat at high temperatures.</p>
-        </div>
-      </div>
-
-      <ul class="rd-items">
-        <li class="rd-item">
-          <svg class="icon" viewBox="0 0 192 192" aria-hidden="true" focusable="false">
-            <path class="ln" d="M68 42h56M77 42v48l-32 54q-5 11 7 11h88q12 0 7-11l-32-54V42M61 124h70"/>
-            <circle class="ln-blue ic-bob d3" cx="96" cy="105" r="4"/>
-            <circle class="dot-blue ic-bob" cx="80" cy="140" r="3.4"/>
-            <circle class="dot-blue ic-bob d1" cx="96" cy="143" r="3.4"/>
-            <circle class="dot-blue ic-bob d2" cx="112" cy="140" r="3.4"/>
-          </svg>
-          <div>
-            <h3>Materials research</h3>
-            <p>Nano-silica and aerogel</p>
-          </div>
-        </li>
-        <li class="rd-item">
-          <svg class="icon" viewBox="0 0 192 192" aria-hidden="true" focusable="false">
-            <path class="ln ic-sway" d="M42 67q8-6 16 0t16 0 16 0 12-2"/>
-            <path class="ln ic-sway d1" d="M42 97q8-6 16 0t16 0 16 0 12-2"/>
-            <path class="ln ic-sway d2" d="M42 127q8-6 16 0t16 0 16 0 12-2"/>
-            <path class="ln-blue ic-turn" d="M104 70L93 58m9 0h-9v9"/>
-            <path class="ln-blue ic-turn d1" d="M104 100L93 88m9 0h-9v9"/>
-            <path class="ln-blue ic-turn d2" d="M104 130l-11-12m9 0h-9v9"/>
-            <path class="ln" d="M114 41v110"/>
-            <path class="ln-blue" d="M125 41v110"/>
-          </svg>
-          <div>
-            <h3>Thermal evaluation</h3>
-            <p><span class="ph ph--temp" data-token="thermal_test_methods" title="Temporary value">Room-temperature conductivity by heat flow meter (ASTM C518), high-temperature conductivity by guarded hot plate (ASTM C177), and a 600 °C hot-plate test that records the cold-face temperature.</span></p>
-          </div>
-        </li>
-        <li class="rd-item">
-          <svg class="icon" viewBox="0 0 192 192" aria-hidden="true" focusable="false">
-            <rect class="ln" x="40" y="52" width="39" height="94" rx="5"/>
-            <rect class="ln" x="116" y="52" width="39" height="94" rx="5"/>
-            <path class="ln" d="M51 43h17M127 43h17"/>
-            <path class="ln-blue" d="M94 41v111M102 41v111"/>
-            <circle class="dot-warm ic-pulse" cx="86.5" cy="97" r="3.4"/>
-          </svg>
-          <div>
-            <h3>Patents</h3>
-            <p><span class="ph ph--temp" data-token="patents" title="Temporary value">One Korean patent application in preparation, on the board composition for blocking radiant heat.</span></p>
-          </div>
-        </li>
-        <li class="rd-item">
-          <svg class="icon" viewBox="0 0 192 192" aria-hidden="true" focusable="false">
-            <circle class="ln" cx="65" cy="66" r="23.5"/>
-            <circle class="ln" cx="127" cy="66" r="23.5"/>
-            <circle class="ln" cx="65" cy="127" r="23.5"/>
-            <circle class="ln" cx="127" cy="127" r="23.5"/>
-            <circle class="dot-blue ic-mol" r="4.4" style="--ax:65px;--ay:80px;--bx:52px;--by:59px;--cx:78px;--cy:57px"/>
-            <circle class="dot-blue ic-mol" r="4.4" style="--ax:140px;--ay:120px;--bx:119px;--by:139px;--cx:116px;--cy:118px;animation-delay:-1.1s"/>
-          </svg>
-          <div>
-            <h3>Certifications</h3>
-            <p><span class="ph ph--temp" data-token="certifications" title="Temporary value">Planned: UL 94 V-0 flammability, RoHS and REACH.</span></p>
-          </div>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- ============ News ============ -->
-  <section class="section section--tint" id="news" aria-labelledby="news-title">
-    <div class="container">
-      <div class="section-head">
-        <h2 id="news-title">News and milestones</h2>
-      </div>
-      <div class="news-grid">
-        <article class="card news-card">
-          <p class="news-card__cat">Company</p>
-          <h3>Founded in <time datetime="2026-10">October 2026</time></h3>
-          <p>AeroTherm is founded in Pyeongtaek, Gyeonggi-do, Republic of Korea, to research and develop nano-silica boards made with aerogel.</p>
-          <div class="news-card__meta"><span>Company milestone</span></div>
-        </article>
-        <article class="card news-card">
-          <p class="news-card__cat">Research</p>
-          <h3><span class="ph ph--temp" data-token="news_2_title" title="Temporary value">First hot-plate evaluation of the 2 mm board</span></h3>
-          <p><span class="ph ph--temp" data-token="news_2_summary" title="Temporary value">The 2 mm board went through its first 600 °C hot-plate test. The results set the direction for the next composition.</span></p>
-          <div class="news-card__meta"><span><span class="ph ph--temp" data-token="news_2_date" title="Temporary value">November 2026</span></span></div>
-        </article>
-        <article class="card news-card">
-          <p class="news-card__cat">Announcements</p>
-          <h3><span class="ph ph--temp" data-token="news_3_title" title="Temporary value">Sample program opens for EV and ESS developers</span></h3>
-          <p><span class="ph ph--temp" data-token="news_3_summary" title="Temporary value">Boards cut to the cell size are available for evaluation. Requests go through the contact form.</span></p>
-          <div class="news-card__meta"><span><span class="ph ph--temp" data-token="news_3_date" title="Temporary value">December 2026</span></span></div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ Contact ============ -->
-  <!-- ============ FAQ ============ -->
-  <section class="section" id="faq" aria-labelledby="faq-title">
-    <div class="container">
-      <div class="section-head">
-        <h2 id="faq-title">Frequently asked questions</h2>
-      </div>
-      <div class="faq">
-        <details>
-          <summary>What is thermal runaway propagation?</summary>
-          <p>When one cell fails, it heats itself beyond control and releases that heat to its neighbors. If they reach their own runaway temperature, the failure spreads through the module. Stopping it between cells keeps it to one cell.</p>
-        </details>
-        <details>
-          <summary>Where does the AeroTherm board go?</summary>
-          <p>Between neighboring prismatic cells, covering their broad faces. It is the cell-to-cell level of protection.</p>
-        </details>
-        <details>
-          <summary>How is it different from microporous insulation?</summary>
-          <p>Both are nano-porous silica that hold back heat conduction through air. The AeroTherm board is made with aerogel and adds radiant-heat blocking for high temperatures. <a href="#compare">The comparison table</a> puts the two side by side.</p>
-        </details>
-        <details>
-          <summary>Which thicknesses and sizes are available?</summary>
-          <p><span class="ph ph--temp" data-token="faq" title="Temporary value">Thicknesses from 1.0 to 5.0 mm, cut to the cell size up to 300 × 150 mm.</span></p>
-        </details>
-        <details>
-          <summary>How is the performance checked?</summary>
-          <p><span class="ph ph--temp" data-token="faq" title="Temporary value">Room-temperature and high-temperature conductivity, a 600 °C hot-plate test and a compression test. A cell-to-cell propagation test is the next step.</span></p>
-        </details>
-        <details>
-          <summary>How can I get a sample?</summary>
-          <p>Use <a href="#contact">the contact form</a> and tell us the cell format and size, the thickness you want and the operating temperature. You can also write to <a href="mailto:dk.min@aerotherm.co.kr">dk.min@aerotherm.co.kr</a>.</p>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--tint" id="contact" aria-labelledby="contact-title">
+  <section class="section" id="contact" aria-labelledby="contact-title">
     <div class="container contact">
       <h2 id="contact-title">Samples and technical inquiries</h2>
       <p class="lead">We take sample requests, technical questions and collaboration proposals through a Google Form. Tell us your cell format and size, the board thickness you need and the operating temperature, and we can answer more precisely.</p>
@@ -627,21 +264,24 @@ if (location.protocol !== 'file:') {
       <p class="note contact__note">The form is in Korean; you can answer in English.</p>
     </div>
   </section>
+
 </main>
 
+<!-- chrome:footer:start -->
 <footer class="site-footer">
   <div class="container">
     <div class="site-footer__inner">
       <div class="site-footer__brand">
-        <a class="logo" href="#top" aria-label="AeroTherm, back to top"><img src="assets/img/logo-stacked.svg" width="132" height="100" loading="lazy" alt="AeroTherm"></a>
+        <a class="logo" href="index.html" aria-label="AeroTherm, home"><img src="assets/img/logo-stacked.svg" width="132" height="100" loading="lazy" alt="AeroTherm"></a>
         <address>Pyeongtaek, Gyeonggi-do, Republic of Korea<br><a href="mailto:dk.min@aerotherm.co.kr">dk.min@aerotherm.co.kr</a></address>
       </div>
       <nav class="footer-nav" aria-label="Footer">
         <ul>
-          <li><a href="#about">About</a></li>
-          <li><a href="#technology">Technology</a></li>
-          <li><a href="#product">Product</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="technology.html">Technology</a></li>
+          <li><a href="product.html">Product</a></li>
+          <li><a href="applications.html">Applications</a></li>
+          <li><a href="resources.html">Resources</a></li>
+          <li><a href="company.html">Company</a></li>
         </ul>
       </nav>
       <div class="site-footer__legal">
@@ -650,6 +290,7 @@ if (location.protocol !== 'file:') {
     </div>
   </div>
 </footer>
+<!-- chrome:footer:end -->
 
 <script defer src="assets/js/main.js"></script>
 </body>

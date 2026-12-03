@@ -1,5 +1,5 @@
 // Draws the three charts of the "Test data" section as inline SVG and writes them into
-// site/index.html and site/ko/index.html, between <!-- chart:NAME:start --> and <!-- chart:NAME:end -->.
+// site/product.html and site/ko/product.html, between <!-- chart:NAME:start --> and <!-- chart:NAME:end -->.
 // Run from the repository root:  node design-claude/source/evidence-charts.js
 //
 // THE AEROTHERM AND "WITHOUT RADIANT-HEAT BLOCKING" SERIES BELOW ARE TEMPORARY, MADE-UP VALUES.
@@ -110,7 +110,7 @@ function legend(name, lang) {
     `<li><span class="chart__key${se.dash ? ' is-dashed' : ''}" style="--key:${se.color}"></span>${NAMES[lang][se.key]}</li>`).join('') + '</ul>';
 }
 
-for (const [file, lang] of [['site/index.html', 'en'], ['site/ko/index.html', 'ko']]) {
+for (const [file, lang] of [['site/product.html', 'en'], ['site/ko/product.html', 'ko']]) {
   const p = path.join(__dirname, '..', '..', file);
   let html = fs.readFileSync(p, 'utf8');
   for (const name of Object.keys(CHARTS)) {
