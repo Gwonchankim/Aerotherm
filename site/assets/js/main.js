@@ -25,11 +25,9 @@
       stageMark: '.',
       // [end of the stage in seconds of the hero's scroll-driven clip, what the line under it says]
       heroStages: [
-        [0.12, 'Scroll, and the boards come down between the cells'],
-        [2.75, 'Four AeroTherm boards come down between the cells, one by one'],
-        [4.7, 'The cells close up with a board between each pair'],
-        [5.9, 'The middle cell goes into thermal runaway'],
-        [99, 'The cells on both sides stay cool behind the boards']
+        [4.7, 'AeroTherm™ goes in between the cells.'],
+        [5.9, 'One cell goes into thermal runaway.'],
+        [99, 'The insulation of AeroTherm™ keeps the heat from spreading.']
       ],
       heroScrubLabel: 'Video: five battery cells stand with gaps between them. As the page scrolls, four AeroTherm boards come down one by one into the gaps, and the cells close up around them. Then the middle cell glows orange as it goes into thermal runaway, and the cells on both sides stay blue behind the boards.',
       heroPause: 'Pause video', heroPlay: 'Play video',
@@ -49,11 +47,9 @@
       ],
       stageMark: ':',
       heroStages: [
-        [0.12, '스크롤하면 보드가 셀 사이로 내려옵니다'],
-        [2.75, 'AeroTherm 보드 네 장이 셀 사이로 하나씩 내려옵니다'],
-        [4.7, '셀이 보드를 사이에 두고 모입니다'],
-        [5.9, '가운데 셀에서 열폭주가 일어납니다'],
-        [99, '양옆 셀은 보드 뒤에서 온도를 유지합니다']
+        [4.7, 'AeroTherm™이 셀 사이에 삽입됩니다.'],
+        [5.9, '하나의 셀에서 열폭주 현상이 나타납니다.'],
+        [99, 'AeroTherm™의 단열효과로 인해 열전파가 일어나는 것을 막아줍니다.']
       ],
       heroScrubLabel: '영상: 배터리 셀 다섯 개가 틈을 두고 서 있습니다. 페이지를 내리면 AeroTherm 보드 네 장이 위에서 하나씩 내려와 셀 사이에 끼워지고, 셀이 보드를 사이에 두고 모입니다. 이어서 가운데 셀이 열폭주로 주황색으로 달아오르고, 양옆 셀은 보드 뒤에서 파란색 그대로입니다.',
       heroPause: '영상 일시정지', heroPlay: '영상 재생',
