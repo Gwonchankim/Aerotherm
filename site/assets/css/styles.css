@@ -568,8 +568,10 @@ sub { font-size: 0.72em; line-height: 0; }
 .cmp__note { margin-top: var(--space-16); }
 
 /* ---------- Applications: the five positions ----------
-   One card with the five places the board can go, from between the cells to the ESS container wall.
-   It is on the home page (crops of the application renders) and on Applications (a 3D still each, see below). */
+   One card with the five places the board can go, from between the cells to the ESS container wall, each with a
+   3D still (design-claude/render3d/scene_scope.py). The stills are on the page colour, and so is their frame, so
+   a picture has no edge of its own. The card is on the home page as a strip (.scope--photo) and on Applications
+   with one large still (.scope--stage, see below). */
 .scope { padding: var(--space-16); }
 .scope__title { padding: var(--space-8) var(--space-8) 0; font-size: var(--fs-card-title); line-height: 1.2; letter-spacing: 0; }
 .scope__steps { display: grid; gap: var(--space-12); }
@@ -581,6 +583,10 @@ sub { font-size: 0.72em; line-height: 0; }
 .scope__steps > li.is-core { border-color: var(--color-aerogel-edge); box-shadow: inset 0 3px 0 var(--color-blue); }
 .scope__steps h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-12); font-size: var(--fs-item-title); line-height: 1.3; }
 .scope__steps p { margin-top: var(--space-4); font-size: var(--fs-small); color: var(--color-text-secondary); }
+.scope__fig { overflow: hidden; border-radius: var(--radius-s); background: var(--color-bg); }
+.scope__fig img { width: 100%; height: auto; }
+/* Home, phones: a small still beside each text */
+@media (max-width: 639.98px) { .scope--photo .scope__steps > li { grid-template-columns: 112px minmax(0, 1fr); } }
 @media (min-width: 640px) {
   .scope { padding: var(--space-24); }
   .scope__title { padding: 0; }
@@ -592,17 +598,20 @@ sub { font-size: 0.72em; line-height: 0; }
 @media (min-width: 640px) and (max-width: 1199.98px) {
   .scope__steps > li.is-core { grid-column: 1 / -1; grid-template-columns: 240px minmax(0, 1fr); gap: var(--space-24); align-items: center; }
 }
+/* Home, a narrower desktop: the four custom positions stand in one row under the core one. In two columns their
+   stills, which are 4:3, would be half the card wide each and the strip would run well past the screen's height. */
+@media (min-width: 1024px) and (max-width: 1199.98px) {
+  .scope--photo .scope__steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .scope--photo .scope__steps > li:not(.is-core) h3 { flex-direction: column; align-items: flex-start; gap: 2px; }
+}
 /* Five across: the columns are narrow, so every tag sits on its own line under the name. */
 @media (min-width: 1200px) {
   .scope__steps { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .scope__steps h3 { flex-direction: column; align-items: flex-start; gap: 2px; }
 }
-/* Applications: the same five positions with a 3D still each (design-claude/render3d/scene_scope.py), on the page
-   colour so the picture has no edge. Phones show a small still beside each text; from 640 px the still stands above
-   its text. From 1024 px one large still stands beside the list and shows the position that is selected: the first
-   one to begin with, then the one under the pointer, the one clicked, or the one holding the focus (main.js). */
-.scope--stage .scope__fig { overflow: hidden; border-radius: var(--radius-s); background: var(--color-bg); }
-.scope--stage .scope__fig img { border-radius: 0; }
+/* Applications: phones show a small still beside each text; from 640 px the still stands above its text. From
+   1024 px one large still stands beside the list and shows the position that is selected: the first one to begin
+   with, then the one under the pointer, the one clicked, or the one holding the focus (main.js). */
 @media (max-width: 639.98px) {
   .scope--stage .scope__steps > li { grid-template-columns: minmax(112px, 38%) minmax(0, 1fr); align-items: start; }
 }
@@ -1039,12 +1048,9 @@ html:lang(ko) .page-hero h1 { line-height: 1.24; }
 .next .btn__arrow { width: 22px; height: 22px; margin-left: auto; align-self: center; transition: transform 200ms var(--ease); }
 .next a:hover .btn__arrow { transform: translateX(6px); }
 
-/* ---------- Renders on Applications, Home and Product ---------- */
+/* ---------- Renders on Applications and Product ---------- */
 /* Applications, ESS: a second row of cards under the wide card. */
 .app-more { margin-top: var(--space-24); }
-/* Home: the five-position strip with small renders in place of the line figures. */
-.scope__fig img { width: 100%; height: auto; border-radius: 4px; }
-@media (max-width: 639.98px) { .scope--photo .scope__steps > li { grid-template-columns: 112px minmax(0, 1fr); } }
 /* Product, custom options: a close-up beside the four ruled blocks. */
 .custom__grid { display: grid; gap: var(--space-32) var(--gutter); }
 .custom__figure img { width: 100%; height: auto; border-radius: var(--radius-m); }

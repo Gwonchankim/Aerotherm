@@ -3,7 +3,9 @@
 Reads  design/assets/application-*-render.{png,webp}  (image-model output; the prompts are in
        prompts/aerotherm-application-renders.md)
 Writes site/assets/img/application-*-render-{640,1280}.webp   the pictures on Applications and Product
-       site/assets/img/scope-*-480.webp                       the five small pictures of the home page's strip
+
+(The home page's strip of five positions showed crops of these renders until December 2026. It now shows the 3D
+stills of design-claude/source/scope_renders.py, so this script no longer writes scope-*-480.webp.)
 
 One adjustment, invisible on the subject itself: each render's studio background is mapped to the page background
 (#F6F9FB) with a per-channel gain, so the picture sits in its frame without a tinted rectangle. The EV render has a
@@ -35,16 +37,6 @@ SCENES = {
     'ess-rack':      ('application-ess-rack-render.webp', 'border'),
     'ess-container': ('application-ess-container-render.webp', 'border'),
     'ess-site':      ('application-ess-site-render.webp', 'border'),
-}
-
-# small picture: (scene, centre x, centre y, width), all as fractions of the render; cut to 20:11 like the line figures
-THUMB = (480, 264)
-THUMBS = {
-    'scope-cell':      ('pouch-detail', 0.46, 0.50, 0.92),
-    'scope-module':    ('pouch-module', 0.50, 0.50, 1.00),
-    'scope-pack':      ('pack-modules', 0.50, 0.50, 1.00),
-    'scope-rack':      ('ess-rack', 0.53, 0.60, 0.50),
-    'scope-container': ('ess-container', 0.50, 0.50, 1.00),
 }
 
 
@@ -81,12 +73,3 @@ if __name__ == '__main__':
         im = prepare(scene)
         for w in WIDTHS:
             save(im.resize((w, w * 9 // 16), Image.LANCZOS), os.path.join(OUT, f'application-{scene}-render-{w}.webp'))
-        for thumb, (src, cx, cy, wf) in THUMBS.items():
-            if src != scene:
-                continue
-            bw = wf * im.width
-            bh = bw * THUMB[1] / THUMB[0]
-            x0 = min(max(0, cx * im.width - bw / 2), im.width - bw)
-            y0 = min(max(0, cy * im.height - bh / 2), im.height - bh)
-            box = tuple(round(v) for v in (x0, y0, x0 + bw, y0 + bh))
-            save(im.resize(THUMB, Image.LANCZOS, box=box), os.path.join(OUT, f'{thumb}-{THUMB[0]}.webp'))

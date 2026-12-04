@@ -179,7 +179,7 @@ photoreal pass and lay each one beside its 3D source. Reject any output where:
 
 ## The five positions, as stills (December 2026: the owner asked for a showier first card on Applications)
 - `scene_scope.py cell | module | pack | rack | container | all`: five stills made as a set for the card "Five
-  places in a battery system". It imports `scene.py` and `scene_apps.py`, so the lights, the floor shadow and the
+  places in a battery system" on Applications; the home page's strip shows them too. It imports `scene.py` and `scene_apps.py`, so the lights, the floor shadow and the
   board material are theirs, and every still uses one camera direction (32 degrees round from the front, 24 degrees
   up; only the distance and the lens change). In each, most boards are in place and one is on its way in.
   - cell: `scene.py`'s prismatic cells, six of them (`S.N = 6`) with 12 mm gaps; three boards in, two coming down.

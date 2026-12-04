@@ -2,7 +2,8 @@
 
 Reads  <dir>/{cell,module,pack,rack,container}.png          stills of design-claude/render3d/scene_scope.py, already
                                                              composited on the page colour by render3d/post.py
-Writes site/assets/img/scope-<name>-3d-{360,720,1440}.webp  the pictures in the first card of the Applications page
+Writes site/assets/img/scope-<name>-3d-{360,720,1440}.webp  the pictures of the five positions: the first card of
+                                                             Applications and the strip on the home page
 
 Usage: python design-claude/source/scope_renders.py <dir>   (from the repo root)
 Needs only Pillow.
