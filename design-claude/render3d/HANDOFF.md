@@ -198,3 +198,35 @@ photoreal pass and lay each one beside its 3D source. Reject any output where:
   each on the page colour; `design-claude/source/scope_renders.py <light>` writes
   `site/assets/img/scope-<name>-3d-{360,720,1440}.webp` and stops if a still is not 4:3 or its corners are not the
   page colour. Every subject stays inside 10 to 90 % of the frame, because `post.py` fades the outer 7 %.
+
+## Radiation panel, second version (December 2026: the owner found the loops out of tone with the 3D clips)
+- The owner asked for a showier radiation clip in the tone of the other pictures, saw two sample stills beside the
+  earlier loops and approved the direction. `scene_radiation.py with | without | with-anim | without-anim` makes
+  the clips on the site now. The files keep their names (`radiation-with`, `radiation-without` and the two
+  posters), so the pages changed only in the videos' descriptions. `scene_ir.py` still renders the earlier loops.
+- Scene: `scene_apps.py`'s pouch cell, lights and floor shadow and `scene.py`'s heat colours. A cell in runaway on
+  the left, a translucent slice of board in the middle (28 mm thick here, 46 mm from each cell, so the waves have
+  room) and the neighbour on the right, seen from the front left (23 degrees round, 26 degrees up, 105 mm lens).
+  Five waves leave the hot cell. Without the additive they pass the slice, and the neighbour's face is scorched
+  and glows, most where they land. With it, 108 dark grains fill the slice; each wave ends 5 to 11 mm in at a
+  grain that glows amber, and short waves leave that grain and two grains near it.
+- Motion, a 4 s loop with no fade: the waves travel at 48 mm/s (twelve wavelengths per loop) and a thicker,
+  brighter pulse runs along each lane every 1.33 s, the lanes out of step. A grain flashes when a pulse reaches it
+  and is nearly as dark as the other grains between pulses; the short waves leave it as packets that fade on the
+  way out; the landing spots on the neighbour grow and brighten with each arrival; the hot cell's glow shimmers
+  twice per loop. A faint wave is drawn thin, not dark: a dim orange on the page colour reads as brown.
+- Kept from the first version: with the additive one thin wave still goes on to the neighbour and leaves a faint
+  spot, so the picture shows a strong reduction, not a total block. Dropped: the convection wisps (the owner was
+  told when the samples were shown).
+- 640x448, 48 samples, 96 frames each, about 10.5 s a frame on this machine (CPU). Posters: the script's still
+  with no moment given (every wave at a steady strength and every grain lit, like a long exposure), 1280x896 at
+  112 samples, composited and scaled to 640x448.
+- Encodes as before (H.264 CRF 22, VP9 CRF 36 two-pass, bt709 tagged): `radiation-with` 91 KB MP4 / 56 KB WebM,
+  `radiation-without` 104 / 59 KB; the posters are 11 and 10 KB.
+- On the frames and the decoded files: the frame for t = 4 s equals frame 1 within 1 level, and the step from the
+  last frame to the first is as large as the step after it (0.38 levels on average with the additive, 0.70
+  without). Decoded WebM and MP4 match the frames at about 40 dB. On the neighbour's face to the right of the
+  slice there are about 11,800 warm pixels per frame without the additive and none with it; the faint spot holds
+  about 80 warm pixels (about 1,220 in the same place without). The waves render about `#FCA074` against the page
+  colour, paler than the first version's `#EE742C`.
+- The Knudsen panel beside it on Technology is still in the first style (`scene_kn.py`, cells seen face on).
