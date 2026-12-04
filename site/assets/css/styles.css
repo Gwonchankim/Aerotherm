@@ -623,6 +623,27 @@ sub { font-size: 0.72em; line-height: 0; }
   .scope__steps { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .scope__steps h3 { flex-direction: column; align-items: flex-start; gap: 2px; }
 }
+/* Home, from 1024 px: a wider strip with larger stills and text. In December 2026 the owner asked for the card to
+   grow into the page's side margins, with the stills 1.3 to 1.4 times as wide and the text to match. The card
+   leaves the text column and stops about 20 px from each side of the screen (100vw counts a 15 px scrollbar, so
+   56 px less than that), and at 1456 px, where a still is 260 px wide. To give the stills the room, the space
+   round the items is smaller: 12 px inside the card and inside an item, and no gap between the columns. A still
+   comes out 1.29 times (on a 1440 px screen) to 1.35 times (from 1512 px) as wide as it was, and every text is
+   1.3 times its size (--strip-zoom). Below 1024 px the strip is as it was. */
+@media (min-width: 1024px) {
+  .scope--photo {
+    --strip-w: max(100%, min(100vw - 56px, 1456px)); --strip-zoom: 1.3;
+    width: var(--strip-w); margin-inline: calc((100% - var(--strip-w)) / 2); padding: var(--space-12);
+  }
+  .scope--photo .scope__steps { gap: var(--space-8) 0; }
+  .scope--photo .scope__steps > li { padding: var(--space-12); }
+  .scope--photo .scope__steps h3 { font-size: calc(var(--fs-item-title) * var(--strip-zoom)); }
+  .scope--photo .scope__steps .tag { font-size: calc(var(--fs-label) * var(--strip-zoom)); }
+  .scope--photo .scope__steps p { font-size: calc(var(--fs-small) * var(--strip-zoom)); }
+}
+@media (min-width: 1024px) and (max-width: 1199.98px) {
+  .scope--photo .scope__steps > li.is-core { grid-template-columns: 312px minmax(0, 1fr); }
+}
 /* Applications: phones show a small still beside each text; from 640 px the still stands above its text. From
    1024 px one large still stands beside the list and shows the position that is selected: the first one to begin
    with, then the one under the pointer, the one clicked, or the one holding the focus (main.js). */
