@@ -494,6 +494,25 @@
     else if (wide.addListener) wide.addListener(sync);
   }
 
+  /* ------------------------------------------------------------------
+   * Home, the strip of five positions. With a mouse, an item's grey line of text shows only while the pointer is on
+   * the item (styles.css, .has-mouse .scope--photo). The class comes from here and not from a hover media query
+   * alone, because a laptop with a touch screen can report "no hover" while a mouse is in use; there the first
+   * movement of a real mouse sets it. A touch screen never gets it and shows every text, like a page without
+   * JavaScript.
+   * ------------------------------------------------------------------ */
+  function initStripHover() {
+    if (!$('.scope--photo')) return;
+    if (window.matchMedia && window.matchMedia('(hover: hover)').matches) { root.classList.add('has-mouse'); return; }
+    if (!window.PointerEvent) return;
+    var onMove = function (e) {
+      if (e.pointerType !== 'mouse') return;
+      root.classList.add('has-mouse');
+      window.removeEventListener('pointermove', onMove);
+    };
+    window.addEventListener('pointermove', onMove, { passive: true });
+  }
+
   /* Blocks that start below the first screen fade up once as they come into view. */
   function initReveal() {
     if (reduced || !('IntersectionObserver' in window)) return;
@@ -543,6 +562,7 @@
     initHeader();
     initVideos();
     initScopeStage();
+    initStripHover();
     initReveal();
   }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init);

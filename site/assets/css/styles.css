@@ -26,6 +26,7 @@
   --color-text-secondary: #566C7D;  /* style-notes #63798A, darkened to pass AA (5.2:1 on the page background) */
   --color-rule: #CFDDE6;            /* rules and borders */
   --color-rule-soft: #DFE8EE;
+  --color-hover: #EAF0F4;           /* grey box under the pointer, on white; small grey and blue text still pass AA on it */
   --color-blue: #438CCB;            /* protected cells / interaction blue (graphics, 3:1) */
   --color-blue-text: #2A6FAB;       /* the same blue, darkened for small text (5.0:1) */
   --color-aerogel: #CCEAF4;         /* frosted aerogel */
@@ -587,6 +588,18 @@ sub { font-size: 0.72em; line-height: 0; }
 .scope__fig img { width: 100%; height: auto; }
 /* Home, phones: a small still beside each text */
 @media (max-width: 639.98px) { .scope--photo .scope__steps > li { grid-template-columns: 112px minmax(0, 1fr); } }
+/* Home: the items have no box at rest, and the core position no blue edge or top bar (the owner asked for this in
+   December 2026). With a mouse (.has-mouse on <html>, set by main.js) and above the phone layout, the item under
+   the pointer gets a grey box with no border, and its grey line of text, hidden until then, fades in. The text
+   keeps its place, so nothing moves, and it is hidden by opacity only, so a screen reader still reads it. Touch
+   screens, phones and pages without JavaScript show every text. */
+.scope--photo .scope__steps > li, .scope--photo .scope__steps > li.is-core { border-color: transparent; box-shadow: none; }
+@media (min-width: 640px) {
+  .has-mouse .scope--photo .scope__steps > li { transition: background-color 200ms var(--ease); }
+  .has-mouse .scope--photo .scope__steps > li:hover { background: var(--color-hover); }
+  .has-mouse .scope--photo .scope__steps p { opacity: 0; transition: opacity 200ms var(--ease); }
+  .has-mouse .scope--photo .scope__steps > li:hover p { opacity: 1; }
+}
 @media (min-width: 640px) {
   .scope { padding: var(--space-24); }
   .scope__title { padding: 0; }
