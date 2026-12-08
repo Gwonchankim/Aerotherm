@@ -16,7 +16,7 @@ const T = {
   ko: {
     title: 'AT-1000 예비 데이터시트 | AeroTherm', desc: 'AeroTherm™ AT-1000의 사양과 시험 조건을 한 장에 담은 예비 데이터시트입니다. 표기 값은 임시 값입니다.',
     kind: '예비 데이터시트', rev: '2026년 12월', sub: '배터리 셀 사이에 넣는 단열재',
-    lead: '나노실리카 에어로겔 단열재 <span class="nobr">{mark}입니다.</span> 각형·파우치 셀 사이에 넣고, 모듈·팩·ESS 컨테이너 벽체용으로도 맞춰 공급합니다. 상온은 물론 열폭주 때의 고온에서도 단열 성능을 유지하도록 설계했습니다.',
+    lead: '다공층 구조를 가진 원재료로 뛰어난 단열 성능을 내는 단열재 <span class="nobr">{mark}입니다.</span> 각형·파우치 셀 사이에 넣고, 모듈·팩·ESS 컨테이너 벽체용으로도 맞춰 공급합니다. 상온은 물론 열폭주 때의 고온에서도 단열 성능을 유지하도록 설계했습니다.',
     stamp: '예비 자료입니다. 점선 밑줄이 있는 값은 임시 값이며, 실측한 뒤 교체합니다.',
     spec: '제품 사양', cond: '시험 조건', where: '적용 위치',
     whereText: '셀 사이(각형·파우치), 모듈 사이 격벽, 팩 덮개와 바닥, ESS 랙, ESS 컨테이너 벽체. 셀 사이 외의 위치는 고객사 설계에 맞춰 두께와 형상을 정합니다.',
@@ -27,7 +27,7 @@ const T = {
   en: {
     title: 'AT-1000 preliminary data sheet | AeroTherm', desc: 'The specification and test conditions of AeroTherm™ AT-1000 on one page. The values are temporary.',
     kind: 'Preliminary data sheet', rev: 'December 2026', sub: 'Insulation for between battery cells',
-    lead: '{mark} is nano-silica aerogel insulation. It goes between prismatic or pouch cells, and is also supplied to fit modules, packs and ESS container walls. It is designed to keep its insulation performance at thermal-runaway temperatures as well as at room temperature.',
+    lead: '{mark} is insulation that draws excellent performance from a raw material with a porous structure. It goes between prismatic or pouch cells, and is also supplied to fit modules, packs and ESS container walls. It is designed to keep its insulation performance at thermal-runaway temperatures as well as at room temperature.',
     stamp: 'Preliminary. Values with a dotted underline are temporary and will be replaced once measured.',
     spec: 'Specification', cond: 'Test conditions', where: 'Where it goes',
     whereText: 'Between cells (prismatic or pouch), barriers between modules, pack lid and floor, ESS racks and ESS container walls. Outside the cell-to-cell position, thickness and shape are set to the customer’s design.',

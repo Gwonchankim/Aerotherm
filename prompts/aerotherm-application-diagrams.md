@@ -1,7 +1,7 @@
 Draw two technical illustrations for the Applications section of the AeroTherm homepage. They replace the current glossy 3D renders (`design/assets/application-ev.png`, `design/assets/application-ess.png`) and should show one thing clearly: where the AeroTherm board sits, between the cells, inside an EV battery pack and inside an ESS.
 
 **About the product (for accuracy, not for text in the image)**
-AeroTherm is a thin nano-silica aerogel board placed between neighboring prismatic battery cells, covering their broad faces, to keep thermal runaway in one cell from spreading to the next.
+AeroTherm is a thin insulation board placed between neighboring prismatic battery cells, covering their broad faces, to keep thermal runaway in one cell from spreading to the next.
 
 **Match the existing artwork**
 Use `design/assets/hero-frame-32.png` and `design/style-notes.md` as the style reference. The cells and boards must look like the ones in the site's propagation animation.

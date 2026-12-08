@@ -1,7 +1,7 @@
 Create two photorealistic studio product renders for the Applications section of the AeroTherm homepage: one of an EV battery pack and one of an ESS battery rack. Each shows, in a cutaway, where the AeroTherm board sits: between the prismatic cells of a battery module.
 
 **About the product (for accuracy, not for text in the image)**
-AeroTherm is a thin nano-silica aerogel board placed between neighbouring prismatic battery cells, covering their broad faces, so that thermal runaway in one cell does not spread to the next.
+AeroTherm is a thin insulation board placed between neighbouring prismatic battery cells, covering their broad faces, so that thermal runaway in one cell does not spread to the next.
 
 **Match the tone of the attached reference image**
 Take its rendering style only, not its exact composition, its cylindrical cells, its cable layout or its text.
