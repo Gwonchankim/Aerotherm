@@ -437,7 +437,6 @@ sub { font-size: 0.72em; line-height: 0; }
 .spec--grades .spec__grade, .spec--grades .spec__val { text-align: center; font-variant-numeric: tabular-nums; }
 .spec--grades .spec__method { text-align: left; padding-right: var(--space-16); font-size: var(--fs-small); color: var(--color-text-secondary); }
 .spec__note { margin-top: 0; padding-top: var(--space-16); border-top: 1px solid var(--color-rule); }
-.page-hero__actions { margin-top: var(--space-32); }
 @media (max-width: 719.98px) {
   .spec--grades thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .spec--grades tbody tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4) var(--space-12); padding: var(--space-12) 0; border-top: 1px solid var(--color-rule); }
