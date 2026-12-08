@@ -13,12 +13,12 @@ Design only; no HTML or CSS is included. The two full-page concept images, the p
 | Secondary text | `#63798A` |
 | Rules and borders | `#CFDDE6` |
 | Protected cells / interaction blue | `#438CCB` |
-| Frosted aerogel | `#CCEAF4` |
-| Crisp aerogel edge | `#83B9CD` |
+| Frosted insulation | `#CCEAF4` |
+| Crisp insulation edge | `#83B9CD` |
 | Heat ramp | `#F3B044` → `#EE742C` → `#B82C25` |
 | Final ember | `#71352E` |
 
-Use soft laboratory lighting, metallic microtexture, fine rules and restrained grounding shadows. Aerogel is pale blue and translucent, with a crisp boundary. Heat is drawn as horizontal orange-red wavy rays and rising shimmer. No flames or explosions. Keep the page background behind all animations. GIF palettes reserve the exact brand colors, including the background.
+Use soft laboratory lighting, metallic microtexture, fine rules and restrained grounding shadows. The insulation is pale blue and translucent, with a crisp boundary. Heat is drawn as horizontal orange-red wavy rays and rising shimmer. No flames or explosions. Keep the page background behind all animations. GIF palettes reserve the exact brand colors, including the background.
 
 ## Typography and layout
 
