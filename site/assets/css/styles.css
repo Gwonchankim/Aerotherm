@@ -1,0 +1,1069 @@
+/* Aerotherm homepage. Tokens follow design/style-notes.md. */
+
+/* ---------- Fonts (self-hosted, SIL OFL 1.1; licenses in assets/fonts/) ---------- */
+@font-face {
+  font-family: "Manrope";
+  src: url("../fonts/Manrope.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/Inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- Tokens ---------- */
+:root {
+  /* Color */
+  --color-bg: #F6F9FB;              /* page and animation background */
+  --color-panel: #FFFFFF;           /* white panels */
+  --color-navy: #102A43;            /* primary navy */
+  --color-text: #405363;            /* graphite body text */
+  --color-text-secondary: #566C7D;  /* style-notes #63798A, darkened to pass AA (5.2:1 on the page background) */
+  --color-rule: #CFDDE6;            /* rules and borders */
+  --color-rule-soft: #DFE8EE;
+  --color-hover: #EAF0F4;           /* grey box under the pointer, on white; small grey and blue text still pass AA on it */
+  --color-blue: #438CCB;            /* protected cells / interaction blue (graphics, 3:1) */
+  --color-blue-text: #2A6FAB;       /* the same blue, darkened for small text (5.0:1) */
+  --color-aerogel: #CCEAF4;         /* frosted aerogel */
+  --color-aerogel-edge: #83B9CD;    /* crisp aerogel edge */
+  --color-heat-amber: #F3B044;      /* heat ramp */
+  --color-heat-orange: #EE742C;
+  --color-heat-red: #B82C25;
+  --color-ember: #71352E;           /* final ember */
+  --color-heat-amber-aa: #B97509;   /* heat ramp, darkened where a line must reach 3:1 on the light background */
+  --color-heat-orange-aa: #D95F1B;
+  --color-error: #B82C25;
+  --color-focus: #2A6FAB;
+
+  /* Type */
+  --font-heading: "Manrope", "Pretendard Variable", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-body: "Inter", "Pretendard Variable", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --fs-h1: clamp(2.1875rem, 1.35rem + 3.1vw, 3.25rem);     /* 35 to 52 px */
+  --fs-h2: clamp(1.9375rem, 1.3rem + 2.3vw, 3rem);         /* 31 to 48 px */
+  --fs-h3: clamp(1.75rem, 1.35rem + 1.5vw, 2.5rem);        /* 28 to 40 px */
+  --fs-card-title: clamp(1.4375rem, 1.33rem + 0.4vw, 1.625rem); /* 23 to 26 px */
+  --fs-item-title: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);    /* 17 to 20 px */
+  --fs-lead-xl: clamp(1.125rem, 0.95rem + 0.6vw, 1.4375rem);    /* 18 to 23 px */
+  --fs-lead: clamp(1.0625rem, 0.98rem + 0.3vw, 1.1875rem);      /* 17 to 19 px */
+  --fs-body: 1rem;                                              /* 16 px */
+  --fs-small: 0.875rem;                                         /* 14 px */
+  --fs-ui: 0.9375rem;                                           /* 15 px */
+  --fs-label: 0.8125rem;                                        /* 13 px */
+
+  /* Spacing scale */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-96: 96px;
+  --space-128: 128px;
+
+  /* Shape and controls */
+  --radius-s: 6px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --radius-m: 8px;
+  --control-h: 56px;
+  --control-h-s: 52px;
+
+  /* Grid: 1248 px content, 96 px desktop margins, 24 px mobile margins, 32 px gutter */
+  --content: 1248px;
+  --margin: clamp(24px, calc(24px + (100vw - 480px) * 0.075), 96px);
+  --gutter: 32px;
+  --header-h: 72px;
+  --section-pad: clamp(48px, 3vw + 36px, 96px);
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + var(--space-16));
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--color-panel);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: break-word;
+}
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, table { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+img, svg, canvas { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  color: var(--color-navy);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+h1, h2 { letter-spacing: -0.012em; }
+h1 { font-size: var(--fs-h1); line-height: 1.12; }
+h2 { font-size: var(--fs-h2); line-height: 1.14; }
+sub { font-size: 0.72em; line-height: 0; }
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+.skip-link {
+  position: absolute; left: var(--space-16); top: -100px; z-index: 100;
+  padding: var(--space-12) var(--space-16);
+  background: var(--color-navy); color: #fff; border-radius: var(--radius-s);
+  font-weight: 500; text-decoration: none;
+}
+.skip-link:focus { top: var(--space-12); }
+
+.container {
+  width: 100%;
+  max-width: calc(var(--content) + 2 * var(--margin));
+  margin-inline: auto;
+  padding-inline: var(--margin);
+}
+.section { padding-block: var(--section-pad); }
+.section--tint { background: var(--color-bg); }
+
+/* Unfilled content: visible on purpose, so nothing ships unnoticed. */
+.ph {
+  display: inline-block;
+  padding: 1px 6px;
+  border: 1px dashed var(--color-text-secondary);
+  border-radius: 4px;
+  background: rgba(67, 140, 203, 0.06);
+  color: var(--color-text);
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.8125em;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.5;
+  text-transform: none;
+  overflow-wrap: anywhere;
+}
+/* Temporary data: reads as normal text, with a dotted underline so it is not mistaken for a measured value. */
+.ph--temp {
+  display: inline;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px dotted var(--color-text-secondary);
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+}
+
+.section-head { margin-bottom: var(--space-48); }
+.section-head h2 { margin-top: var(--space-24); }
+.section-head .lead { margin-top: var(--space-16); }
+.lead { font-size: var(--fs-lead); line-height: 1.55; color: var(--color-text-secondary); max-width: 46em; }
+/* The supplied "AeroTherm™" word mark set in a line of text (img/aerotherm-tm.webp). Its letters stand on the text's
+   baseline: the image runs 2.9% of its height below them, where the round letters overshoot. */
+.wordmark { display: inline-block; width: auto; height: 0.85em; vertical-align: -0.025em; }
+.nobr { white-space: nowrap; }   /* the word mark and the comma after it stay on one line */
+/* On navy the light copy of the word mark is used (img/aerotherm-tm-light.webp, white where the supplied one is grey).
+   The comparison's switch holds both and shows the one that suits each button's state. */
+.compare__switch .wordmark--light,
+.compare__switch button[aria-pressed="true"] .wordmark:not(.wordmark--light) { display: none; }
+.compare__switch button[aria-pressed="true"] .wordmark--light { display: inline-block; }
+.note { font-size: var(--fs-small); color: var(--color-text-secondary); }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: space-between; gap: var(--space-16);
+  min-height: var(--control-h); padding: 0 20px;
+  border: 1px solid var(--color-navy); border-radius: var(--radius-s);
+  font-family: var(--font-body); font-size: 1rem; font-weight: 500; line-height: 1.2;
+  text-decoration: none; cursor: pointer;
+  transition: background-color 160ms var(--ease), color 160ms var(--ease), border-color 160ms var(--ease);
+}
+.btn--primary { background: var(--color-navy); color: #fff; }
+.btn--primary:hover { background: #1B3D5F; border-color: #1B3D5F; }
+.btn--outline { background: var(--color-panel); color: var(--color-navy); }
+.btn--outline:hover { background: #EAF1F6; }
+.btn[disabled] { opacity: 0.55; cursor: not-allowed; }
+.btn__arrow { width: 16px; height: 16px; flex: none; }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--color-panel);
+}
+.site-header__inner {
+  position: relative;
+  display: flex; align-items: center; gap: var(--space-24);
+  min-height: var(--header-h);
+}
+.site-header__inner::after {
+  content: ""; position: absolute; left: var(--margin); right: var(--margin); bottom: 0;
+  height: 1px; background: var(--color-rule);
+}
+.logo { display: inline-flex; align-items: center; flex: none; }
+.logo img { display: block; width: auto; height: 36px; }
+.site-nav { margin-left: auto; }
+.site-nav ul { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-24); }
+.site-nav a, .footer-nav a {
+  display: inline-block; padding: var(--space-8) 0;
+  font-size: var(--fs-small); font-weight: 500; color: var(--color-text); text-decoration: none;
+}
+.site-nav a:hover, .footer-nav a:hover, .lang a:hover { color: var(--color-navy); text-decoration: underline; text-underline-offset: 4px; }
+.site-nav a[aria-current] { color: var(--color-navy); box-shadow: inset 0 -2px 0 var(--color-blue); }
+.lang { display: flex; align-items: center; gap: 4px; font-size: 0.75rem; font-weight: 500; color: var(--color-text-secondary); }
+.lang a { padding: var(--space-8) 2px; color: var(--color-text-secondary); text-decoration: none; }
+.lang a[aria-current="true"] { color: var(--color-navy); }
+.nav-toggle { display: none; }
+
+/* Wide screens: the logo at the left; the menu (Home to Contact us) and the language switch at the right. */
+@media (min-width: 1024px) {
+  .logo img { height: 40px; }
+  .lang { margin-left: var(--space-8); }
+}
+@media (min-width: 1200px) { .logo img { height: 46px; } }
+
+/* Collapsed menu below 1024 px. Without JavaScript the links simply wrap under the bar. */
+@media (max-width: 1023.98px) {
+  .site-header__inner { flex-wrap: wrap; gap: var(--space-8) var(--space-16); }
+  .logo { margin-right: auto; padding-block: 18px; }
+  .site-nav { order: 5; width: 100%; margin: 0; padding-bottom: var(--space-12); }
+
+  .js .nav-toggle {
+    order: 4;
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 48px; height: 48px; margin-right: -12px; padding: 0;
+    background: none; border: 0; border-radius: var(--radius-s); cursor: pointer; color: var(--color-navy);
+  }
+  .js .lang { order: 3; margin-right: var(--space-16); }
+  .nav-toggle__bars, .nav-toggle__bars::before, .nav-toggle__bars::after {
+    display: block; width: 24px; height: 2px; border-radius: 1px; background: currentColor;
+    transition: transform 200ms var(--ease), opacity 200ms var(--ease);
+  }
+  .nav-toggle__bars { position: relative; }
+  .nav-toggle__bars::before, .nav-toggle__bars::after { content: ""; position: absolute; left: 0; }
+  .nav-toggle__bars::before { top: -8px; }
+  .nav-toggle__bars::after { top: 8px; }
+  .nav-toggle[aria-expanded="true"] .nav-toggle__bars { background: transparent; }
+  .nav-toggle[aria-expanded="true"] .nav-toggle__bars::before { transform: translateY(8px) rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] .nav-toggle__bars::after { transform: translateY(-8px) rotate(-45deg); }
+
+  .js .site-nav {
+    display: none;
+    position: absolute; left: 0; right: 0; top: 100%; width: auto;
+    padding: var(--space-8) var(--margin) var(--space-24);
+    background: var(--color-panel); border-bottom: 1px solid var(--color-rule);
+    box-shadow: 0 16px 24px -16px rgba(16, 42, 67, 0.18);
+    max-height: calc(100vh - var(--header-h)); overflow-y: auto;
+  }
+  .js .site-nav.is-open { display: block; }
+  .js .site-nav ul { display: block; }
+  .js .site-nav li + li { border-top: 1px solid var(--color-rule-soft); }
+  .js .site-nav a { display: block; padding: var(--space-16) 0; font-size: 1.0625rem; color: var(--color-navy); }
+  .js .site-nav a[aria-current] { box-shadow: none; }
+}
+
+/* ---------- Hero ---------- */
+.hero { background: var(--color-bg); padding-block: var(--space-48) var(--space-48); }
+.hero h1 { margin-top: var(--space-24); max-width: 20em; }
+.hero__grid { display: grid; gap: var(--space-32); margin-top: var(--space-32); }
+.hero__lead { font-size: var(--fs-lead-xl); line-height: 1.5; color: var(--color-text); }
+.hero__sub { margin-top: var(--space-16); font-size: clamp(1rem, 0.96rem + 0.15vw, 1.0625rem); line-height: 1.55; color: var(--color-text-secondary); }
+.hero__sub strong { color: var(--color-navy); font-weight: 500; }
+.hero__actions { display: grid; gap: var(--space-16); margin-top: var(--space-32); }
+.hero__figure figcaption {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-8) var(--space-16);
+  margin-top: var(--space-12);
+}
+@media (min-width: 960px) {
+  .hero { padding-bottom: var(--space-64); }
+  .hero__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-48); align-items: center; margin-top: var(--space-48); }
+  .hero__text { max-width: 400px; }
+  .hero__figure { width: 100%; max-width: 660px; justify-self: end; }
+}
+
+/* ---------- How-it-works videos (3D renders; the poster is the still for no-JS and reduced motion) ---------- */
+.prop {
+  position: relative;
+  aspect-ratio: 13 / 10;
+  background: var(--color-bg);
+  overflow: hidden;
+}
+.prop__video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; background: var(--color-bg); }
+
+.icon-btn {
+  display: inline-flex; align-items: center; gap: var(--space-8);
+  min-height: 36px; padding: 0 var(--space-12);
+  background: transparent; border: 1px solid var(--color-rule); border-radius: var(--radius-s);
+  font-size: var(--fs-label); font-weight: 500; color: var(--color-text); cursor: pointer;
+}
+.icon-btn:hover { border-color: var(--color-text-secondary); color: var(--color-navy); }
+.icon-btn svg { width: 12px; height: 12px; flex: none; }
+.i-play, .is-paused .i-pause { display: none; }
+.is-paused .i-play { display: block; }
+.no-js .icon-btn, .no-js .compare__controls { display: none; }
+
+/* ---------- Icons (192-unit grid, 4.5-unit stroke: 1.5 px lines at 64 px) ---------- */
+.icon { width: 64px; height: 64px; flex: none; color: var(--color-text-secondary); overflow: visible; }
+.icon--l { width: 96px; height: 96px; }
+.icon .ln { fill: none; stroke: currentColor; stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
+.icon .ln-blue { fill: none; stroke: currentColor; stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
+.icon .dot-blue, .icon .dot-warm { fill: currentColor; }
+/* Icons are static: only the diagrams that explain a mechanism move. */
+.ic-mol { transform: translate(var(--ax), var(--ay)); }
+
+/* ---------- About ---------- */
+.about__grid { display: grid; gap: var(--space-32); }
+.about__grid h2 { margin-top: var(--space-24); }
+.about__body p { font-size: var(--fs-lead); line-height: 1.6; color: var(--color-text-secondary); }
+.about__body p + p { margin-top: var(--space-24); }
+.features { display: grid; margin-top: var(--space-48); }
+.feature { display: flex; align-items: center; gap: var(--space-24); padding-block: var(--space-16); border-top: 1px solid var(--color-rule); }
+.feature:last-child { border-bottom: 1px solid var(--color-rule); }
+.feature h3, .rd-item h3 { font-size: var(--fs-item-title); font-weight: 500; letter-spacing: 0; line-height: 1.3; }
+.feature p, .rd-item p { margin-top: var(--space-4); font-size: var(--fs-small); color: var(--color-text-secondary); }
+@media (min-width: 900px) {
+  .about__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gutter); }
+  .about__body { padding-top: var(--space-48); }
+  .features { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); margin-top: var(--space-64); }
+  .feature, .feature:last-child { border: 0; padding: 0; gap: var(--space-24); }
+}
+
+/* ---------- Cards ---------- */
+.card {
+  background: var(--color-panel); border: 1px solid var(--color-rule-soft); border-radius: var(--radius-m);
+  padding: var(--space-24);
+}
+.card > h3, .card > h4, .card__head h3 {
+  font-size: var(--fs-card-title); font-weight: 500; line-height: 1.2;
+}
+.card__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-8) var(--space-16); }
+.tag {
+  color: var(--color-blue-text);
+  font-family: var(--font-body); font-size: var(--fs-label); font-weight: 500; white-space: nowrap;
+}
+.card-grid { display: grid; gap: var(--space-24); }
+@media (min-width: 820px) {
+  .card-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-24) var(--gutter); }
+}
+
+/* ---------- Technology: one event, two outcomes ---------- */
+.compare { margin-top: var(--space-64); }
+.compare__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-8) var(--space-24); margin-bottom: var(--space-24); }
+.compare__head h3 { font-size: var(--fs-h3); line-height: 1.15; }
+.compare .card .prop { margin-top: var(--space-16); }
+.compare .card p { margin-top: var(--space-16); font-size: var(--fs-small); color: var(--color-text); }
+.compare__controls {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--space-12) var(--space-16);
+  margin-top: var(--space-24); padding: var(--space-12) var(--space-16);
+  background: var(--color-panel); border: 1px solid var(--color-rule-soft); border-radius: var(--radius-m);
+}
+.compare__controls .btn { min-height: var(--control-h-s); min-width: 116px; justify-content: center; gap: var(--space-12); font-size: var(--fs-ui); }
+.compare__controls .btn svg { width: 16px; height: 16px; }
+/* The stage line has a row of its own; the script gives it the height of its longest text (--stage-h on .compare). */
+.compare__stage { grid-column: 1 / -1; max-width: 62em; font-size: var(--fs-small); color: var(--color-text); min-height: 1.55em; text-wrap: pretty; }
+.compare__stage b { color: var(--color-navy); font-weight: 600; }
+.compare__still { display: none; margin-top: var(--space-24); }
+.reduced-motion .compare__still { display: block; }
+.compare__note { margin-top: var(--space-24); }
+
+/* Scrubber */
+.scrubber {
+  -webkit-appearance: none; appearance: none;
+  width: 100%; height: var(--control-h-s); margin: 0; background: transparent; cursor: pointer;
+}
+.scrubber::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--color-blue) var(--fill, 0%), #8FA6B5 var(--fill, 0%)); }
+.scrubber::-moz-range-track { height: 4px; border-radius: 2px; background: #8FA6B5; }
+.scrubber::-moz-range-progress { height: 4px; border-radius: 2px; background: var(--color-blue); }
+.scrubber::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 24px; height: 24px; margin-top: -10px; border-radius: 50%;
+  background: var(--color-navy); border: 3px solid #fff; box-shadow: 0 0 0 1px var(--color-navy);
+}
+.scrubber::-moz-range-thumb {
+  width: 16px; height: 16px; border-radius: 50%;
+  background: var(--color-navy); border: 3px solid #fff; box-shadow: 0 0 0 1px var(--color-navy);
+}
+.scrubber:focus-visible { outline-offset: 0; border-radius: var(--radius-s); }
+
+/* ---------- Product ---------- */
+.product__grid { display: grid; gap: var(--space-48); }
+.product__intro h2 { margin-top: var(--space-24); }
+.product__intro .lead { margin-top: var(--space-24); color: var(--color-text); max-width: 30em; }
+.product__intro .lead + p { margin-top: var(--space-16); max-width: 34em; }
+.product__figure { margin-top: var(--space-32); max-width: 480px; }
+.product__figure figcaption { margin-top: var(--space-12); }
+.spec { background: var(--color-bg); border: 1px solid var(--color-rule); border-radius: var(--radius-m); padding: var(--space-24); }
+.spec h3 { font-size: var(--fs-card-title); font-weight: 500; }
+.spec > p { margin-top: var(--space-8); font-size: var(--fs-small); color: var(--color-text-secondary); }
+.spec table { width: 100%; margin-top: var(--space-24); border-collapse: collapse; }
+.spec th, .spec td { padding: var(--space-16) 0; border-top: 1px solid var(--color-rule); vertical-align: middle; font-size: var(--fs-body); }
+.spec th { text-align: left; font-weight: 400; color: var(--color-text); padding-right: var(--space-16); }
+.spec td { text-align: right; }
+.spec td .ph { white-space: nowrap; }
+.spec td .ph--temp { white-space: normal; }
+/* Phones: label above value, so a long token never squeezes its label */
+@media (max-width: 479.98px) {
+  .spec tbody tr { display: block; padding: var(--space-12) 0; border-top: 1px solid var(--color-rule); }
+  .spec tbody th, .spec tbody td { display: block; padding: 0; border: 0; text-align: left; }
+  .spec tbody td { margin-top: var(--space-8); }
+}
+.spec tr.is-edge th { color: var(--color-navy); font-weight: 500; }
+@media (min-width: 900px) {
+  .product__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr); gap: var(--space-64); align-items: start; }
+  .spec { margin-top: var(--space-48); padding: var(--space-32) var(--space-32) var(--space-24); }
+}
+/* Product page: the text and the still share the first row, and the specification table takes the full width below. */
+.spec--grades thead th { padding: 0 0 var(--space-12); border-top: 0; font-size: var(--fs-small); font-weight: 500; color: var(--color-text-secondary); }
+.spec--grades .spec__grade, .spec--grades .spec__val { text-align: center; font-variant-numeric: tabular-nums; }
+.spec--grades .spec__method { text-align: left; padding-right: var(--space-16); font-size: var(--fs-small); color: var(--color-text-secondary); }
+.spec__note { margin-top: 0; padding-top: var(--space-16); border-top: 1px solid var(--color-rule); }
+.page-hero__actions { margin-top: var(--space-32); }
+@media (max-width: 719.98px) {
+  .spec--grades thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .spec--grades tbody tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4) var(--space-12); padding: var(--space-12) 0; border-top: 1px solid var(--color-rule); }
+  .spec--grades tbody th, .spec--grades tbody td { display: block; padding: 0; border: 0; margin: 0; text-align: left; }
+  .spec--grades tbody th, .spec--grades tbody .spec__method, .spec--grades tbody td[colspan] { grid-column: 1 / -1; }
+  .spec--grades tbody .spec__method:empty { display: none; }
+  .spec--grades tbody .spec__val { margin-top: var(--space-4); text-align: left; }
+  .spec--grades tbody td[data-th]::before { content: attr(data-th); display: block; font-size: var(--fs-small); color: var(--color-text-secondary); }
+}
+@media (min-width: 900px) {
+  .product__grid--stack { grid-template-columns: minmax(0, 1fr); gap: var(--space-64); }
+  .product__grid--stack .product__intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr); gap: var(--space-64); align-items: center; }
+  .product__grid--stack .product__intro > p { max-width: 30em; font-size: var(--fs-lead-xl); }
+  .product__grid--stack .product__figure { margin-top: 0; max-width: none; }
+  .product__grid--stack .spec { margin-top: 0; }
+  .spec--grades tbody th { width: 40%; }
+  .spec--grades .spec__method { width: 22%; }
+}
+
+/* ---------- Test data: charts ---------- */
+.evidence__tag { margin-top: var(--space-16); white-space: normal; }
+.chart { display: flex; flex-direction: column; }
+/* The one-line reading under a chart's title */
+.kappa__figure { margin-top: var(--space-16); font-family: var(--font-heading); font-size: 1.375rem; font-weight: 500; color: var(--color-navy); }
+.kappa__figure small { display: block; margin-top: var(--space-4); font-family: var(--font-body); font-size: var(--fs-label); font-weight: 400; color: var(--color-text-secondary); }
+.chart__legend { display: flex; flex-wrap: wrap; gap: var(--space-8) var(--space-24); margin-top: var(--space-24); font-size: var(--fs-small); color: var(--color-text); }
+.chart__legend li { display: flex; align-items: center; gap: var(--space-8); }
+.chart__key { width: 20px; height: 0; border-top: 3px solid var(--key); border-radius: 2px; flex: none; }
+.chart__key.is-dashed { border-top-style: dashed; border-top-width: 2px; }
+.chart__svg { display: block; width: 100%; max-width: 480px; height: auto; margin-top: var(--space-16); overflow: visible; }
+.chart__svg text { font-family: var(--font-body); font-size: 12.5px; fill: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
+@media (max-width: 479.98px) { .chart__svg text { font-size: 15px; } }
+.chart__details { margin-top: var(--space-8); font-size: var(--fs-small); }
+.chart__details summary { display: inline-block; padding: var(--space-8) 0; color: var(--color-blue-text); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.chart__table { width: 100%; margin-top: var(--space-8); border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.chart__table th, .chart__table td { padding: var(--space-8) var(--space-8) var(--space-8) 0; border-top: 1px solid var(--color-rule-soft); text-align: right; font-weight: 400; vertical-align: bottom; }
+.chart__table th:first-child { text-align: left; }
+.chart__table thead th { color: var(--color-text-secondary); font-size: var(--fs-label); border-top: 0; }
+.chart .note { margin-top: auto; padding-top: var(--space-16); }
+.methods dl { margin-top: var(--space-24); }
+.methods dl div { display: grid; gap: var(--space-4); padding: var(--space-16) 0; border-top: 1px solid var(--color-rule); }
+.methods dt { color: var(--color-text-secondary); font-size: var(--fs-small); }
+.methods dd { margin: 0; color: var(--color-navy); }
+@media (min-width: 480px) {
+  .methods dl div { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: var(--space-16); align-items: baseline; }
+}
+
+/* ---------- Comparison table ---------- */
+.cmp { overflow-x: auto; border: 1px solid var(--color-rule-soft); border-radius: var(--radius-m); background: var(--color-bg); }
+.cmp table { width: 100%; min-width: 520px; border-collapse: collapse; }
+.cmp th, .cmp td { padding: var(--space-16) var(--space-24); text-align: left; font-weight: 400; border-top: 1px solid var(--color-rule); }
+.cmp thead th { border-top: 0; font-family: var(--font-heading); font-weight: 500; color: var(--color-navy); }
+.cmp tbody th { color: var(--color-text); }
+.cmp td { color: var(--color-navy); font-variant-numeric: tabular-nums; }
+.cmp .is-ours { background: var(--color-panel); box-shadow: inset 1px 0 0 var(--color-rule), inset -1px 0 0 var(--color-rule); }
+.cmp thead .is-ours { box-shadow: inset 1px 0 0 var(--color-rule), inset -1px 0 0 var(--color-rule), inset 0 3px 0 var(--color-blue); }
+@media (max-width: 599.98px) {
+  .cmp table { min-width: 0; font-size: var(--fs-small); }
+  .cmp th, .cmp td { padding: var(--space-12); }
+}
+.cmp__note { margin-top: var(--space-16); }
+
+/* ---------- Applications: the five positions ----------
+   One card with the five places the board can go, from between the cells to the ESS container wall, each with a
+   3D still (design-claude/render3d/scene_scope.py). The stills are on the page colour, and so is their frame, so
+   a picture has no edge of its own. The card is on the home page as a strip (.scope--photo) and on Applications
+   with one large still (.scope--stage, see below).
+   No item has a visible border, and the core position has no blue edge or bar: in December 2026 the owner asked
+   for a grey box in their place, under the pointer on the home page and on the selected item on Applications.
+   The transparent border only keeps the items the size they were. */
+.scope { padding: var(--space-16); }
+.scope__title { padding: var(--space-8) var(--space-8) 0; font-size: var(--fs-card-title); line-height: 1.2; letter-spacing: 0; }
+.scope__steps { display: grid; gap: var(--space-12); }
+.scope__title + .scope__steps { margin-top: var(--space-24); }
+.scope__steps > li {
+  display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: var(--space-12); align-items: center;
+  padding: var(--space-12); border: 1px solid transparent; border-radius: var(--radius-s);
+}
+.scope__steps h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-12); font-size: var(--fs-item-title); line-height: 1.3; }
+.scope__steps p { margin-top: var(--space-4); font-size: var(--fs-small); color: var(--color-text-secondary); }
+.scope__fig { overflow: hidden; border-radius: var(--radius-s); background: var(--color-bg); }
+.scope__fig img { width: 100%; height: auto; }
+/* Home, phones: a small still beside each text */
+@media (max-width: 639.98px) { .scope--photo .scope__steps > li { grid-template-columns: 112px minmax(0, 1fr); } }
+/* Home: with a mouse (.has-mouse on <html>, set by main.js) and above the phone layout, the item under the pointer
+   gets a grey box, and its grey line of text, hidden until then, fades in. The text keeps its place, so nothing
+   moves, and it is hidden by opacity only, so a screen reader still reads it. Touch screens, phones and pages
+   without JavaScript show every text. */
+@media (min-width: 640px) {
+  .has-mouse .scope--photo .scope__steps > li { transition: background-color 200ms var(--ease); }
+  .has-mouse .scope--photo .scope__steps > li:hover { background: var(--color-hover); }
+  .has-mouse .scope--photo .scope__steps p { opacity: 0; transition: opacity 200ms var(--ease); }
+  .has-mouse .scope--photo .scope__steps > li:hover p { opacity: 1; }
+}
+@media (min-width: 640px) {
+  .scope { padding: var(--space-24); }
+  .scope__title { padding: 0; }
+  .scope__steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-16); }
+  .scope__steps > li { grid-template-columns: minmax(0, 1fr); align-content: start; padding: var(--space-16); }
+  .scope__steps p { margin-top: var(--space-8); }
+}
+/* Two columns: the core position takes the first row, and the four custom positions pair up under it. */
+@media (min-width: 640px) and (max-width: 1199.98px) {
+  .scope__steps > li.is-core { grid-column: 1 / -1; grid-template-columns: 240px minmax(0, 1fr); gap: var(--space-24); align-items: center; }
+}
+/* Home, a narrower desktop: the four custom positions stand in one row under the core one. In two columns their
+   stills, which are 4:3, would be half the card wide each and the strip would run well past the screen's height. */
+@media (min-width: 1024px) and (max-width: 1199.98px) {
+  .scope--photo .scope__steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .scope--photo .scope__steps > li:not(.is-core) h3 { flex-direction: column; align-items: flex-start; gap: 2px; }
+}
+/* Five across: the columns are narrow, so every tag sits on its own line under the name. */
+@media (min-width: 1200px) {
+  .scope__steps { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .scope__steps h3 { flex-direction: column; align-items: flex-start; gap: 2px; }
+}
+/* Home, from 1024 px: a wider strip with larger stills and text. In December 2026 the owner asked for the card to
+   grow into the page's side margins, with the stills 1.3 to 1.4 times as wide and the text to match. The card
+   leaves the text column and stops about 20 px from each side of the screen (100vw counts a 15 px scrollbar, so
+   56 px less than that), and at 1456 px, where a still is 260 px wide. To give the stills the room, the space
+   round the items is smaller: 12 px inside the card and inside an item, and no gap between the columns. A still
+   comes out 1.29 times (on a 1440 px screen) to 1.35 times (from 1512 px) as wide as it was, and every text is
+   1.3 times its size (--strip-zoom). Below 1024 px the strip is as it was. */
+@media (min-width: 1024px) {
+  .scope--photo {
+    --strip-w: max(100%, min(100vw - 56px, 1456px)); --strip-zoom: 1.3;
+    width: var(--strip-w); margin-inline: calc((100% - var(--strip-w)) / 2); padding: var(--space-12);
+  }
+  .scope--photo .scope__steps { gap: var(--space-8) 0; }
+  .scope--photo .scope__steps > li { padding: var(--space-12); }
+  .scope--photo .scope__steps h3 { font-size: calc(var(--fs-item-title) * var(--strip-zoom)); }
+  .scope--photo .scope__steps .tag { font-size: calc(var(--fs-label) * var(--strip-zoom)); }
+  .scope--photo .scope__steps p { font-size: calc(var(--fs-small) * var(--strip-zoom)); }
+}
+@media (min-width: 1024px) and (max-width: 1199.98px) {
+  .scope--photo .scope__steps > li.is-core { grid-template-columns: 312px minmax(0, 1fr); }
+}
+/* Applications: phones show a small still beside each text; from 640 px the still stands above its text. From
+   1024 px one large still stands beside the list and shows the position that is selected: the first one to begin
+   with, then the one under the pointer, the one clicked, or the one holding the focus (main.js). */
+@media (max-width: 639.98px) {
+  .scope--stage .scope__steps > li { grid-template-columns: minmax(112px, 38%) minmax(0, 1fr); align-items: start; }
+}
+@media (min-width: 640px) and (max-width: 1023.98px) {
+  .scope--stage .scope__steps > li.is-core { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .scope--stage .scope__steps {
+    position: relative; grid-template-columns: minmax(0, 1fr); align-content: center; gap: var(--space-8);
+    min-height: 460px; padding-left: calc(58% + var(--space-24));
+  }
+  .scope--stage .scope__steps > li,
+  .scope--stage .scope__steps > li.is-core {
+    display: block; grid-column: auto; padding: var(--space-12) var(--space-16); cursor: pointer;
+    transition: background-color 200ms var(--ease);
+  }
+  /* The selected position: a grey box, no border. A mouse selects on entering, so hover looks the same. Here every
+     text shows all the time. */
+  .scope--stage .scope__steps > li:hover,
+  .scope--stage .scope__steps > li.is-active { background: var(--color-hover); }
+  .scope--stage .scope__steps h3 { flex-direction: row; align-items: baseline; gap: 0 var(--space-12); }
+  .scope--stage .scope__steps p { margin-top: var(--space-4); }
+  .scope--stage .scope__fig {
+    position: absolute; top: 0; bottom: 0; left: 0; width: 58%;
+    opacity: 0; visibility: hidden; transition: opacity 320ms var(--ease), visibility 0s linear 320ms;
+  }
+  .scope--stage .scope__fig img { width: 100%; height: 100%; object-fit: contain; }
+  .scope--stage .scope__steps > li.is-active .scope__fig { opacity: 1; visibility: visible; transition-delay: 0s; }
+}
+/* A narrower desktop: half and half, so the text column is not squeezed into a long list */
+@media (min-width: 1024px) and (max-width: 1199.98px) {
+  .scope--stage .scope__steps { padding-left: calc(50% + var(--space-24)); }
+  .scope--stage .scope__fig { width: 50%; }
+}
+
+/* ---------- Applications: what to tell us, and the two buttons ---------- */
+.checks { max-width: 52em; border-bottom: 1px solid var(--color-rule); }
+.checks > div { display: grid; gap: var(--space-4) var(--space-24); padding-block: var(--space-16); border-top: 1px solid var(--color-rule); }
+.checks dt { font-family: var(--font-heading); font-size: var(--fs-item-title); font-weight: 500; line-height: 1.3; color: var(--color-navy); }
+.checks dd { margin: 0; color: var(--color-text-secondary); }
+@media (min-width: 640px) {
+  .checks > div { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); align-items: baseline; }
+}
+.fit__actions { margin-top: var(--space-48); }
+
+/* ---------- FAQ ---------- */
+.faq { max-width: 860px; border-bottom: 1px solid var(--color-rule); }
+.faq details { border-top: 1px solid var(--color-rule); }
+.faq summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-16); padding: var(--space-24) 0; font-family: var(--font-heading); font-size: var(--fs-item-title); font-weight: 500; color: var(--color-navy); cursor: pointer; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; width: 10px; height: 10px; flex: none; margin-right: var(--space-4); border-right: 2px solid var(--color-blue-text); border-bottom: 2px solid var(--color-blue-text); transform: rotate(45deg); transition: transform 0.2s var(--ease); }
+.faq details[open] summary::after { transform: rotate(-135deg); }
+.faq details p { padding: 0 var(--space-32) var(--space-24) 0; max-width: 68ch; }
+.faq a { color: var(--color-blue-text); text-underline-offset: 3px; }
+
+/* ---------- Applications ---------- */
+.app-card { padding: var(--space-16); }
+.app-card__img { background: var(--color-bg); border-radius: 4px; overflow: hidden; }
+.app-card__img img { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; }
+.app-card__body { display: flex; align-items: flex-start; gap: var(--space-16); padding: var(--space-16) var(--space-8) var(--space-8); }
+.app-card__body h3 { font-family: var(--font-heading); font-size: var(--fs-card-title); font-weight: 500; line-height: 1.25; }
+.app-card__body p { margin-top: var(--space-8); color: var(--color-text-secondary); }
+.app-card__body .icon { margin-top: -8px; }
+.applications .note { margin-top: var(--space-24); }
+.link { color: var(--color-blue-text); font-weight: 500; text-underline-offset: 3px; }
+/* A wide card: the picture on one side, what goes where on the other. */
+.app-card--wide { display: grid; gap: var(--space-8); }
+.app-card figcaption.note { margin-top: var(--space-12); padding-inline: var(--space-8); }
+.places { padding-inline: var(--space-8); }
+.places > div { padding-block: var(--space-16); border-top: 1px solid var(--color-rule); }
+.places > div:first-child { border-top: 0; }
+.places dt { font-family: var(--font-heading); font-size: var(--fs-item-title); font-weight: 500; line-height: 1.3; color: var(--color-navy); }
+.places dd { margin: var(--space-4) 0 0; color: var(--color-text-secondary); }
+@media (min-width: 900px) {
+  .app-card--wide { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-32); align-items: center; }
+  .places { padding-inline: 0 var(--space-16); }
+}
+
+/* ---------- R&D and quality ---------- */
+.rd__grid { display: grid; gap: var(--space-32); }
+.rd__grid h2 { margin-top: var(--space-24); }
+.rd__grid .lead { margin-top: var(--space-24); color: var(--color-text); max-width: 31em; }
+.rd__figure img { width: 100%; background: var(--color-bg); border-radius: var(--radius-s); }
+.rd__figure figcaption { margin-top: var(--space-12); }
+.rd-items { display: grid; margin-top: var(--space-48); }
+.rd-item { display: flex; align-items: flex-start; gap: var(--space-16); padding-block: var(--space-24); border-top: 1px solid var(--color-rule); }
+.rd-item .icon { margin-top: -4px; }
+/* The four 3D stills (scene_rd.py). Each is composited on the section's own colour, so it needs no frame; the
+   negative margins take up the empty rim of the picture. */
+.rd-item__img { width: 96px; height: 96px; flex: none; margin: -12px 0 -12px -10px; }
+.rd-item h3 { font-family: var(--font-body); font-size: 1.0625rem; font-weight: 500; }
+.rd-item p { margin-top: var(--space-8); }
+.rd .note { margin-top: var(--space-16); }
+@media (min-width: 640px) {
+  .rd-items { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); }
+}
+@media (min-width: 900px) {
+  .rd__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gutter); align-items: start; }
+  .rd__figure { margin-top: var(--space-32); }
+}
+@media (min-width: 1200px) {
+  .rd-items { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: var(--space-64); }
+  /* four across, a column is too narrow for picture and text side by side: the picture goes on top */
+  .rd-item { flex-direction: column; gap: var(--space-8); }
+  .rd-item__img { width: 128px; height: 128px; margin: -8px 0 -4px -14px; }
+}
+
+/* ---------- News ---------- */
+.news-grid { display: grid; gap: var(--space-24); }
+.news-card { display: flex; flex-direction: column; min-height: 224px; }
+.news-card__cat { font-size: var(--fs-label); font-weight: 500; color: var(--color-text-secondary); }
+.news-card h3 { margin-top: var(--space-16); }
+.news-card h3 + p { margin-top: var(--space-24); color: var(--color-text-secondary); }
+.news-card__meta { margin-top: auto; padding-top: var(--space-16); }
+.news-card__meta > span { display: block; padding-top: var(--space-12); border-top: 1px solid var(--color-rule); font-size: 0.75rem; color: var(--color-text-secondary); }
+@media (min-width: 900px) {
+  .news-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+  .news-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }   /* two cards: no empty third column */
+}
+
+/* ---------- Contact: one button to the Google Form ---------- */
+.contact .lead { margin-top: var(--space-24); max-width: 36em; color: var(--color-text); }
+.contact__btn { margin-top: var(--space-32); min-width: 224px; }
+.contact__note { margin-top: var(--space-24); color: var(--color-text); }
+.contact__note a, .site-footer address a { color: var(--color-blue-text); text-underline-offset: 3px; overflow-wrap: anywhere; }
+@media (max-width: 559.98px) {
+  .contact__btn { width: 100%; }
+}
+
+/* ---------- Footer ---------- */
+.site-footer { background: var(--color-bg); }
+.site-footer__inner { display: grid; gap: var(--space-24); padding-block: var(--space-48); border-top: 1px solid var(--color-rule); }
+.site-footer .logo img { width: 208px; height: auto; }
+.site-footer address { margin-top: var(--space-24); font-style: normal; font-size: var(--fs-small); color: var(--color-text-secondary); }
+.footer-nav ul { display: flex; flex-wrap: wrap; gap: 0 var(--space-12); }
+.footer-nav li + li::before { content: "/"; margin-right: var(--space-12); color: var(--color-text-secondary); }
+.site-footer__legal { font-size: var(--fs-label); color: var(--color-text-secondary); }
+.site-footer__legal a { text-underline-offset: 3px; }
+.site-footer__legal p + p { margin-top: var(--space-8); }
+@media (min-width: 900px) {
+  .site-footer__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); column-gap: var(--space-64); }
+  .site-footer__brand { grid-row: span 2; }
+  .site-footer__legal { text-align: right; align-self: end; }
+}
+
+/* ---------- Korean page (ko/index.html) ----------
+   Hangul comes from Pretendard (assets/fonts/pretendard/), loaded only by the Korean page. */
+html:lang(ko) {
+  word-break: keep-all;                                    /* break between words, not inside them */
+  --fs-h1: clamp(2rem, 1.3rem + 2.7vw, 3rem);              /* Hangul reads larger than Latin at the same size */
+  --fs-h2: clamp(1.75rem, 1.22rem + 2vw, 2.625rem);
+  --fs-h3: clamp(1.625rem, 1.3rem + 1.2vw, 2.25rem);
+  --fs-card-title: clamp(1.3125rem, 1.24rem + 0.3vw, 1.5rem);
+}
+html:lang(ko) body { line-height: 1.65; }
+html:lang(ko) h1, html:lang(ko) h2, html:lang(ko) h3, html:lang(ko) h4 { line-height: 1.28; }
+html:lang(ko) h1, html:lang(ko) h2 { letter-spacing: -0.02em; }
+
+/* ---------- Review fixes: headings without eyebrows, facts, comparison, contact ---------- */
+/* Headings now open their blocks, with no eyebrow label above them. */
+.hero h1:first-child,
+.section-head > h2:first-child,
+.about__grid h2:first-child,
+.rd__grid h2:first-child,
+.product__intro > h2:first-child,
+.contact > h2:first-child { margin-top: 0; }
+
+/* Hero: the two buttons sit side by side. */
+.hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-12); max-width: none; }
+
+/* Marks an illustration of how something works, not data. */
+.fig-tag { font-size: var(--fs-label); font-weight: 500; color: var(--color-text-secondary); }
+
+/* About: three plain facts instead of an icon row. */
+.facts { display: grid; margin: var(--space-48) 0 0; }
+.facts > div { display: flex; justify-content: space-between; gap: var(--space-16); padding-block: var(--space-16); border-top: 1px solid var(--color-rule); }
+.facts > div:last-child { border-bottom: 1px solid var(--color-rule); }
+.facts dt { font-size: var(--fs-small); color: var(--color-text-secondary); }
+.facts dd { margin: 0; font-weight: 500; color: var(--color-navy); text-align: right; }
+@media (min-width: 900px) {
+  .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+  .facts > div, .facts > div:last-child { display: block; padding-block: var(--space-16) 0; border-bottom: 0; }
+  .facts dd { margin-top: var(--space-4); font-size: var(--fs-item-title); text-align: left; }
+}
+
+/* Comparison: the "illustration" tag right under the title, controls above the cards,
+   and on small screens one card at a time, switched on the same frame. */
+.compare__head { display: block; margin-bottom: var(--space-16); }
+.compare__head .fig-tag { margin-top: var(--space-8); }
+.compare__controls { margin-top: 0; margin-bottom: var(--space-24); }
+.compare__switch { display: none; }
+@media (max-width: 819.98px) {
+  .js .compare__switch { display: flex; margin-bottom: var(--space-12); border: 1px solid var(--color-navy); border-radius: var(--radius-s); overflow: hidden; }
+  .compare__switch button {
+    flex: 1 1 0; min-height: var(--control-h-s); padding: 0 var(--space-12);
+    border: 0; background: var(--color-panel); color: var(--color-navy);
+    font: 600 var(--fs-ui)/1.2 var(--font-body); cursor: pointer;
+  }
+  .compare__switch button + button { border-left: 1px solid var(--color-navy); }
+  .compare__switch button[aria-pressed="true"] { background: var(--color-navy); color: #fff; }
+  .compare[data-view="with"] .compare__card[data-side="without"],
+  .compare[data-view="without"] .compare__card[data-side="with"] { display: none; }
+}
+
+/* R&D: a text column with no photograph beside it (there are no photos of real specimens or tests yet); each of
+   the four items under it carries a small 3D still (.rd-item__img). */
+@media (min-width: 900px) {
+  .rd__grid--text { grid-template-columns: minmax(0, 46em); }
+}
+
+/* =====================================================================
+   Redesign: a home page and six sub-pages
+   Larger type and room, a full-height hero, a comparison driven by scrolling,
+   and one dark band for the key figures. The colors, fonts and logo are unchanged.
+   The thin pale board (aerogel color with its crisp edge) is the recurring mark:
+   it sits between the two outcomes, under the current menu item and beside "ours".
+   ===================================================================== */
+:root {
+  --fs-display: clamp(2.5rem, 1.2rem + 3.4vw, 3.75rem);     /* 40 to 60 px: the slogan on the home page */
+  --fs-h1: clamp(2.25rem, 1.3rem + 3vw, 3.75rem);           /* 36 to 60 px: page titles */
+  --fs-h2: clamp(1.9375rem, 1.25rem + 2.4vw, 3.25rem);      /* 31 to 52 px */
+  --section-pad: clamp(64px, 5vw + 40px, 136px);
+  --color-on-navy: #FFFFFF;
+  --color-on-navy-2: #B9CCDA;                               /* secondary text on navy, 8.9:1 */
+  --color-on-navy-rule: rgba(255, 255, 255, 0.16);
+}
+html:lang(ko) {
+  --fs-h1: clamp(2.125rem, 1.3rem + 2.7vw, 3.375rem);
+  --fs-h2: clamp(1.75rem, 1.2rem + 2.1vw, 2.875rem);
+}
+h1, h2 { letter-spacing: -0.022em; }
+.section-head { margin-bottom: var(--space-64); }
+.section-head .lead { margin-top: var(--space-24); font-size: var(--fs-lead-xl); }
+.section--flush { padding-top: 0; }
+
+/* Header: a translucent bar; its rule shows once the page has scrolled */
+.site-header { background: rgba(246, 249, 251, 0.93); -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px); }
+.site-header__inner::after { left: 0; right: 0; opacity: 0; transition: opacity 200ms var(--ease); }
+.site-header.is-scrolled .site-header__inner::after, .no-js .site-header__inner::after { opacity: 1; }
+.site-nav a { font-size: var(--fs-ui); }
+.site-nav a[aria-current] { box-shadow: inset 0 -3px 0 var(--color-aerogel-edge); }
+@media (min-width: 1024px) {
+  .site-nav ul { flex-wrap: nowrap; gap: var(--space-4) var(--space-32); }
+  .site-nav a { padding: var(--space-12) 0; white-space: nowrap; }
+}
+/* From 1024 to 1199 px the seven English links fit on one line only with tighter gaps */
+@media (min-width: 1024px) and (max-width: 1199.98px) { html:lang(en) .site-nav ul { column-gap: var(--space-24); } }
+@media (min-width: 1024px) and (max-width: 1099.98px) { html:lang(en) .site-nav ul { column-gap: var(--space-16); } }
+@media (max-width: 1023.98px) {
+  .js .site-nav { background: #fff; }
+}
+
+/* Text link with an arrow */
+.more {
+  display: inline-flex; align-items: center; gap: var(--space-12);
+  margin-top: var(--space-48); padding-bottom: var(--space-4);
+  border-bottom: 1px solid currentColor;
+  font-weight: 500; color: var(--color-navy); text-decoration: none;
+}
+.more .btn__arrow { transition: transform 200ms var(--ease); }
+.more:hover .btn__arrow { transform: translateX(4px); }
+
+/* ---------- Navy hero (Home): a navy first screen; the 3D clip runs toward the right edge ----------
+   By default the clip is a loop with a play/pause button. Where the script in <head> sets .scroll-hero on <html>
+   (a wide, tall screen, with reduced motion as well), the hero pins under the header and scrolling moves the
+   clip, AeroTherm coming down between the cells. The clip's frames are composited on this navy; the mask fades
+   the frame edges, so a decoder that shows the navy a shade off leaves no visible rectangle.
+   The headline is the company's slogan, the same English line in both languages, sized to make two lines of even
+   length where there is room ("Thermal Solutions / for Safer Batteries"). */
+.hero--dark { padding-block: 0; background: var(--color-navy); color: var(--color-on-navy-2); }
+.hero__pin { position: relative; overflow: hidden; padding-block: var(--space-32) var(--space-48); }
+.hero--dark .hero__inner { display: grid; gap: var(--space-32); }
+.hero--dark h1 { font-size: var(--fs-display); max-width: 11.5em; text-wrap: balance; color: var(--color-on-navy); }
+.hero--dark h1, html:lang(ko) .hero--dark h1 { line-height: 1.1; letter-spacing: -0.03em; }   /* an English line on the Korean page too */
+.hero--dark .hero__lead { margin-top: var(--space-32); max-width: 24em; color: var(--color-on-navy); }
+.hero--dark .hero__sub { max-width: 30em; color: var(--color-on-navy-2); }
+.hero--dark .hero__sub strong { color: var(--color-on-navy); }
+.hero--dark .hero__actions { margin-top: var(--space-32); }
+.hero--dark .btn--primary { background: #fff; border-color: #fff; color: var(--color-navy); }
+.hero--dark .btn--primary:hover { background: #DCE8F0; border-color: #DCE8F0; }
+.hero--dark .btn--outline { background: transparent; border-color: rgba(255, 255, 255, 0.55); color: #fff; }
+.hero--dark .btn--outline:hover { background: rgba(255, 255, 255, 0.1); border-color: #fff; }
+.hero--dark :focus-visible { outline-color: #fff; }
+.hero--dark .prop, .hero--dark .prop__video { background: none; }
+.hero--dark .prop {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
+  mask-composite: intersect;
+}
+.hero--dark .fig-tag { color: var(--color-on-navy-2); }
+.hero--dark .icon-btn { border-color: rgba(255, 255, 255, 0.3); color: var(--color-on-navy-2); }
+.hero--dark .icon-btn:hover { border-color: #fff; color: #fff; }
+.hero__stage, .hero__scroll { display: none; }
+@media (min-width: 960px) {
+  .hero__pin { display: flex; align-items: center; min-height: calc(100vh - var(--header-h)); min-height: calc(100svh - var(--header-h)); padding-block: var(--space-48) var(--space-96); }
+  .hero--dark .hero__inner { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0; align-items: center; }
+  .hero--dark .hero__text { position: relative; z-index: 1; max-width: none; }
+  .hero--dark h1 { width: max-content; }
+  .hero--dark .hero__figure { width: 116%; max-width: none; justify-self: start; }
+  .hero--dark .hero__figure figcaption { padding-inline: 8% 14%; }
+}
+@media (min-width: 1500px) {
+  .hero--dark .hero__inner { max-width: calc(1440px + 2 * var(--margin)); }
+}
+@media (max-width: 959.98px) {
+  .hero--dark .hero__figure { margin-inline: calc(var(--margin) * -0.5); }
+}
+/* Pinned: the section is taller than the screen, and the pin stays under the header while it scrolls past.
+   The clip is hidden until its first frame is ready; until then the same frame shows as a still behind it. */
+.scroll-hero .hero--dark { height: 320vh; }   /* 6.7 s of clip at the pace the first 4.4 s had in 250vh */
+.scroll-hero .hero__pin {
+  position: sticky; top: var(--header-h); min-height: 0;
+  height: calc(100vh - var(--header-h)); height: calc(100svh - var(--header-h));
+  padding-block: var(--space-32) var(--space-64);
+}
+.scroll-hero .hero--dark h1 { font-size: min(var(--fs-display), 8vh); }   /* the pin is one screen tall: on a short screen the headline gives way first */
+.scroll-hero .hero--dark .hero__lead, .scroll-hero .hero--dark .hero__actions { margin-top: var(--space-24); }
+.scroll-hero .hero--dark .hero__figure { width: min(116%, calc((100vh - var(--header-h) - 190px) * 1.3)); }
+.scroll-hero .hero--dark .prop { background: url("../img/hero-dark-start.webp") center / cover no-repeat; }
+.scroll-hero .hero--dark .prop__video { opacity: 0; }
+.scroll-hero .hero--dark .is-live .prop__video { opacity: 1; }
+.scroll-hero .hero__figure .icon-btn { display: none; }
+/* The hint is true only where scrolling drives the clip */
+.scroll-hero .hero__scroll {
+  position: absolute; left: var(--margin); bottom: var(--space-32);
+  display: inline-flex; align-items: center; gap: var(--space-8);
+  font-size: var(--fs-small); font-weight: 500; color: var(--color-on-navy-2); text-decoration: none;
+}
+.scroll-hero .hero__scroll:hover { color: #fff; }
+.scroll-hero .hero__scroll svg { width: 14px; height: 14px; }
+/* The step line always has a row of its own: sharing the tag's row when it was short made the figure jump */
+.scroll-hero .hero__stage { display: block; flex: 0 0 100%; font-size: var(--fs-small); color: var(--color-on-navy); }
+.scroll-hero .hero__figure figcaption::after {
+  content: ""; flex: 0 0 100%; height: 2px; margin-top: var(--space-4);
+  background: linear-gradient(90deg, #fff calc(var(--p, 0) * 100%), var(--color-on-navy-rule) 0);
+}
+
+/* ---------- Sub-page title block ---------- */
+.page-hero { background: var(--color-bg); padding-block: clamp(48px, 6vw, 112px) clamp(40px, 4.5vw, 80px); }
+.page-hero h1 { font-size: var(--fs-h1); line-height: 1.1; max-width: 17em; }
+html:lang(ko) .page-hero h1 { line-height: 1.24; }
+.page-hero .lead { margin-top: var(--space-24); font-size: var(--fs-lead-xl); max-width: 38em; }
+
+/* ---------- One fault, two outcomes ----------
+   By default this is the ordinary comparison player. On wide screens (with reduced motion as well) the script adds
+   .is-scroll: the block pins to the screen and scrolling moves both clips through the fault together. */
+.scene { background: var(--color-bg); padding-block: var(--section-pad); }
+.scene .compare { margin-top: 0; }
+.scene .compare__head h2 { font-size: var(--fs-h2); }
+.scene.is-scroll { height: 340vh; padding-block: 0; }
+.scene.is-scroll .scene__pin { position: sticky; top: 0; display: flex; align-items: center; height: 100vh; padding-top: var(--header-h); }
+.scene.is-scroll .scene__pin > .container { width: 100%; }
+.scene.is-scroll .compare { display: flex; flex-direction: column; }
+.scene.is-scroll .compare__head { margin-bottom: var(--space-24); }
+.scene.is-scroll .compare__switch, .scene.is-scroll .compare__still,
+.scene.is-scroll .compare__controls .btn, .scene.is-scroll .scrubber { display: none; }
+.scene.is-scroll .card-grid {
+  position: relative; order: 1; gap: var(--space-64);
+  /* What is left of the screen after the title, the labels and the stage line (as tall as its longest text) */
+  width: 100%; max-width: calc((100vh - var(--header-h) - 280px - var(--stage-h, 36px)) * 2.6 + 64px); margin-inline: auto;
+}
+/* A dark grey line between the two outcomes. It was a pale blue bar drawn like a board until December 2026; the
+   owner found that unsuitable for a divider between two clips and asked for a plain line. */
+.scene.is-scroll .card-grid::before {
+  content: ""; position: absolute; left: 50%; top: 14%; bottom: 12%; width: 1px;
+  background: var(--color-text);
+}
+.scene.is-scroll .compare__card { padding: 0; border: 0; background: none; }
+.scene.is-scroll .compare__card h3 { font-family: var(--font-body); font-size: var(--fs-ui); font-weight: 500; text-align: center; color: var(--color-text); }
+.scene.is-scroll .compare__card .prop { margin-top: var(--space-8); }
+.scene.is-scroll .compare__card p { display: none; }
+.scene.is-scroll .compare__controls {
+  order: 2; display: block; margin: var(--space-24) 0 0; padding: 0 0 var(--space-16);
+  border: 0; border-radius: 0;
+  background: linear-gradient(90deg, var(--color-navy) calc(var(--p, 0) * 100%), var(--color-rule) 0) left bottom / 100% 2px no-repeat;
+}
+.scene.is-scroll .compare__stage { font-size: var(--fs-lead); color: var(--color-text); min-height: 1.6em; }
+.scene.is-scroll .compare__stage b { margin-right: var(--space-8); font-family: var(--font-heading); font-size: var(--fs-card-title); font-weight: 500; }
+
+/* ---------- Key figures: the one dark band ---------- */
+.figures { background: var(--color-navy); color: var(--color-on-navy-2); padding-block: var(--section-pad); }
+.figures__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-12) var(--space-32); }
+.figures h2 { color: var(--color-on-navy); }
+.figures .tag { color: #9CC4E4; white-space: normal; }
+.figures__grid { display: grid; gap: var(--space-32) var(--gutter); margin-top: var(--space-64); }
+.figures__grid > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: var(--space-12); padding-top: var(--space-24); border-top: 1px solid var(--color-on-navy-rule); }
+.figures dt { font-size: var(--fs-small); line-height: 1.5; max-width: 22em; }
+.figures dd { color: var(--color-on-navy); white-space: nowrap; }
+.figures dd b { font-family: var(--font-heading); font-size: clamp(3rem, 1.9rem + 3.4vw, 5rem); font-weight: 500; line-height: 1; letter-spacing: -0.035em; font-variant-numeric: tabular-nums; }
+.figures dd span span { font-size: var(--fs-lead); color: var(--color-on-navy-2); }
+.figures .ph--temp { border-bottom: 0; }
+.figures .ph--temp b { border-bottom: 1px dotted rgba(255, 255, 255, 0.5); }
+.figures .more { color: var(--color-on-navy); margin-top: var(--space-64); }
+@media (min-width: 560px) { .figures__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .figures__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* ---------- Ruled text blocks (Home, Product) ---------- */
+.briefs { display: grid; gap: var(--space-32) var(--gutter); margin-top: var(--space-48); }
+.briefs > div { padding-top: var(--space-24); border-top: 1px solid var(--color-rule); }
+.briefs h3 { font-size: var(--fs-card-title); line-height: 1.25; }
+.briefs p { margin-top: var(--space-12); color: var(--color-text-secondary); max-width: 34em; }
+@media (min-width: 820px) { .briefs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Product, custom options: the same ruled blocks right under the section heading, four across on wide screens. */
+.section-head + .briefs { margin-top: 0; }
+@media (min-width: 1100px) { .briefs--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* Home, what the company does: three blocks, each ending in a link; the links share one line across the row.
+   Three do not sit well in two columns, so they stay in one column until there is room for all three. */
+@media (min-width: 820px) and (max-width: 899.98px) { .briefs--3 { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 900px) { .briefs--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.briefs--3 > div { display: flex; flex-direction: column; align-items: flex-start; }
+.briefs--3 p { margin-bottom: var(--space-24); }
+.briefs--3 .more { margin-top: auto; }
+/* Home, technology in one line: the link follows the section heading at the heading's own distance. */
+.section-head + .more { margin-top: 0; }
+
+/* ---------- Company ---------- */
+.about__body--solo { max-width: 46em; }
+
+/* ---------- Resources: document rows ---------- */
+.doclist { border-bottom: 1px solid var(--color-rule); }
+.doclist li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-16) var(--space-32); padding-block: var(--space-32); border-top: 1px solid var(--color-rule); }
+.doclist h3 { font-size: var(--fs-card-title); line-height: 1.25; }
+.doclist p { margin-top: var(--space-8); color: var(--color-text-secondary); }
+.doclist .more { margin-top: 0; }
+
+/* ---------- Renders on Applications and Product ---------- */
+/* Applications, ESS: a second row of cards under the wide card. */
+.app-more { margin-top: var(--space-24); }
+/* Product, custom options: a close-up beside the four ruled blocks. */
+.custom__grid { display: grid; gap: var(--space-32) var(--gutter); }
+.custom__figure img { width: 100%; height: auto; border-radius: var(--radius-m); }
+.custom__figure figcaption { margin-top: var(--space-12); }
+.custom__grid .briefs { margin-top: 0; }
+@media (min-width: 960px) { .custom__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; } }
+
+/* ---------- Applications: scenario cards (hypothetical cases, each labelled as a scenario) ---------- */
+@media (min-width: 1100px) { .card-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-24) var(--gutter); } }
+.scenario__clip { margin-bottom: var(--space-24); }
+.scenario__clip .prop { border-radius: var(--radius-s); }
+.scenario__clip figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-8) var(--space-16); margin-top: var(--space-8); }
+.scenario h3 { margin-top: var(--space-8); }
+.scenario dl { margin-top: var(--space-24); }
+.scenario dl > div { display: grid; gap: var(--space-4); padding-block: var(--space-16); border-top: 1px solid var(--color-rule); }
+.scenario dl > div:last-child { padding-bottom: 0; }
+.scenario dt { font-size: var(--fs-small); font-weight: 500; color: var(--color-navy); }
+.scenario dd { margin: 0; color: var(--color-text-secondary); }
+
+/* ---------- Product: sources under the comparison table, and the standards table ---------- */
+.cmp sup { margin-left: 2px; font-size: 0.6875em; color: var(--color-text-secondary); }
+.cmp__sources { margin-top: var(--space-16); font-size: var(--fs-small); color: var(--color-text-secondary); }
+.cmp__sources ol { margin: var(--space-4) 0; padding-left: 1.4em; list-style: decimal; }
+.cmp__sources a { color: var(--color-blue-text); text-underline-offset: 3px; }
+.cmp--std table { min-width: 720px; }
+.cmp--std tbody th { font-weight: 500; color: var(--color-navy); white-space: nowrap; }
+.cmp--std td { color: var(--color-text); }
+.cmp--std td:nth-child(n+3) { white-space: nowrap; }
+/* Below 720 px each standard is a block: its name and status on one line, then what it covers and what is tested.
+   Before this the table scrolled sideways and the status column started off screen. The table's parts carry ARIA
+   roles in the markup, because a browser may drop table semantics once the rows are grids. */
+@media (max-width: 719.98px) {
+  .cmp--std table { min-width: 0; }
+  .cmp--std thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .cmp--std tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-4) var(--space-16); padding: var(--space-16); border-top: 1px solid var(--color-rule); }
+  .cmp--std tbody tr:first-child { border-top: 0; }
+  .cmp--std tbody th, .cmp--std td { display: block; padding: 0; border: 0; white-space: normal; }
+  .cmp--std td:nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
+  .cmp--std td:nth-child(3) { grid-column: 1 / -1; grid-row: 3; font-size: var(--fs-small); color: var(--color-text-secondary); }
+  .cmp--std td:nth-child(4) { grid-column: 2; grid-row: 1; text-align: right; }
+}
+
+/* ---------- Resources: two links in one document row ---------- */
+.doclist__links { display: flex; flex-wrap: wrap; gap: var(--space-8) var(--space-32); }
+
+/* ---------- Contact: a larger close ---------- */
+.contact h2 { font-size: var(--fs-h1); }
+.contact .lead { font-size: var(--fs-lead-xl); }
+
+/* ---------- Entrance: blocks below the first screen fade up once ---------- */
+.reveal { opacity: 0; transform: translateY(16px); transition: opacity 600ms var(--ease), transform 600ms var(--ease); }
+.reveal.is-in { opacity: 1; transform: none; }
+
+/* ---------- Reduced motion: no autoplay anywhere; figures rest in a readable state ----------
+   The two scroll-driven clips (the hero on Home, the comparison on Technology) are not autoplay and stay on: they
+   move only as far as the reader scrolls. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

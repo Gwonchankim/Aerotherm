@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ko" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>기술 | AeroTherm</title>
+<meta name="description" content="셀 하나에서 열폭주가 시작됐을 때 AeroTherm™을 적용한 배터리와 적용하지 않은 배터리가 어떻게 달라지는지 나란히 보여 줍니다. 각형·파우치 셀 사이부터 모듈, 팩, ESS 컨테이너 벽체까지 적용할 수 있습니다.">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:type" content="website">
+<meta property="og:title" content="기술 | AeroTherm">
+<meta property="og:description" content="셀 하나에서 열폭주가 시작됐을 때 AeroTherm™을 적용한 배터리와 적용하지 않은 배터리가 어떻게 달라지는지 나란히 보여 줍니다. 각형·파우치 셀 사이부터 모듈, 팩, ESS 컨테이너 벽체까지 적용할 수 있습니다.">
+<script>document.documentElement.className = 'js';</script>
+<script>
+/* Preload the two fonts. Font preloads must be CORS requests, which browsers refuse for file:// pages,
+   so the links are added only when the page comes from a server; from disk the fonts load through @font-face. */
+if (location.protocol !== 'file:') {
+  ['../assets/fonts/Manrope.woff2', '../assets/fonts/Inter.woff2'].forEach(function (href) {
+    var link = document.createElement('link');
+    link.rel = 'preload'; link.as = 'font'; link.type = 'font/woff2'; link.crossOrigin = 'anonymous'; link.href = href;
+    document.head.appendChild(link);
+  });
+}
+</script>
+<link rel="stylesheet" href="../assets/fonts/pretendard/pretendard.css">
+<link rel="stylesheet" href="../assets/css/styles.css">
+<link rel="icon" href="../assets/img/favicon.png" type="image/png">
+</head>
+<body id="top" class="page page--sub">
+<!-- chrome:header:start -->
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="logo" href="index.html" aria-label="AeroTherm, 홈으로"><img src="../assets/img/logo.webp" width="581" height="144" alt="AeroTherm"></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="nav-toggle__bars" aria-hidden="true"></span>
+      <span class="visually-hidden">메뉴 열기</span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="주 메뉴">
+      <ul>
+        <li><a href="index.html">홈</a></li>
+        <li><a href="technology.html" aria-current="page">기술</a></li>
+        <li><a href="product.html">제품</a></li>
+        <li><a href="applications.html">적용 분야</a></li>
+        <li><a href="resources.html">자료실</a></li>
+        <li><a href="company.html">회사</a></li>
+        <li><a href="contact.html" lang="en">Contact us</a></li>
+      </ul>
+    </nav>
+    <div class="lang" role="group" aria-label="언어">
+      <a href="technology.html" lang="ko" hreflang="ko" aria-current="true" aria-label="한국어, 현재 언어">KO</a>
+      <span aria-hidden="true">/</span>
+      <a href="../technology.html" lang="en" hreflang="en" aria-label="English">EN</a>
+    </div>
+  </div>
+</header>
+<!-- chrome:header:end -->
+
+<main id="main">
+
+  <!-- ============ Title block ============ -->
+  <section class="page-hero" aria-labelledby="hero-title">
+    <div class="container">
+      <h1 id="hero-title">열폭주는 한 셀에서 멈춰야 합니다</h1>
+      <p class="lead"><span class="nobr"><img class="wordmark" src="../assets/img/aerotherm-tm.webp" width="672" height="104" alt="AeroTherm™">을</span> 전기차와 ESS 등에 적용하면 뛰어난 단열 효과로 열폭주 전파를 막을 수 있습니다. 각형·파우치 셀 사이부터 모듈, 팩, ESS 컨테이너 벽체까지 적용할 수 있습니다.</p>
+    </div>
+  </section>
+
+  <!-- ============ One fault, two outcomes (pinned and driven by scrolling on wide screens) ============ -->
+  <section class="scene" id="scene" data-scene aria-labelledby="scene-title">
+    <div class="scene__pin">
+      <div class="container">
+        <div class="compare" id="comparison" data-compare>
+          <div class="compare__head">
+            <h2 id="scene-title">같은 현상, 두 가지 다른 결과</h2>
+            <p class="fig-tag">적용 개념도 · 시험 결과가 아닙니다.</p>
+          </div>
+          <div class="compare__switch" role="group" aria-label="보기 선택"><button type="button" data-show="without" aria-pressed="false"><img class="wordmark" src="../assets/img/aerotherm-tm.webp" width="672" height="104" alt="AeroTherm™"><img class="wordmark wordmark--light" src="../assets/img/aerotherm-tm-light.webp" width="672" height="104" alt="AeroTherm™"> 미적용</button><button type="button" data-show="with" aria-pressed="true"><img class="wordmark" src="../assets/img/aerotherm-tm.webp" width="672" height="104" alt="AeroTherm™"><img class="wordmark wordmark--light" src="../assets/img/aerotherm-tm-light.webp" width="672" height="104" alt="AeroTherm™"> 적용</button></div>
+          <div class="compare__controls" role="group" aria-label="영상 제어">
+            <button class="btn btn--outline" type="button" data-toggle>
+              <svg class="i-pause" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true" focusable="false"><rect x="1.5" y="1" width="3" height="10" rx="1"/><rect x="7.5" y="1" width="3" height="10" rx="1"/></svg>
+              <svg class="i-play" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true" focusable="false"><path d="M2.5 1.2v9.6a.6.6 0 0 0 .9.5l8-4.8a.6.6 0 0 0 0-1l-8-4.8a.6.6 0 0 0-.9.5z"/></svg>
+              <span data-toggle-label>일시정지</span><span class="visually-hidden"> (두 영상 모두)</span>
+            </button>
+            <input class="scrubber" type="range" min="0" max="8.6" step="0.05" value="0" aria-label="사고 진행 위치, 두 영상 공통" data-scrub>
+            <p class="compare__stage" data-stage aria-hidden="true"></p>
+          </div>
+          <div class="card-grid card-grid--2">
+            <article class="card compare__card" data-side="without">
+              <h3><img class="wordmark" src="../assets/img/aerotherm-tm.webp" width="672" height="104" alt="AeroTherm™"> 미적용</h3>
+              <div class="prop" data-variant="without">
+                <video class="prop__video" width="624" height="480" muted loop playsinline preload="none" poster="../assets/img/compare-without-poster.webp" aria-label="AeroTherm™이 없는 경우의 영상: 파우치형 배터리 셀 다섯 개가 빈 틈을 두고 서 있습니다. 가운데 셀이 열폭주로 달아오르고, 열이 이웃 셀로, 다시 바깥 셀로 번져 다섯 셀이 모두 달아오릅니다.">
+                  <source src="../assets/video/compare-without-scrub.mp4" type="video/mp4">
+                </video>
+              </div>
+              <p><span class="nobr"><img class="wordmark" src="../assets/img/aerotherm-tm.webp" width="672" height="104" alt="AeroTherm™">이</span> 없으면 열이 이웃 셀로 차례로 번지는 구조</p>
+            </article>
+            <article class="card compare__card" data-side="with">
+              <h3><img class="wordmark" src="../assets/img/aerotherm-tm.webp" width="672" height="104" alt="AeroTherm™"> 적용</h3>
+              <div class="prop" data-variant="with">
+                <video class="prop__video" width="624" height="480" muted loop playsinline preload="none" poster="../assets/img/compare-with-poster.webp" aria-label="AeroTherm™을 적용한 경우의 영상: AeroTherm™ 네 장이 같은 파우치 셀 다섯 개 사이로 하나씩 내려와 끼워집니다. 가운데 셀이 열폭주로 달아오르지만 열은 양쪽 AeroTherm™에서 멈추고, 이웃 셀은 파란색을 유지합니다.">
+                  <source src="../assets/video/compare-with-scrub.mp4" type="video/mp4">
+                </video>
+              </div>
+              <p><span class="nobr"><img class="wordmark" src="../assets/img/aerotherm-tm.webp" width="672" height="104" alt="AeroTherm™">이</span> 이웃 셀로 전달되는 열을 줄이도록 설계한 구조</p>
+            </article>
+          </div>
+          <p class="compare__still note">동작 줄이기 설정이 켜져 있어 정지 화면으로 시작합니다. 재생 버튼을 누르면 영상을 볼 수 있습니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- chrome:footer:start -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__inner">
+      <div class="site-footer__brand">
+        <a class="logo" href="index.html" aria-label="AeroTherm, 홈으로"><img src="../assets/img/logo.webp" width="581" height="144" loading="lazy" alt="AeroTherm"></a>
+        <address>경기도 평택시 고덕국제2로 35, <span class="nobr">파피에르고덕 215·216호</span><br><a href="mailto:contact@aerotherm.co.kr">contact@aerotherm.co.kr</a></address>
+      </div>
+      <nav class="footer-nav" aria-label="바닥글 메뉴">
+        <ul>
+          <li><a href="technology.html" aria-current="page">기술</a></li>
+          <li><a href="product.html">제품</a></li>
+          <li><a href="applications.html">적용 분야</a></li>
+          <li><a href="resources.html">자료실</a></li>
+          <li><a href="company.html">회사</a></li>
+          <li><a href="contact.html" lang="en">Contact us</a></li>
+        </ul>
+      </nav>
+      <div class="site-footer__legal">
+        <p>© 2026 AeroTherm</p>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- chrome:footer:end -->
+
+<script defer src="../assets/js/main.js"></script>
+</body>
+</html>

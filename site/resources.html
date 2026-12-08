@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resources | AeroTherm</title>
+<meta name="description" content="Test data, material comparison, frequently asked questions and news in one place.">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Resources | AeroTherm">
+<meta property="og:description" content="Test data, material comparison, frequently asked questions and news in one place.">
+<script>document.documentElement.className = 'js';</script>
+<script>
+/* Preload the two fonts. Font preloads must be CORS requests, which browsers refuse for file:// pages,
+   so the links are added only when the page comes from a server; from disk the fonts load through @font-face. */
+if (location.protocol !== 'file:') {
+  ['assets/fonts/Manrope.woff2', 'assets/fonts/Inter.woff2'].forEach(function (href) {
+    var link = document.createElement('link');
+    link.rel = 'preload'; link.as = 'font'; link.type = 'font/woff2'; link.crossOrigin = 'anonymous'; link.href = href;
+    document.head.appendChild(link);
+  });
+}
+</script>
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+</head>
+<body id="top" class="page page--sub">
+<!-- chrome:header:start -->
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="logo" href="index.html" aria-label="AeroTherm, home"><img src="assets/img/logo.webp" width="581" height="144" alt="AeroTherm"></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="nav-toggle__bars" aria-hidden="true"></span>
+      <span class="visually-hidden">Open menu</span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main menu">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="technology.html">Technology</a></li>
+        <li><a href="product.html">Product</a></li>
+        <li><a href="applications.html">Applications</a></li>
+        <li><a href="resources.html" aria-current="page">Resources</a></li>
+        <li><a href="company.html">Company</a></li>
+        <li><a href="contact.html">Contact us</a></li>
+      </ul>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <a href="ko/resources.html" lang="ko" hreflang="ko" aria-label="한국어">KO</a>
+      <span aria-hidden="true">/</span>
+      <a href="resources.html" lang="en" hreflang="en" aria-current="true" aria-label="English, current language">EN</a>
+    </div>
+  </div>
+</header>
+<!-- chrome:header:end -->
+
+<main id="main">
+
+  <section class="page-hero" aria-labelledby="resources-title">
+    <div class="container">
+      <h1 id="resources-title">Resources</h1>
+      <p class="lead">Test data, material comparison, frequently asked questions and news in one place.</p>
+    </div>
+  </section>
+
+  <section class="section" id="documents" aria-labelledby="documents-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="documents-title">Test documents</h2>
+      </div>
+      <ul class="doclist">
+        <li><div><h3>Test data</h3><p>Hot-plate, high-temperature conductivity and compression results with their conditions</p></div><a class="more" href="product.html#evidence">View<svg class="btn__arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a></li>
+        <li><div><h3>Material comparison</h3><p>AT-1000 next to published specifications of commercial aerogel insulation</p></div><a class="more" href="product.html#compare">View<svg class="btn__arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a></li>
+        <li><div><h3>Data sheet (preliminary)</h3><p>The AT-1000 specification and test conditions on one page. The values are temporary and will be replaced by measured ones</p></div><div class="doclist__links"><a class="more" href="assets/docs/aerotherm-at-1000-datasheet-en.pdf" download>Download PDF<svg class="btn__arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a><a class="more" href="datasheet.html">View on screen<svg class="btn__arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a></div></li>
+        <li><div><h3>Test videos</h3><p>Videos of the hot-plate test and the cell-to-cell propagation test will be posted here once they are filmed</p></div><span class="tag">In preparation</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="faq-title">Frequently asked questions</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>What is thermal runaway propagation?</summary>
+          <p>When one cell fails, it heats itself beyond control and releases that heat to its neighbors. If they reach their own runaway temperature, the failure spreads through the module. Stopping it between cells keeps it to one cell.</p>
+        </details>
+        <details>
+          <summary><span>Where does <span class="nobr"><img class="wordmark" src="assets/img/aerotherm-tm.webp" width="672" height="104" alt="AeroTherm™"> go?</span></span></summary>
+          <p>Its core position is between neighboring cells, covering the broad faces of prismatic or pouch cells. For module barriers, pack lids, ESS racks and container walls it is fitted to the customer’s design. <a href="applications.html">Applications</a> shows each position.</p>
+        </details>
+        <details>
+          <summary>How is it different from commercial aerogel insulation?</summary>
+          <p>Both are insulation built on silica aerogel. <img class="wordmark" src="assets/img/aerotherm-tm.webp" width="672" height="104" alt="AeroTherm™"> is designed to insulate at the thin gauges that fit between cells, up to thermal-runaway temperatures. <a href="product.html#compare">The comparison table</a> puts the published figures side by side.</p>
+        </details>
+        <details>
+          <summary>Isn’t aerogel weak at high temperature?</summary>
+          <p>The thermal conductivity of plain silica aerogel climbs quickly as the temperature rises. <img class="wordmark" src="assets/img/aerotherm-tm.webp" width="672" height="104" alt="AeroTherm™"> is developed to keep insulating in exactly that range. <span class="ph ph--temp" data-token="faq" title="Temporary value">Conductivity up to 800 °C and the 600 °C hot-plate result are under <a href="product.html#evidence">test results</a>. The range above 800 °C and shrinkage after long exposure will be published once they are measured.</span></p>
+        </details>
+        <details>
+          <summary>Doesn’t it shed a lot of dust?</summary>
+          <p>Aerogel materials can shed dust when they are handled. <span class="ph ph--temp" data-token="custom_finish" title="Temporary value">That is why it can also be supplied film-encapsulated or with an adhesive layer.</span> <span class="ph ph--temp" data-token="faq" title="Temporary value">The amount of dust will be published as a figure once the measuring method is fixed.</span></p>
+        </details>
+        <details>
+          <summary>Does it insulate less when it is compressed?</summary>
+          <p>Between cells the insulation is pressed by the assembly and by the cells swelling. <span class="ph ph--temp" data-token="spec_conductivity_pressed" title="Temporary value">Pressed at 0.9 MPa, its thermal conductivity at 25 °C is 0.026 W/m·K.</span> Stress against compression and recovery after repeated compression are under <a href="product.html#evidence">compression test results</a>.</p>
+        </details>
+        <details>
+          <summary>Which thicknesses and sizes are available?</summary>
+          <p><span class="ph ph--temp" data-token="faq" title="Temporary value">Thicknesses from 1.0 to 5.0 mm, cut to the cell size up to 300 × 150 mm.</span></p>
+        </details>
+        <details>
+          <summary>How is the performance checked?</summary>
+          <p><span class="ph ph--temp" data-token="faq" title="Temporary value">Room-temperature and high-temperature conductivity, a 600 °C hot-plate test and a compression test. A cell-to-cell propagation test is the next step.</span></p>
+        </details>
+        <details>
+          <summary>How do I send a technical inquiry?</summary>
+          <p>Use <a href="contact.html">the contact form</a> and tell us the cell format and size, the thickness you want and the operating temperature. You can also write to <a href="mailto:contact@aerotherm.co.kr">contact@aerotherm.co.kr</a>.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="news" aria-labelledby="news-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="news-title">News and milestones</h2>
+      </div>
+      <div class="news-grid news-grid--2">
+        <article class="card news-card">
+          <p class="news-card__cat">Company</p>
+          <h3>Founded in <time datetime="2026-10">October 2026</time></h3>
+          <p>AeroTherm is founded in Pyeongtaek, Gyeonggi-do, Republic of Korea, to research and develop <span class="nobr"><img class="wordmark" src="assets/img/aerotherm-tm.webp" width="672" height="104" alt="AeroTherm™">,</span> nano-silica aerogel insulation.</p>
+          <div class="news-card__meta"><span>Company milestone</span></div>
+        </article>
+        <article class="card news-card">
+          <p class="news-card__cat">Research</p>
+          <h3><span class="ph ph--temp" data-token="news_2_title" title="Temporary value">First hot-plate evaluation of the 2 mm specimen</span></h3>
+          <p><span class="ph ph--temp" data-token="news_2_summary" title="Temporary value">The 2 mm specimen went through its first 600 °C hot-plate test. The results set the direction for the next composition.</span></p>
+          <div class="news-card__meta"><span><span class="ph ph--temp" data-token="news_2_date" title="Temporary value">November 2026</span></span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- chrome:footer:start -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__inner">
+      <div class="site-footer__brand">
+        <a class="logo" href="index.html" aria-label="AeroTherm, home"><img src="assets/img/logo.webp" width="581" height="144" loading="lazy" alt="AeroTherm"></a>
+        <address>Units 215 and 216, Papier Godeok, <span class="nobr">35 Godeokgukje 2-ro,</span> <span class="nobr">Pyeongtaek-si,</span> <span class="nobr">Gyeonggi-do,</span> <span class="nobr">Republic of Korea</span><br><a href="mailto:contact@aerotherm.co.kr">contact@aerotherm.co.kr</a></address>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <ul>
+          <li><a href="technology.html">Technology</a></li>
+          <li><a href="product.html">Product</a></li>
+          <li><a href="applications.html">Applications</a></li>
+          <li><a href="resources.html" aria-current="page">Resources</a></li>
+          <li><a href="company.html">Company</a></li>
+          <li><a href="contact.html">Contact us</a></li>
+        </ul>
+      </nav>
+      <div class="site-footer__legal">
+        <p>© 2026 AeroTherm</p>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- chrome:footer:end -->
+
+<script defer src="assets/js/main.js"></script>
+</body>
+</html>

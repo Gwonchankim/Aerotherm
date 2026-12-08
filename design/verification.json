@@ -1,0 +1,101 @@
+{
+  "checks": {
+    "icons/rnd.gif uses one global palette": true,
+    "icons/rnd.gif has the shared light background": true,
+    "icons/rnd.gif frame count": true,
+    "icons/rnd.gif loops": true,
+    "icons/barrier.gif uses one global palette": true,
+    "icons/barrier.gif has the shared light background": true,
+    "icons/barrier.gif frame count": true,
+    "icons/barrier.gif loops": true,
+    "icons/ev.gif uses one global palette": true,
+    "icons/ev.gif has the shared light background": true,
+    "icons/ev.gif frame count": true,
+    "icons/ev.gif loops": true,
+    "icons/ess.gif uses one global palette": true,
+    "icons/ess.gif has the shared light background": true,
+    "icons/ess.gif frame count": true,
+    "icons/ess.gif loops": true,
+    "loading.gif uses one global palette": true,
+    "loading.gif has the shared light background": true,
+    "loading.gif frame count": true,
+    "loading.gif loops": true,
+    "Propagation GIFs replaced with design-claude/ version; its checks all pass (design-claude/verification.json)": true
+  },
+  "animations": {
+    "propagation-with.gif": {
+      "width": 1200,
+      "height": 675,
+      "frames": 64,
+      "frameDelayMs": 50,
+      "holdFrame": 60,
+      "holdFrameDelayMs": 1550,
+      "cycleMs": 4700,
+      "globalPalette": true,
+      "bytes": 3869394
+    },
+    "propagation-without.gif": {
+      "width": 1200,
+      "height": 675,
+      "frames": 64,
+      "frameDelayMs": 50,
+      "holdFrame": 60,
+      "holdFrameDelayMs": 1550,
+      "cycleMs": 4700,
+      "globalPalette": true,
+      "bytes": 4425546
+    },
+    "icons/rnd.gif": {
+      "width": 192,
+      "height": 192,
+      "frames": 40,
+      "frameDelayMs": 60,
+      "lastFrameDelayMs": 60,
+      "cycleMs": 2400,
+      "globalPalette": true,
+      "bytes": 56877
+    },
+    "icons/barrier.gif": {
+      "width": 192,
+      "height": 192,
+      "frames": 40,
+      "frameDelayMs": 60,
+      "lastFrameDelayMs": 60,
+      "cycleMs": 2400,
+      "globalPalette": true,
+      "bytes": 67004
+    },
+    "icons/ev.gif": {
+      "width": 192,
+      "height": 192,
+      "frames": 40,
+      "frameDelayMs": 60,
+      "lastFrameDelayMs": 60,
+      "cycleMs": 2400,
+      "globalPalette": true,
+      "bytes": 60749
+    },
+    "icons/ess.gif": {
+      "width": 192,
+      "height": 192,
+      "frames": 40,
+      "frameDelayMs": 60,
+      "lastFrameDelayMs": 60,
+      "cycleMs": 2400,
+      "globalPalette": true,
+      "bytes": 62985
+    },
+    "loading.gif": {
+      "width": 480,
+      "height": 160,
+      "frames": 48,
+      "frameDelayMs": 50,
+      "lastFrameDelayMs": 50,
+      "cycleMs": 2400,
+      "globalPalette": true,
+      "bytes": 68082
+    }
+  },
+  "status": "passed",
+  "method": "Decoded GIF metadata, palettes and pixels; raster dimensions; hero identity; sampled heat states; board-masked opening comparison. Visual review performed separately."
+}
