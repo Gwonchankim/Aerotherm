@@ -872,7 +872,7 @@ h1, h2 { letter-spacing: -0.022em; }
 .hero--dark .icon-btn:hover { border-color: #fff; color: #fff; }
 .hero__stage, .hero__scroll { display: none; }
 @media (min-width: 960px) {
-  .hero__pin { display: flex; align-items: center; min-height: calc(100vh - var(--header-h)); min-height: calc(100svh - var(--header-h)); padding-block: var(--space-48) var(--space-96); }
+  .hero__pin { display: flex; align-items: center; min-height: calc(100vh - var(--header-h)); min-height: calc(100svh - var(--header-h)); padding-block: var(--space-32) var(--space-48); }
   .hero--dark .hero__inner { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0; align-items: center; }
   .hero--dark .hero__text { position: relative; z-index: 1; max-width: none; }
   .hero--dark h1 { width: max-content; }
@@ -891,11 +891,20 @@ h1, h2 { letter-spacing: -0.022em; }
 .scroll-hero .hero__pin {
   position: sticky; top: var(--header-h); min-height: 0;
   height: calc(100vh - var(--header-h)); height: calc(100svh - var(--header-h));
-  padding-block: var(--space-32) var(--space-64);
+  padding-block: var(--space-16) var(--space-48);
 }
 .scroll-hero .hero--dark h1 { font-size: min(var(--fs-display), 8vh); }   /* the pin is one screen tall: on a short screen the headline gives way first */
 .scroll-hero .hero--dark .hero__lead, .scroll-hero .hero--dark .hero__actions { margin-top: var(--space-24); }
-.scroll-hero .hero--dark .hero__figure { width: min(116%, calc((100vh - var(--header-h) - 190px) * 1.3)); }
+/* The clip is as large as the screen's height allows. From 1280 px, where the column is narrower than that, it reaches up to
+   96 px to the left of its column, over the frame's empty left edge, instead of leaving the space above and below it empty.
+   Below 1280 px the headline's right end is too near the first cell for that. */
+.scroll-hero .hero--dark .hero__figure { width: min(116%, calc((100vh - var(--header-h) - 150px) * 1.3)); }
+@media (min-width: 1280px) {
+  .scroll-hero .hero--dark .hero__figure {
+    --fw: min(calc(116% + 96px), calc((100vh - var(--header-h) - 150px) * 1.3));
+    width: var(--fw); margin-left: min(0px, calc(116% - var(--fw)));
+  }
+}
 .scroll-hero .hero--dark .prop { background: url("../img/hero-dark-start.webp") center / cover no-repeat; }
 .scroll-hero .hero--dark .prop__video { opacity: 0; }
 .scroll-hero .hero--dark .is-live .prop__video { opacity: 1; }
@@ -914,21 +923,9 @@ h1, h2 { letter-spacing: -0.022em; }
   content: ""; flex: 0 0 100%; height: 2px; margin-top: var(--space-4);
   background: linear-gradient(90deg, #fff calc(var(--p, 0) * 100%), var(--color-on-navy-rule) 0);
 }
-/* The line at the top of the hero (the owner's request, December 2026: the top of the page looked empty).
-   Below 960 px it stands in the flow above the headline. From 960 px it is placed at the top of the hero, at the
-   headline's left edge, and the hero's content stays centred under it. */
-.hero--dark .hero__top { padding-bottom: var(--space-16); }
-.hero__tagline { width: max-content; max-width: 100%; font-size: clamp(1.25rem, 1rem + 0.9vw, 1.75rem); font-weight: 500; line-height: 1.2; letter-spacing: -0.01em; color: var(--color-on-navy); }
-@media (min-width: 960px) {
-  .hero--dark .hero__top { position: absolute; top: var(--space-48); left: 0; right: 0; z-index: 1; padding-bottom: 0; pointer-events: none; }
-  .hero__tagline { pointer-events: auto; }
-}
-@media (min-width: 960px) and (max-height: 819.98px) {   /* a short window: the line moves up so it keeps clear of the headline */
-  .hero--dark .hero__top { top: var(--space-24); }
-}
-@media (min-width: 1500px) {
-  .hero--dark .hero__top { max-width: calc(1440px + 2 * var(--margin)); }
-}
+/* The hero's text (the owner's request, 14 December 2026): "Thermal Stops Here" is the headline; the line that was the
+   headline, "Thermal Solutions for Safer Batteries", is now a lead line in the style of the sentence under it. */
+.hero--dark .hero__lead + .hero__lead { margin-top: 0; }
 
 /* ---------- Sub-page title block ---------- */
 .page-hero { background: var(--color-bg); padding-block: clamp(48px, 6vw, 112px) clamp(40px, 4.5vw, 80px); }
