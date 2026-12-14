@@ -870,7 +870,7 @@ h1, h2 { letter-spacing: -0.022em; }
 .hero--dark .fig-tag { color: var(--color-on-navy-2); }
 .hero--dark .icon-btn { border-color: rgba(255, 255, 255, 0.3); color: var(--color-on-navy-2); }
 .hero--dark .icon-btn:hover { border-color: #fff; color: #fff; }
-.hero__stage, .hero__scroll { display: none; }
+.hero__stage { display: none; }
 @media (min-width: 960px) {
   .hero__pin { display: flex; align-items: center; min-height: calc(100vh - var(--header-h)); min-height: calc(100svh - var(--header-h)); padding-block: var(--space-32) var(--space-48); }
   .hero--dark .hero__inner { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0; align-items: center; }
@@ -909,14 +909,6 @@ h1, h2 { letter-spacing: -0.022em; }
 .scroll-hero .hero--dark .prop__video { opacity: 0; }
 .scroll-hero .hero--dark .is-live .prop__video { opacity: 1; }
 .scroll-hero .hero__figure .icon-btn { display: none; }
-/* The hint is true only where scrolling drives the clip */
-.scroll-hero .hero__scroll {
-  position: absolute; left: var(--margin); bottom: var(--space-32);
-  display: inline-flex; align-items: center; gap: var(--space-8);
-  font-size: var(--fs-small); font-weight: 500; color: var(--color-on-navy-2); text-decoration: none;
-}
-.scroll-hero .hero__scroll:hover { color: #fff; }
-.scroll-hero .hero__scroll svg { width: 14px; height: 14px; }
 /* The step line always has a row of its own: sharing the tag's row when it was short made the figure jump */
 .scroll-hero .hero__stage { display: block; flex: 0 0 100%; font-size: var(--fs-small); color: var(--color-on-navy); }
 .scroll-hero .hero__figure figcaption::after {
