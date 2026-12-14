@@ -32,6 +32,7 @@ const SHOTS = [
   // Technology is a title block and the pinned comparison; this is the comparison at its last stage
   { name: 'technology-ko-1440-scene-scroll', page: 'ko/technology.html', w: 1440, h: 900, scroll: 1960 },
   { name: 'product-ko-1440', page: 'ko/product.html', w: 1440, h: 900 },
+  { name: 'product-en-1440', page: 'product.html', w: 1440, h: 900 },
   { name: 'product-ko-390', page: 'ko/product.html', w: 390, h: 844 },
   { name: 'applications-ko-1440', page: 'ko/applications.html', w: 1440, h: 900 },
   { name: 'applications-en-1440', page: 'applications.html', w: 1440, h: 900 },
@@ -42,7 +43,6 @@ const SHOTS = [
   { name: 'company-ko-1440', page: 'ko/company.html', w: 1440, h: 900 },
   { name: 'contact-ko-1440', page: 'ko/contact.html', w: 1440, h: 900 },
   { name: 'contact-en-390', page: 'contact.html', w: 390, h: 844 },
-  { name: 'datasheet-ko-900', page: 'ko/datasheet.html', w: 900, h: 1100 },
   { name: 'menu-ko-390', page: 'ko/index.html', w: 390, h: 844, scroll: 0, reduce: true, before: "document.querySelector('.nav-toggle').click()" },
 ];
 
