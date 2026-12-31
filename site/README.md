@@ -1,6 +1,6 @@
 # AeroTherm homepage
 
-A static site in two languages: seven pages in English (`*.html`) and the same seven in Korean (`ko/*.html`), sharing `assets/` (CSS, JavaScript, fonts, images). No framework and no build step. Open any file from disk or serve the folder from any static server. Pushing changes under `site/` to the default branch publishes them to GitHub Pages (`.github/workflows/pages.yml`).
+A static site in two languages: seven pages in Korean (`*.html`), the default language, and the same seven in English (`en/*.html`), sharing `assets/` (CSS, JavaScript, fonts, images). Its address is `https://aerotherm.co.kr` (see "Languages and addresses" below). No framework and no build step. Open any file from disk or serve the folder from any static server. Pushing changes under `site/` to the default branch publishes them to GitHub Pages (`.github/workflows/pages.yml`).
 
 ```text
 site/
@@ -11,7 +11,10 @@ site/
 ├── resources.html            a link to the test results (#documents), FAQ (#faq), news (#news)
 ├── company.html              about (#about), R&D (#rd)
 ├── contact.html              Contact us: the button to the Google Form, the contact address, company details (#office)
-├── ko/                       the same seven pages in Korean
+├── en/                       the same seven pages in English
+├── ko/                       seven small pages that send an old Korean address (ko/….html) to its new one
+├── sitemap.xml               the fourteen pages, for search engines (written by site-chrome.js)
+├── robots.txt                names the sitemap; every page may be crawled (written by site-chrome.js)
 ├── assets/
 │   ├── css/styles.css        design tokens (custom properties) and all styles
 │   ├── js/main.js            video playback and controls, the home page's scroll hero and the Technology page's scroll scene, menu, header, fade-in, EN/KO interface text
@@ -20,6 +23,16 @@ site/
 │   └── video/                hero, comparison and application videos (WebM and MP4), rendered in design-claude/render3d
 └── review/                   screenshots of the built pages (taken by design-claude/source/review-shots.js)
 ```
+
+### Languages and addresses (the owner's request, 31 December 2026)
+
+The site went live at `https://aerotherm.co.kr` on 31 December 2026 (`www` and the earlier address forward to it; HTTPS is enforced). The same day the owner asked that the bare domain open the Korean home page, and approved putting the `canonical` and `hreflang` links back and adding `sitemap.xml` and `robots.txt`.
+
+- **Korean is the default language.** The Korean pages are at the top of the site (`/`, `/product.html`, …) and the English ones in `en/` (`/en/`, `/en/product.html`, …). Until then English was at the top and Korean in `ko/`. The pages themselves did not change: only the way to `assets/` (`assets/…` from a Korean page, `../assets/…` from an English one) and the two links of the language switch.
+- **Old Korean addresses.** `ko/<page>.html` is now a small page that sends the reader to `<page>.html` at once (a `meta refresh` and a script that keeps the `#section`), and names the new address as its canonical one. An old English address (`/product.html`) now opens the Korean page; EN in the header leads to the English one.
+- **`canonical` and `hreflang`.** Each page's head holds, between `<!-- chrome:head:start -->` and `<!-- chrome:head:end -->`, its own address (`canonical`) and the addresses of the Korean and the English page (`hreflang="ko"`, `"en"` and `"x-default"`, which is the Korean one). A home page is named by its folder (`https://aerotherm.co.kr/`, `https://aerotherm.co.kr/en/`), not by `index.html`.
+- **`sitemap.xml` and `robots.txt`.** The sitemap lists the fourteen pages with the same language links; `robots.txt` allows every crawler everywhere and names the sitemap. The seven pages in `ko/` are not in the sitemap.
+- **One source.** The address (`ORIGIN`), these links and both files come from `design-claude/source/site-chrome.js`. If the domain changes, change `ORIGIN` there and run the script. No page, script or PDF names the earlier github.io address.
 
 ### Home, Technology and Contact us (the owner's request, December 2026)
 
@@ -34,7 +47,7 @@ The owner asked for a Home tab at the front of the menu, a home page that says w
 
 ### Header and footer
 
-The header and footer of all fourteen pages come from one file, `design-claude/source/site-chrome.js`. To change the menu, the contact address or the footer, edit that file and run `node design-claude/source/site-chrome.js` from the repository root. It rewrites the blocks between the `<!-- chrome:header:… -->` and `<!-- chrome:footer:… -->` markers in each page. Do not edit those blocks by hand; the next run overwrites them.
+The header and footer of all fourteen pages come from one file, `design-claude/source/site-chrome.js`. To change the menu, the contact address or the footer, edit that file and run `node design-claude/source/site-chrome.js` from the repository root. It rewrites the blocks between the `<!-- chrome:head:… -->`, `<!-- chrome:header:… -->` and `<!-- chrome:footer:… -->` markers in each page, and writes `ko/*.html`, `sitemap.xml` and `robots.txt` whole. Do not edit those blocks or files by hand; the next run overwrites them.
 
 The menu lists the seven pages in `PAGES`, from Home to Contact us; the footer lists the same without Home (its logo goes there). On wide screens the logo is at the left and the menu and the language switch at the right. Below 1024 px the menu collapses behind the toggle and ends with Contact us. (Until December 2026 the header had a "Contact us" button to the contact section of each page, and the collapsed menu a "Technical inquiry" button to the Google Form; both went when Contact us became a tab.) From 1024 to 1199 px the gaps between the English links tighten, or the seven links would crowd the logo; the Korean links are shorter and keep their gaps.
 
@@ -207,7 +220,7 @@ The links that pointed at hidden parts (`#evidence`, `#compare`, `#custom`, `#st
 **Korean page**
 
 - KO and EN in the header link the two pages; those links carry `hreflang`.
-- **No page, script or PDF names the site's own web address.** The owner had it taken out everywhere in December 2026. That removed the `canonical` and `hreflang` links from every page's head (they need a full address). (The data sheet, which also named it, was removed on 14 December 2026.) When the site has its own domain, put the `canonical` and `hreflang` links back with that address.
+- **No page, script or PDF names the earlier github.io address.** The owner had it taken out everywhere in December 2026. That removed the `canonical` and `hreflang` links from every page's head (they need a full address). (The data sheet, which also named it, was removed on 14 December 2026.) They came back on 31 December 2026 with the company's own domain; see "Languages and addresses" above.
 - Hangul is set in Pretendard (SIL OFL), split by Unicode range so a visitor downloads only the files the page uses. Lines break between words (`word-break: keep-all`).
 
 **Color and contrast (WCAG AA)**

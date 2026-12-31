@@ -21,29 +21,29 @@ const PORT = 9337;
 // name, page, viewport width and height, and optionally: scroll (a one-screen shot at that scroll position, motion
 // allowed unless reduce is set), before (script run in the page before the shot)
 const SHOTS = [
-  { name: 'home-ko-1440', page: 'ko/index.html', w: 1440, h: 900 },
-  { name: 'home-en-1440', page: 'index.html', w: 1440, h: 900 },
-  { name: 'home-ko-390', page: 'ko/index.html', w: 390, h: 844 },
-  { name: 'home-en-390', page: 'index.html', w: 390, h: 844 },
+  { name: 'home-ko-1440', page: 'index.html', w: 1440, h: 900 },
+  { name: 'home-en-1440', page: 'en/index.html', w: 1440, h: 900 },
+  { name: 'home-ko-390', page: 'index.html', w: 390, h: 844 },
+  { name: 'home-en-390', page: 'en/index.html', w: 390, h: 844 },
   // The home hero pinned, its clip part-way: the pieces going in between the cells, then the runaway held back
-  { name: 'home-ko-1440-hero-scroll', page: 'ko/index.html', w: 1440, h: 900, scroll: 760 },
-  { name: 'home-ko-1440-hero-heat-scroll', page: 'ko/index.html', w: 1440, h: 900, scroll: 1950 },
-  { name: 'technology-ko-1440', page: 'ko/technology.html', w: 1440, h: 900 },
+  { name: 'home-ko-1440-hero-scroll', page: 'index.html', w: 1440, h: 900, scroll: 760 },
+  { name: 'home-ko-1440-hero-heat-scroll', page: 'index.html', w: 1440, h: 900, scroll: 1950 },
+  { name: 'technology-ko-1440', page: 'technology.html', w: 1440, h: 900 },
   // Technology is a title block and the pinned comparison; this is the comparison at its last stage
-  { name: 'technology-ko-1440-scene-scroll', page: 'ko/technology.html', w: 1440, h: 900, scroll: 1960 },
-  { name: 'product-ko-1440', page: 'ko/product.html', w: 1440, h: 900 },
-  { name: 'product-en-1440', page: 'product.html', w: 1440, h: 900 },
-  { name: 'product-ko-390', page: 'ko/product.html', w: 390, h: 844 },
-  { name: 'applications-ko-1440', page: 'ko/applications.html', w: 1440, h: 900 },
-  { name: 'applications-en-1440', page: 'applications.html', w: 1440, h: 900 },
-  { name: 'applications-ko-390', page: 'ko/applications.html', w: 390, h: 844 },
+  { name: 'technology-ko-1440-scene-scroll', page: 'technology.html', w: 1440, h: 900, scroll: 1960 },
+  { name: 'product-ko-1440', page: 'product.html', w: 1440, h: 900 },
+  { name: 'product-en-1440', page: 'en/product.html', w: 1440, h: 900 },
+  { name: 'product-ko-390', page: 'product.html', w: 390, h: 844 },
+  { name: 'applications-ko-1440', page: 'applications.html', w: 1440, h: 900 },
+  { name: 'applications-en-1440', page: 'en/applications.html', w: 1440, h: 900 },
+  { name: 'applications-ko-390', page: 'applications.html', w: 390, h: 844 },
   // The five positions with the third one chosen: the large picture has changed to the pack
-  { name: 'applications-ko-1440-stage', page: 'ko/applications.html', w: 1440, h: 900, scroll: 0, reduce: true, before: "(function () { var c = document.querySelector('.scope--stage'); scrollTo(0, c.getBoundingClientRect().top + scrollY - 110); c.querySelectorAll('.scope__steps > li')[2].click(); })()" },
-  { name: 'resources-ko-1440', page: 'ko/resources.html', w: 1440, h: 900 },
-  { name: 'company-ko-1440', page: 'ko/company.html', w: 1440, h: 900 },
-  { name: 'contact-ko-1440', page: 'ko/contact.html', w: 1440, h: 900 },
-  { name: 'contact-en-390', page: 'contact.html', w: 390, h: 844 },
-  { name: 'menu-ko-390', page: 'ko/index.html', w: 390, h: 844, scroll: 0, reduce: true, before: "document.querySelector('.nav-toggle').click()" },
+  { name: 'applications-ko-1440-stage', page: 'applications.html', w: 1440, h: 900, scroll: 0, reduce: true, before: "(function () { var c = document.querySelector('.scope--stage'); scrollTo(0, c.getBoundingClientRect().top + scrollY - 110); c.querySelectorAll('.scope__steps > li')[2].click(); })()" },
+  { name: 'resources-ko-1440', page: 'resources.html', w: 1440, h: 900 },
+  { name: 'company-ko-1440', page: 'company.html', w: 1440, h: 900 },
+  { name: 'contact-ko-1440', page: 'contact.html', w: 1440, h: 900 },
+  { name: 'contact-en-390', page: 'en/contact.html', w: 390, h: 844 },
+  { name: 'menu-ko-390', page: 'index.html', w: 390, h: 844, scroll: 0, reduce: true, before: "document.querySelector('.nav-toggle').click()" },
 ];
 
 function browser() {

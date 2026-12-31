@@ -1,5 +1,5 @@
 // Draws the chart of the HCS test (back-side temperature over time) as inline SVG, with its legend and a table of
-// the values, and writes it into site/product.html and site/ko/product.html between <!-- chart:hcs:start --> and
+// the values, and writes it into site/product.html (Korean) and site/en/product.html between <!-- chart:hcs:start --> and
 // <!-- chart:hcs:end -->. Run from the repository root:  node design-claude/source/hcs-chart.js
 //
 // The data is design-claude/data/hcs-backside-temp-1s.csv, as the owner supplied it: one reading a second
@@ -91,7 +91,7 @@ function table(lang) {
   return s + '</tbody></table>';
 }
 
-for (const [file, lang] of [['site/product.html', 'en'], ['site/ko/product.html', 'ko']]) {
+for (const [file, lang] of [['site/en/product.html', 'en'], ['site/product.html', 'ko']]) {
   const p = path.join(__dirname, '..', '..', file);
   let html = fs.readFileSync(p, 'utf8');
   const a = '<!-- chart:hcs:start -->', b = '<!-- chart:hcs:end -->';
