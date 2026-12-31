@@ -14,8 +14,8 @@
 //
 // It rewrites the blocks between <!-- chrome:head:start --> / <!-- chrome:head:end -->,
 // <!-- chrome:header:start --> / <!-- chrome:header:end --> and <!-- chrome:footer:start --> / <!-- chrome:footer:end -->
-// in every page listed in PAGES, and writes site/ko/*.html, site/sitemap.xml, site/robots.txt and
-// site/hidden-pages.txt whole.
+// in every page listed in PAGES, the header and footer of site/404.html, and writes site/ko/*.html,
+// site/sitemap.xml, site/robots.txt and site/hidden-pages.txt whole.
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -60,10 +60,19 @@ const assets = (lang) => (lang === 'en' ? '../assets' : 'assets');
 // The full address of a page. A home page is named by its folder, not by index.html.
 const address = (lang, page) => `${ORIGIN}/${lang === 'en' ? 'en/' : ''}${page === 'index' ? '' : `${page}.html`}`;
 
+// The page a missing address gets (site/404.html, in Korean with one line of English). GitHub Pages shows it at
+// whatever address was asked for, in any folder, so every link and asset in it starts at the top of the site
+// ("/…") instead of being relative. It is not in PAGES: no menu entry, no English twin, no canonical link, not
+// in the sitemap. This script writes its header and footer only.
+const NOT_FOUND = '404';
+// Where a page's own links start, and the way from it to assets/.
+const top = (page) => (page === NOT_FOUND ? '/' : '');
+const assetsOf = (lang, page) => (page === NOT_FOUND ? '/assets' : assets(lang));
+
 // A label the Korean menu keeps in English ("Contact us") is marked lang="en" there.
 const links = (lang, page, indent, pages) => pages.map(([file, en, ko]) => {
   const attrs = (file === page ? ' aria-current="page"' : '') + (lang === 'ko' && ko === en ? ' lang="en"' : '');
-  return `${indent}<li><a href="${file}.html"${attrs}>${lang === 'ko' ? ko : en}</a></li>`;
+  return `${indent}<li><a href="${top(page)}${file}.html"${attrs}>${lang === 'ko' ? ko : en}</a></li>`;
 }).join('\n');
 
 // The links that tell a search engine which address is the page's own and which page is its other language.
@@ -86,14 +95,16 @@ function head(lang, page) {
 }
 
 function header(lang, page) {
-  const t = T[lang], a = assets(lang);
-  const ko = lang === 'ko' ? `${page}.html` : `../${page}.html`;
-  const en = lang === 'ko' ? `en/${page}.html` : `${page}.html`;
+  const t = T[lang], a = assetsOf(lang, page);
+  // The not-found page has no twin in the other language: its switch leads to the two home pages.
+  const lost = page === NOT_FOUND;
+  const ko = lost ? '/index.html' : lang === 'ko' ? `${page}.html` : `../${page}.html`;
+  const en = lost ? '/en/index.html' : lang === 'ko' ? `en/${page}.html` : `${page}.html`;
   return `<a class="skip-link" href="#main">${t.skip}</a>
 
 <header class="site-header">
   <div class="container site-header__inner">
-    <a class="logo" href="index.html" aria-label="${t.home}"><img src="${a}/img/logo.webp" width="581" height="144" alt="AeroTherm"></a>
+    <a class="logo" href="${top(page)}index.html" aria-label="${t.home}"><img src="${a}/img/logo.webp" width="581" height="144" alt="AeroTherm"></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
       <span class="nav-toggle__bars" aria-hidden="true"></span>
       <span class="visually-hidden">${t.menu}</span>
@@ -113,12 +124,12 @@ ${links(lang, page, '        ', SHOWN)}
 }
 
 function footer(lang, page) {
-  const t = T[lang], a = assets(lang);
+  const t = T[lang], a = assetsOf(lang, page);
   return `<footer class="site-footer">
   <div class="container">
     <div class="site-footer__inner">
       <div class="site-footer__brand">
-        <a class="logo" href="index.html" aria-label="${t.home}"><img src="${a}/img/logo.webp" width="581" height="144" loading="lazy" alt="AeroTherm"></a>
+        <a class="logo" href="${top(page)}index.html" aria-label="${t.home}"><img src="${a}/img/logo.webp" width="581" height="144" loading="lazy" alt="AeroTherm"></a>
         <address>${t.address}<br><a href="mailto:${EMAIL}">${EMAIL}</a></address>
       </div>
       <nav class="footer-nav" aria-label="${t.footNav}">
@@ -187,21 +198,24 @@ module.exports = { PAGES, HIDDEN, SHOWN, ORIGIN, EMAIL, FORM, address, head, hea
 
 if (require.main === module) {
   const site = path.join(__dirname, '..', '..', 'site');
-  for (const lang of ['ko', 'en']) {
-    for (const [page] of PAGES) {
-      const file = path.join(site, folder(lang), `${page}.html`);
-      let html = fs.readFileSync(file, 'utf8');
-      for (const [name, make] of [['head', head], ['header', header], ['footer', footer]]) {
-        const a = `<!-- chrome:${name}:start -->`, b = `<!-- chrome:${name}:end -->`;
-        const i = html.indexOf(a), j = html.indexOf(b);
-        if (i < 0 || j < 0) throw new Error(`${file}: ${name} markers not found`);
-        html = html.slice(0, i) + wrap(name, make(lang, page)) + html.slice(j + b.length);
-      }
-      // The blocks above are written with LF; a page that uses CRLF keeps CRLF on every line.
-      fs.writeFileSync(file, html.includes('\r\n') ? html.replace(/\r?\n/g, '\r\n') : html);
-      console.log('wrote', path.relative(site, file));
+  const rewrite = (file, lang, page, blocks) => {
+    let html = fs.readFileSync(file, 'utf8');
+    for (const [name, make] of blocks) {
+      const a = `<!-- chrome:${name}:start -->`, b = `<!-- chrome:${name}:end -->`;
+      const i = html.indexOf(a), j = html.indexOf(b);
+      if (i < 0 || j < 0) throw new Error(`${file}: ${name} markers not found`);
+      html = html.slice(0, i) + wrap(name, make(lang, page)) + html.slice(j + b.length);
     }
+    // The blocks above are written with LF; a page that uses CRLF keeps CRLF on every line.
+    fs.writeFileSync(file, html.includes('\r\n') ? html.replace(/\r?\n/g, '\r\n') : html);
+    console.log('wrote', path.relative(site, file));
+  };
+  const blocks = [['head', head], ['header', header], ['footer', footer]];
+  for (const lang of ['ko', 'en']) {
+    for (const [page] of PAGES) rewrite(path.join(site, folder(lang), `${page}.html`), lang, page, blocks);
   }
+  // The not-found page has no head block: it names no address of its own.
+  rewrite(path.join(site, `${NOT_FOUND}.html`), 'ko', NOT_FOUND, blocks.slice(1));
   fs.mkdirSync(path.join(site, 'ko'), { recursive: true });
   for (const [page] of PAGES) {
     const stub = path.join(site, 'ko', `${page}.html`);

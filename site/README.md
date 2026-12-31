@@ -11,6 +11,7 @@ site/
 ├── resources.html            FAQ (#faq), news (#news)
 ├── company.html              about (#about), R&D (#rd)
 ├── contact.html              Contact us: the button to the Google Form, the contact address, company details (#office)
+├── 404.html                  what a missing address shows: a short page in Korean with the usual header and footer
 ├── en/                       the same seven pages in English
 ├── ko/                       small pages that send an old Korean address (ko/….html) to its new one (none for a hidden page)
 ├── sitemap.xml               the public pages, for search engines (written by site-chrome.js)
@@ -46,6 +47,15 @@ The owner asked for three things: the Product page off the public site until mor
 - **The figures.** Home shows three figures (plate temperature, specimen thickness, back side after 10 minutes), three across from 900 px (`.figures__grid--3`). The 10-minute back-side temperature reads 124.7 °C, the value the owner gave on 31 December 2026; the re-heat figure is off the page. So that the public pages agree, the same value replaced 121.5 °C in the Resources FAQ and news card, and the news card no longer mentions the re-heat test. The tag "In-house test, December 2026, one run per condition" was left as it was.
 - **Not changed.** The hidden Product pages, `design-claude/data/hcs-backside-temp-1s.csv` and the chart still hold the earlier readings (121.5 °C, re-heat 123.5 °C). Bring them in line with the new data before the page is published again.
 - **Checked.** A copy of the published folder made with the workflow's own commands holds no `product.html` in any folder and no `hidden-pages.txt`; its 18 pages have 522 relative addresses and none is broken. Home at 1381, 930, 700 and 375 px, Resources and Applications at desktop width, both languages: no console errors, no broken images, no sideways scroll.
+
+### The page for a missing address (the owner's request, 31 December 2026)
+
+Once the Product page was hidden, its old address showed GitHub Pages' own English "404" screen. The owner asked for a page in Korean in the site's design instead.
+
+- **`404.html`** at the top of `site/`. GitHub Pages shows it for any address the site does not have, in any folder (`/product.html`, `/en/product.html`, `/a/b/c`), so every link and asset in it starts at the top of the site (`/assets/…`, `/index.html`), not relative to the page. From disk (`file://`) it therefore opens without styles; open it from a local server (`/404.html`).
+- **What it holds.** The usual header and footer, the heading "페이지를 찾을 수 없습니다", one sentence, two buttons (Home, Contact us) and one line of English with a link to the English home page, for a reader who came by an English address. The language switch leads to the two home pages. It carries `noindex`, has no `canonical` or `hreflang`, and is not in the sitemap.
+- **One source.** `site-chrome.js` writes its header and footer with the same menu as the other pages (`NOT_FOUND`); it is not in `PAGES`. Styles: `.page--notfound` keeps the footer at the foot of the window on this short page.
+- **Checked.** From a local server at desktop width and at 375 px: styles, fonts, the logo and the script load from `/assets/…`, no console errors, no sideways scroll, the footer sits at the foot of the window. The link check covers addresses that start with `/` and finds nothing broken.
 
 ### Home, Technology and Contact us (the owner's request, December 2026)
 

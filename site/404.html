@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>페이지를 찾을 수 없습니다 | AeroTherm</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFFFFF">
+<script>document.documentElement.className = 'js';</script>
+<script>
+/* This page is shown for any address the site does not have, in any folder, so every address in it starts at the
+   top of the site ("/…"). Preload the two fonts; font preloads must be CORS requests, which browsers refuse for
+   file:// pages, so the links are added only when the page comes from a server. */
+if (location.protocol !== 'file:') {
+  ['/assets/fonts/Manrope.woff2', '/assets/fonts/Inter.woff2'].forEach(function (href) {
+    var link = document.createElement('link');
+    link.rel = 'preload'; link.as = 'font'; link.type = 'font/woff2'; link.crossOrigin = 'anonymous'; link.href = href;
+    document.head.appendChild(link);
+  });
+}
+</script>
+<link rel="stylesheet" href="/assets/fonts/pretendard/pretendard.css">
+<link rel="stylesheet" href="/assets/css/styles.css">
+<link rel="icon" href="/assets/img/favicon.png" type="image/png">
+</head>
+<body id="top" class="page page--sub page--notfound">
+<!-- chrome:header:start -->
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="logo" href="/index.html" aria-label="AeroTherm, 홈으로"><img src="/assets/img/logo.webp" width="581" height="144" alt="AeroTherm"></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="nav-toggle__bars" aria-hidden="true"></span>
+      <span class="visually-hidden">메뉴 열기</span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="주 메뉴">
+      <ul>
+        <li><a href="/index.html">홈</a></li>
+        <li><a href="/technology.html">기술</a></li>
+        <li><a href="/applications.html">적용 분야</a></li>
+        <li><a href="/resources.html">자료실</a></li>
+        <li><a href="/company.html">회사</a></li>
+        <li><a href="/contact.html" lang="en">Contact us</a></li>
+      </ul>
+    </nav>
+    <div class="lang" role="group" aria-label="언어">
+      <a href="/index.html" lang="ko" hreflang="ko" aria-current="true" aria-label="한국어, 현재 언어">KO</a>
+      <span aria-hidden="true">/</span>
+      <a href="/en/index.html" lang="en" hreflang="en" aria-label="English">EN</a>
+    </div>
+  </div>
+</header>
+<!-- chrome:header:end -->
+
+<main id="main">
+
+  <section class="page-hero" aria-labelledby="notfound-title">
+    <div class="container">
+      <h1 id="notfound-title">페이지를 찾을 수 없습니다</h1>
+      <p class="lead">찾으시는 페이지의 주소가 바뀌었거나 페이지가 없어졌습니다. 홈에서 다시 찾아보시거나, 궁금한 점은 문의해 주세요.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="/index.html">홈으로 가기</a>
+        <a class="btn btn--outline" href="/contact.html" lang="en">Contact us</a>
+      </div>
+      <p class="note notfound__en" lang="en">The page you are looking for is not here. <a href="/en/index.html">Go to the English home page</a>.</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- chrome:footer:start -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__inner">
+      <div class="site-footer__brand">
+        <a class="logo" href="/index.html" aria-label="AeroTherm, 홈으로"><img src="/assets/img/logo.webp" width="581" height="144" loading="lazy" alt="AeroTherm"></a>
+        <address>경기도 평택시 고덕국제2로 35, <span class="nobr">파피에르고덕 215·216호</span><br><a href="mailto:contact@aerotherm.co.kr">contact@aerotherm.co.kr</a></address>
+      </div>
+      <nav class="footer-nav" aria-label="바닥글 메뉴">
+        <ul>
+          <li><a href="/technology.html">기술</a></li>
+          <li><a href="/applications.html">적용 분야</a></li>
+          <li><a href="/resources.html">자료실</a></li>
+          <li><a href="/company.html">회사</a></li>
+          <li><a href="/contact.html" lang="en">Contact us</a></li>
+        </ul>
+      </nav>
+      <div class="site-footer__legal">
+        <p>© 2026 AeroTherm</p>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- chrome:footer:end -->
+
+<script defer src="/assets/js/main.js"></script>
+</body>
+</html>
