@@ -1057,6 +1057,11 @@ html:lang(ko) .page-hero h1 { line-height: 1.24; }
 /* ---------- Resources: two links in one document row ---------- */
 .doclist__links { display: flex; flex-wrap: wrap; gap: var(--space-8) var(--space-32); }
 
+/* ---------- Not found (404.html): one short block; the footer stays at the foot of the window ---------- */
+.page--notfound { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+.page--notfound main { flex: 1; background: var(--color-bg); }
+.notfound__en { margin-top: var(--space-48); }
+
 /* ---------- Contact: a larger close ---------- */
 .contact h2 { font-size: var(--fs-h1); }
 .contact .lead { font-size: var(--fs-lead-xl); }
