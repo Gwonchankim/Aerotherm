@@ -977,6 +977,8 @@ html:lang(ko) .page-hero h1 { line-height: 1.24; }
 .figures .more { color: var(--color-on-navy); margin-top: var(--space-64); }
 @media (min-width: 560px) { .figures__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1024px) { .figures__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* Home, from 31 December 2026: three figures (the re-heat figure came off), so three across where there is room. */
+@media (min-width: 900px) { .figures__grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 /* ---------- Ruled text blocks (Home, Product) ---------- */
 .briefs { display: grid; gap: var(--space-32) var(--gutter); margin-top: var(--space-48); }
