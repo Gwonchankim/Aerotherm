@@ -59,11 +59,21 @@ const links = (lang, page, indent, pages) => pages.map(([file, en, ko]) => {
 
 // The links that tell a search engine which address is the page's own and which page is its other language.
 // A reader with no language preference (x-default) gets the Korean page.
+// Ownership checks for the search consoles (the owner registered the site on 31 December 2026).
+// Both services read the tag on the page at the top of the domain, so only the Korean home carries them.
+// They have to stay on the page for as long as the site is registered.
+const VERIFY = [
+  ['google-site-verification', 'vVfMPdPFxbx9Pej7vbGW3dN63_SmXUw0g6D6N7TWhnc'],
+  ['naver-site-verification', '2d24f97899a9469de37ea3a422fd616f8b808866'],
+];
+
 function head(lang, page) {
-  return `<link rel="canonical" href="${address(lang, page)}">
+  const links = `<link rel="canonical" href="${address(lang, page)}">
 <link rel="alternate" hreflang="ko" href="${address('ko', page)}">
 <link rel="alternate" hreflang="en" href="${address('en', page)}">
 <link rel="alternate" hreflang="x-default" href="${address('ko', page)}">`;
+  if (lang !== 'ko' || page !== 'index') return links;
+  return `${links}\n${VERIFY.map(([name, content]) => `<meta name="${name}" content="${content}">`).join('\n')}`;
 }
 
 function header(lang, page) {
