@@ -1,17 +1,25 @@
-// The header and footer shared by every page of the site, in both languages.
-// The pages are plain HTML files; this script keeps their header and footer identical.
-// Change the menu, the contact address or the footer HERE, then run from the repository root:
+// The header and footer shared by every page of the site, in both languages, and everything that names the
+// site's own address: the canonical and hreflang links in each page's head, sitemap.xml and robots.txt.
+// The pages are plain HTML files; this script keeps those parts identical.
+// Change the menu, the contact address, the footer or the site's address HERE, then run from the repository root:
 //   node design-claude/source/site-chrome.js
 // The menu runs from Home to Contact us. Contact us is a page of its own (contact.html): it holds what the
 // contact section at the foot of every page held until December 2026, when the owner asked for a Home tab,
 // a company-centred home page and a Contact us tab. The header has no button any more, and the collapsed menu
 // (below 1024 px) no "Technical inquiry" button: Contact us, the last menu item, is the way to both.
-// It rewrites the blocks between <!-- chrome:header:start --> / <!-- chrome:header:end -->
-// and <!-- chrome:footer:start --> / <!-- chrome:footer:end --> in every page listed in PAGES.
+//
+// Korean is the default language: its pages sit at the top of site/ and the English ones in site/en/ (the owner's
+// request of 31 December 2026, so that the bare domain opens the Korean home page). Until then English was at the
+// top and Korean in site/ko/; site/ko/ now holds seven small pages that send an old Korean address to its new one.
+//
+// It rewrites the blocks between <!-- chrome:head:start --> / <!-- chrome:head:end -->,
+// <!-- chrome:header:start --> / <!-- chrome:header:end --> and <!-- chrome:footer:start --> / <!-- chrome:footer:end -->
+// in every page listed in PAGES, and writes site/ko/*.html, site/sitemap.xml and site/robots.txt whole.
 'use strict';
 const fs = require('fs');
 const path = require('path');
 
+const ORIGIN = 'https://aerotherm.co.kr';
 const EMAIL = 'contact@aerotherm.co.kr';
 const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSeGKNxUqhjmuk2pWLAJkYr2NK5TtNXbAftReMm5hgQ-tCoKkw/viewform';
 
@@ -37,17 +45,31 @@ const T = {
     address: '경기도 평택시 고덕국제2로 35, <span class="nobr">파피에르고덕 215·216호</span>' },
 };
 
-const assets = (lang) => (lang === 'ko' ? '../assets' : 'assets');
+// The folder of a language's pages inside site/, and the way from one of its pages to assets/.
+const folder = (lang) => (lang === 'en' ? 'en' : '');
+const assets = (lang) => (lang === 'en' ? '../assets' : 'assets');
+// The full address of a page. A home page is named by its folder, not by index.html.
+const address = (lang, page) => `${ORIGIN}/${lang === 'en' ? 'en/' : ''}${page === 'index' ? '' : `${page}.html`}`;
+
 // A label the Korean menu keeps in English ("Contact us") is marked lang="en" there.
 const links = (lang, page, indent, pages) => pages.map(([file, en, ko]) => {
   const attrs = (file === page ? ' aria-current="page"' : '') + (lang === 'ko' && ko === en ? ' lang="en"' : '');
   return `${indent}<li><a href="${file}.html"${attrs}>${lang === 'ko' ? ko : en}</a></li>`;
 }).join('\n');
 
+// The links that tell a search engine which address is the page's own and which page is its other language.
+// A reader with no language preference (x-default) gets the Korean page.
+function head(lang, page) {
+  return `<link rel="canonical" href="${address(lang, page)}">
+<link rel="alternate" hreflang="ko" href="${address('ko', page)}">
+<link rel="alternate" hreflang="en" href="${address('en', page)}">
+<link rel="alternate" hreflang="x-default" href="${address('ko', page)}">`;
+}
+
 function header(lang, page) {
   const t = T[lang], a = assets(lang);
-  const ko = lang === 'ko' ? `${page}.html` : `ko/${page}.html`;
-  const en = lang === 'ko' ? `../${page}.html` : `${page}.html`;
+  const ko = lang === 'ko' ? `${page}.html` : `../${page}.html`;
+  const en = lang === 'ko' ? `en/${page}.html` : `${page}.html`;
   return `<a class="skip-link" href="#main">${t.skip}</a>
 
 <header class="site-header">
@@ -93,17 +115,61 @@ ${links(lang, page, '          ', PAGES.slice(1))}
 </footer>`;
 }
 
+// The page left at an old Korean address (site/ko/<page>.html): it sends the reader on to the same page at the
+// top of the site, keeping the #section of the address, and names the new address as its canonical one.
+function moved(page) {
+  const to = `../${page}.html`;
+  return `<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AeroTherm</title>
+<link rel="canonical" href="${address('ko', page)}">
+<meta http-equiv="refresh" content="0; url=${to}">
+<script>location.replace('${to}' + location.hash);</script>
+</head>
+<body>
+<p>이 페이지는 <a href="${to}">새 주소</a>로 옮겨졌습니다.</p>
+</body>
+</html>
+`;
+}
+
+// Every page in both languages, each with its other language, for search engines.
+function sitemap() {
+  const urls = [];
+  for (const [page] of PAGES) {
+    for (const lang of ['ko', 'en']) {
+      urls.push(`  <url>
+    <loc>${address(lang, page)}</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="${address('ko', page)}"/>
+    <xhtml:link rel="alternate" hreflang="en" href="${address('en', page)}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="${address('ko', page)}"/>
+  </url>`);
+    }
+  }
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${urls.join('\n')}
+</urlset>
+`;
+}
+
+// Every page may be read by every crawler; the file is there to name the sitemap.
+const robots = () => `User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`;
+
 const wrap = (name, html) => `<!-- chrome:${name}:start -->\n${html}\n<!-- chrome:${name}:end -->`;
 
-module.exports = { PAGES, EMAIL, FORM, header, footer, wrap, assets };
+module.exports = { PAGES, ORIGIN, EMAIL, FORM, address, head, header, footer, wrap, assets, folder };
 
 if (require.main === module) {
   const site = path.join(__dirname, '..', '..', 'site');
-  for (const lang of ['en', 'ko']) {
+  for (const lang of ['ko', 'en']) {
     for (const [page] of PAGES) {
-      const file = path.join(site, lang === 'ko' ? 'ko' : '', `${page}.html`);
+      const file = path.join(site, folder(lang), `${page}.html`);
       let html = fs.readFileSync(file, 'utf8');
-      for (const [name, make] of [['header', header], ['footer', footer]]) {
+      for (const [name, make] of [['head', head], ['header', header], ['footer', footer]]) {
         const a = `<!-- chrome:${name}:start -->`, b = `<!-- chrome:${name}:end -->`;
         const i = html.indexOf(a), j = html.indexOf(b);
         if (i < 0 || j < 0) throw new Error(`${file}: ${name} markers not found`);
@@ -114,4 +180,12 @@ if (require.main === module) {
       console.log('wrote', path.relative(site, file));
     }
   }
+  fs.mkdirSync(path.join(site, 'ko'), { recursive: true });
+  for (const [page] of PAGES) {
+    fs.writeFileSync(path.join(site, 'ko', `${page}.html`), moved(page));
+    console.log('wrote', path.join('ko', `${page}.html`));
+  }
+  fs.writeFileSync(path.join(site, 'sitemap.xml'), sitemap());
+  fs.writeFileSync(path.join(site, 'robots.txt'), robots());
+  console.log('wrote sitemap.xml and robots.txt');
 }

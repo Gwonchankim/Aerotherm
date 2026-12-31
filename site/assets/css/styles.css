@@ -722,8 +722,8 @@ sub { font-size: 0.72em; line-height: 0; }
   .site-footer__legal { text-align: right; align-self: end; }
 }
 
-/* ---------- Korean page (ko/index.html) ----------
-   Hangul comes from Pretendard (assets/fonts/pretendard/), loaded only by the Korean page. */
+/* ---------- Korean pages (the pages at the top of the site) ----------
+   Hangul comes from Pretendard (assets/fonts/pretendard/), loaded only by the Korean pages. */
 html:lang(ko) {
   word-break: keep-all;                                    /* break between words, not inside them */
   --fs-h1: clamp(2rem, 1.3rem + 2.7vw, 3rem);              /* Hangul reads larger than Latin at the same size */
