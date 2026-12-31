@@ -33,9 +33,17 @@ jobs:
 
       - name: Collect the public files
         # The review screenshots and the README are for the team, not for visitors.
+        # site/hidden-pages.txt names the files of the pages that are not public for now, one path a line
+        # (design-claude/source/site-chrome.js writes it from its HIDDEN list). Those files and the list
+        # itself are taken out of what is published.
         run: |
           mkdir _site
           tar -C site --exclude=./review --exclude=./README.md -cf - . | tar -C _site -xf -
+          while IFS= read -r file || [ -n "$file" ]; do
+            file=${file%$'\r'}
+            if [ -n "$file" ]; then rm -f -- "_site/$file"; fi
+          done < site/hidden-pages.txt
+          rm -f _site/hidden-pages.txt
 
       - name: Configure Pages
         uses: actions/configure-pages@v6

@@ -14,7 +14,8 @@
 //
 // It rewrites the blocks between <!-- chrome:head:start --> / <!-- chrome:head:end -->,
 // <!-- chrome:header:start --> / <!-- chrome:header:end --> and <!-- chrome:footer:start --> / <!-- chrome:footer:end -->
-// in every page listed in PAGES, and writes site/ko/*.html, site/sitemap.xml and site/robots.txt whole.
+// in every page listed in PAGES, and writes site/ko/*.html, site/sitemap.xml, site/robots.txt and
+// site/hidden-pages.txt whole.
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -34,6 +35,14 @@ const PAGES = [
   ['company', 'Company', '회사'],
   ['contact', 'Contact us', 'Contact us'],
 ];
+
+// Pages that are not public for now. A page named here keeps its files in site/, so it can still be opened and
+// worked on locally, but it is left out of the menu, the footer, the sitemap and site/ko/, and its files are
+// listed in site/hidden-pages.txt, which the deploy workflow (.github/workflows/pages.yml) reads to take them
+// out of the published site. To publish a page again, take its name out of this list and run this script.
+//   product: hidden on 31 December 2026 at the owner's request, until more test data is in.
+const HIDDEN = ['product'];
+const SHOWN = PAGES.filter(([page]) => !HIDDEN.includes(page));
 
 // The addresses carry .nobr spans, so a line never breaks inside a street name or between the two unit numbers.
 const T = {
@@ -91,7 +100,7 @@ function header(lang, page) {
     </button>
     <nav class="site-nav" id="site-nav" aria-label="${t.nav}">
       <ul>
-${links(lang, page, '        ', PAGES)}
+${links(lang, page, '        ', SHOWN)}
       </ul>
     </nav>
     <div class="lang" role="group" aria-label="${t.lang}">
@@ -114,7 +123,7 @@ function footer(lang, page) {
       </div>
       <nav class="footer-nav" aria-label="${t.footNav}">
         <ul>
-${links(lang, page, '          ', PAGES.slice(1))}
+${links(lang, page, '          ', SHOWN.filter(([file]) => file !== 'index'))}
         </ul>
       </nav>
       <div class="site-footer__legal">
@@ -146,10 +155,10 @@ function moved(page) {
 `;
 }
 
-// Every page in both languages, each with its other language, for search engines.
+// Every public page in both languages, each with its other language, for search engines.
 function sitemap() {
   const urls = [];
-  for (const [page] of PAGES) {
+  for (const [page] of SHOWN) {
     for (const lang of ['ko', 'en']) {
       urls.push(`  <url>
     <loc>${address(lang, page)}</loc>
@@ -169,9 +178,12 @@ ${urls.join('\n')}
 // Every page may be read by every crawler; the file is there to name the sitemap.
 const robots = () => `User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`;
 
+// The files of the hidden pages, as paths from the top of site/, for the deploy workflow to take out.
+const hiddenFiles = () => HIDDEN.flatMap((page) => ['ko', 'en'].map((lang) => path.posix.join(folder(lang), `${page}.html`)));
+
 const wrap = (name, html) => `<!-- chrome:${name}:start -->\n${html}\n<!-- chrome:${name}:end -->`;
 
-module.exports = { PAGES, ORIGIN, EMAIL, FORM, address, head, header, footer, wrap, assets, folder };
+module.exports = { PAGES, HIDDEN, SHOWN, ORIGIN, EMAIL, FORM, address, head, header, footer, wrap, assets, folder, hiddenFiles };
 
 if (require.main === module) {
   const site = path.join(__dirname, '..', '..', 'site');
@@ -192,10 +204,18 @@ if (require.main === module) {
   }
   fs.mkdirSync(path.join(site, 'ko'), { recursive: true });
   for (const [page] of PAGES) {
-    fs.writeFileSync(path.join(site, 'ko', `${page}.html`), moved(page));
+    const stub = path.join(site, 'ko', `${page}.html`);
+    if (HIDDEN.includes(page)) {
+      // An old address must not send the reader on to a page that is not published.
+      fs.rmSync(stub, { force: true });
+      continue;
+    }
+    fs.writeFileSync(stub, moved(page));
     console.log('wrote', path.join('ko', `${page}.html`));
   }
   fs.writeFileSync(path.join(site, 'sitemap.xml'), sitemap());
   fs.writeFileSync(path.join(site, 'robots.txt'), robots());
-  console.log('wrote sitemap.xml and robots.txt');
+  // One path a line, LF only: the deploy workflow reads this file line by line.
+  fs.writeFileSync(path.join(site, 'hidden-pages.txt'), hiddenFiles().map((file) => `${file}\n`).join(''));
+  console.log('wrote sitemap.xml, robots.txt and hidden-pages.txt');
 }

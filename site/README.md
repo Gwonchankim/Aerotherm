@@ -4,16 +4,17 @@ A static site in two languages: seven pages in Korean (`*.html`), the default la
 
 ```text
 site/
-├── index.html                home: what the company does. Navy hero with the slogan and the 3D clip that follows the scroll, three blocks on research, material and application (#about), the four figures of the HCS test, the five positions (#applications), one line on the comparison (#technology)
+├── index.html                home: what the company does. Navy hero with the slogan and the 3D clip that follows the scroll, three blocks on research, material and application (#about), three figures of the HCS test, the five positions (#applications), one line on the comparison (#technology)
 ├── technology.html           title block and the scroll-driven comparison scene (#scene): one battery without AeroTherm, one with it
-├── product.html              the introduction (#product) and the results of the HCS test with a 730 °C hot plate (#hcs)
+├── product.html              the introduction (#product) and the results of the HCS test with a 730 °C hot plate (#hcs); not public for now, see "The Product page is hidden for now"
 ├── applications.html         the five positions (#scope), cell formats (#cells), EV pack (#ev), ESS rack and container wall (#ess), scenarios (#scenarios), what to tell us (#fit)
-├── resources.html            a link to the test results (#documents), FAQ (#faq), news (#news)
+├── resources.html            FAQ (#faq), news (#news)
 ├── company.html              about (#about), R&D (#rd)
 ├── contact.html              Contact us: the button to the Google Form, the contact address, company details (#office)
 ├── en/                       the same seven pages in English
-├── ko/                       seven small pages that send an old Korean address (ko/….html) to its new one
-├── sitemap.xml               the fourteen pages, for search engines (written by site-chrome.js)
+├── ko/                       small pages that send an old Korean address (ko/….html) to its new one (none for a hidden page)
+├── sitemap.xml               the public pages, for search engines (written by site-chrome.js)
+├── hidden-pages.txt          the files the deploy leaves out of the published site (written by site-chrome.js from its HIDDEN list)
 ├── robots.txt                names the sitemap; every page may be crawled (written by site-chrome.js)
 ├── assets/
 │   ├── css/styles.css        design tokens (custom properties) and all styles
@@ -31,9 +32,20 @@ The site went live at `https://aerotherm.co.kr` on 31 December 2026 (`www` and t
 - **Korean is the default language.** The Korean pages are at the top of the site (`/`, `/product.html`, …) and the English ones in `en/` (`/en/`, `/en/product.html`, …). Until then English was at the top and Korean in `ko/`. The pages themselves did not change: only the way to `assets/` (`assets/…` from a Korean page, `../assets/…` from an English one) and the two links of the language switch.
 - **Old Korean addresses.** `ko/<page>.html` is now a small page that sends the reader to `<page>.html` at once (a `meta refresh` and a script that keeps the `#section`), and names the new address as its canonical one. An old English address (`/product.html`) now opens the Korean page; EN in the header leads to the English one.
 - **`canonical` and `hreflang`.** Each page's head holds, between `<!-- chrome:head:start -->` and `<!-- chrome:head:end -->`, its own address (`canonical`) and the addresses of the Korean and the English page (`hreflang="ko"`, `"en"` and `"x-default"`, which is the Korean one). A home page is named by its folder (`https://aerotherm.co.kr/`, `https://aerotherm.co.kr/en/`), not by `index.html`.
-- **`sitemap.xml` and `robots.txt`.** The sitemap lists the fourteen pages with the same language links; `robots.txt` allows every crawler everywhere and names the sitemap. The seven pages in `ko/` are not in the sitemap.
+- **`sitemap.xml` and `robots.txt`.** The sitemap lists the public pages (twelve while the Product page is hidden, fourteen otherwise) with the same language links; `robots.txt` allows every crawler everywhere and names the sitemap. The seven pages in `ko/` are not in the sitemap.
 - **Search console ownership tags.** The Korean home page (`index.html`) carries two more lines in the same block: `google-site-verification` and `naver-site-verification`. The owner registered the site with Google Search Console and Naver Search Advisor on 31 December 2026 and supplied both values; they are kept in `VERIFY` in `site-chrome.js`. They must stay on the page for as long as the site is registered: either service drops the registration when it no longer finds its tag.
 - **One source.** The address (`ORIGIN`), these links and both files come from `design-claude/source/site-chrome.js`. If the domain changes, change `ORIGIN` there and run the script. No page, script or PDF names the earlier github.io address.
+
+### The Product page is hidden for now (the owner's request, 31 December 2026)
+
+The owner asked for three things: the Product page off the public site until more test data is in, the test-results item off Resources, and on Home the 10-minute back-side temperature changed from 121.5 °C to 124.7 °C and the re-heat figure removed.
+
+- **How a page is hidden.** `HIDDEN` in `design-claude/source/site-chrome.js` names the hidden pages (now `product`). Running the script leaves such a page out of the menu, the footer, the sitemap and `ko/`, and writes its files (`product.html`, `en/product.html`) into `hidden-pages.txt`. The deploy workflow (`.github/workflows/pages.yml`) reads that list and takes those files, and the list itself, out of what it publishes, so the public address answers "not found". The files stay in `site/`: the page still opens from a local server or from disk and can be worked on. **To publish it again**, take `product` out of `HIDDEN` and run the script; nothing else hides it.
+- **Links that pointed at it.** Home hero: "See our solution" now opens Applications. Home, the middle of the three blocks: "See the product" became "See the technology" (`technology.html`). Home figures: the "See the full test results" link is gone. Applications: the "See the test results" button at the end is gone. Resources: two FAQ answers lost the sentence that pointed at the Product page. When the page is public again these can be put back from the commit before this change.
+- **Resources.** The "Test documents" section (`#documents`) is gone: its one item was a link to the test results on the Product page (there was no file to download). The page's lead and description no longer start with "Test results".
+- **The figures.** Home shows three figures (plate temperature, specimen thickness, back side after 10 minutes), three across from 900 px (`.figures__grid--3`). The 10-minute back-side temperature reads 124.7 °C, the value the owner gave on 31 December 2026; the re-heat figure is off the page. So that the public pages agree, the same value replaced 121.5 °C in the Resources FAQ and news card, and the news card no longer mentions the re-heat test. The tag "In-house test, December 2026, one run per condition" was left as it was.
+- **Not changed.** The hidden Product pages, `design-claude/data/hcs-backside-temp-1s.csv` and the chart still hold the earlier readings (121.5 °C, re-heat 123.5 °C). Bring them in line with the new data before the page is published again.
+- **Checked.** A copy of the published folder made with the workflow's own commands holds no `product.html` in any folder and no `hidden-pages.txt`; its 18 pages have 522 relative addresses and none is broken. Home at 1381, 930, 700 and 375 px, Resources and Applications at desktop width, both languages: no console errors, no broken images, no sideways scroll.
 
 ### Home, Technology and Contact us (the owner's request, December 2026)
 
@@ -150,6 +162,7 @@ The links that pointed at hidden parts (`#evidence`, `#compare`, `#custom`, `#st
 - **Source.** The owner's publication copy of the results. It says the numbers and the graph may be public and that the recipe, the material composition and the patent are not; none of those is on a page. The owner's name and that note's header are not on the site.
 - **Wording choices.** "Hot plate" (가열판), not "flame" (화염): the copy's headline says flame, but the test is a hot plate. "Insulation" or "specimen" (단열재, 시편), not "pad". No grade name: AT-1000 was made up. The limits are called "limit" (기준) without saying whose they are, because the copy does not. The interpretation blocks are softened ("suggests there is room to reduce the thickness") and the notes say it is one run each, that real modules vary and that the two tests started at different temperatures. "23.5 °C below the limit" is computed (145 − 121.5); the copy says about 23. The copy gives the re-heat start as 24.3 °C where the CSV's first reading says 24.2; the page follows the copy. Every other number in the copy equals the CSV's reading at that second.
 - **Not on the page.** No explanation of how the material works, no composition, no repeat-test claim.
+- **Since 31 December 2026** the Product page is not public, and the figures on Home and Resources changed; see "The Product page is hidden for now" above. What this section says about `#hcs` describes the hidden page.
 
 ### Still open
 
